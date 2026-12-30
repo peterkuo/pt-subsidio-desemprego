@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="pt" data-region="PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ee">
+  <meta name="description" content="Simulador de Subsídio de Desemprego da Segurança Social em Portugal (2026): IAS 537,13 €, 65% da remuneração de referência, pisos 1/1,15 IAS, tetos 2,5 IAS e 75% líquido, majoração +10% e duração por idade e descontos.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Subsídio de Desemprego PT (Segurança Social 2026)">
+  <meta property="og:description" content="Simulador local de Subsídio de Desemprego em Portugal (2026): IAS 537,13 €, RMMG 920 €, 65% R, limites 1,15/2,5 IAS e 75% líquido, majoração +10% e tabela Art. 37.º DL 220/2006.">
+  <title>Subsídio de Desemprego PT (Segurança Social 2026)</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="PT">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><path d="M8 5V3.5A1.5 1.5 0 0 1 9.5 2h5A1.5 1.5 0 0 1 16 3.5V5"/><path d="M3 11h18"/><path d="M9 15h6"/></svg>
+          <strong id="appTitle" data-text="appTitle">Subsídio de Desemprego</strong>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">PT · SS 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Anular" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Refazer" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Ajuda e Definições" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Data de revisão anual PT 2027 (01/01/2027) atingida. Confirme o novo IAS e RMMG em seg-social.pt.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">As definições guardadas usam um formato incompatível. A executar com valores seguros.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Repor dados guardados</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Ocorreu um erro inesperado. Reponha os campos ou recarregue a página.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Repor</button>
+    </div>
+
+    <div class="workbench-grid">
+      <section class="card hero-card" aria-live="polite">
+        <div class="hero-head">
+          <span class="label" data-text="heroLabel">Subsídio Mensal Líquido Estimado (Isento de IRS e TSU)</span>
+          <span id="statusPill" class="status-pill" data-status="ok">Elegível · Teto 75% Líq.</span>
+        </div>
+
+        <div class="hero-metric">
+          <output id="heroBenefitOut" dir="ltr">875,88 € / mês</output>
+          <span id="heroSubOut" class="sub-metric num" dir="ltr">Ref. mensal 1 516,67 € (líq. 1 167,84 €) · Diário 29,20 €/dia · 480 dias (16 meses)</span>
+        </div>
+
+        <div class="compare-bars">
+          <div class="bar-row">
+            <span class="bar-label" data-text="barBase65Label">Base 65% R</span>
+            <div class="bar-track"><span id="barBase65Fill" class="bar-fill" style="width:73.4%"></span></div>
+            <strong id="barBase65Val" class="bar-val num" dir="ltr">985,84 €</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCap75NetLabel">Teto 75% R Líq.</span>
+            <div class="bar-track"><span id="barCap75Fill" class="bar-fill" style="width:65.2%"></span></div>
+            <strong id="barCap75Val" class="bar-val num" dir="ltr">875,88 €</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barCapIasLabel">Teto 2,5 IAS</span>
+            <div class="bar-track"><span id="barCapIasFill" class="bar-fill" style="width:100%"></span></div>
+            <strong id="barCapIasVal" class="bar-val num" dir="ltr">1 342,83 €</strong>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label" data-text="barFinalLabel">Prestação Final</span>
+            <div class="bar-track"><span id="barFinalFill" class="bar-fill is-winner" style="width:65.2%"></span></div>
+            <strong id="barFinalVal" class="bar-val num accent-text" dir="ltr">875,88 €</strong>
+          </div>
+        </div>
+
+        <div class="hero-foot-grid">
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDailyLabel">Montante Diário (÷30)</span>
+            <strong id="dailyOut" class="num accent-text" dir="ltr">29,20 €</strong>
+            <small id="dailySub" class="cell-sub num">Dias 1–180: 875,88 €/mês · Dias 181+: 875,88 €/mês (0% corte)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiDurationLabel">Duração Total (Art. 37.º)</span>
+            <strong id="durationOut" class="num" dir="ltr">480 dias</strong>
+            <small id="durationSub" class="cell-sub num">Base 420d + acréscimo 60d (2×5a × 30d)</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiTotalLabel">Total Estimado da Prestação</span>
+            <strong id="totalOut" class="num accent-text" dir="ltr">14 014,08 €</strong>
+            <small id="totalSub" class="cell-sub num">480 dias (16 meses) · 57,75% bruto / 75,00% líq.</small>
+          </div>
+          <div class="foot-cell">
+            <span class="muted" data-text="kpiAfter180Label">Após 180 Dias &amp; Impostos</span>
+            <strong id="after180Out" class="num" data-text="kpiAfter180Title">0% Corte · Isento IRS/TSU</strong>
+            <small id="after180Sub" class="cell-sub" data-text="kpiAfter180Sub">Corte de 10% revogado em 2018 (Lei 114/2017) · Valor líquido = bruto</small>
+          </div>
+        </div>
+
+        <p id="insightBanner" class="insight-banner" data-tone="ok">Com 480 dias de concessão (420d base + 60d acréscimo), recebe 875,88 €/mês (29,20 €/dia), num total estimado de 14 014,08 €. Aplicado o limite de 75% da remuneração líquida de referência (875,88 €).</p>
+      </section>
+
+      <section class="card controls-card">
+        <div class="field preset-field">
+          <span class="label" data-text="presetSectionLabel">Cenários rápidos (Segurança Social 2026 · IAS 537,13 €)</span>
+          <div class="preset-grid-4" role="group">
+            <button id="presetSalMedioBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetSalMedio">Salário Médio · 18.200 €</button>
+            <button id="presetTetoIasBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetTetoIas">Teto 2,5 IAS · 35.000 €</button>
+            <button id="presetSmnMinBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSmnMin">SMN 2026 · 920 € × 14</button>
+            <button id="presetMajoracaoBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetMajoracao">Monoparental +10%</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head-inline">
+            <label for="gross12mInput" class="label" data-text="gross12mLabel">Remunerações Brutas (12 dos últimos 14 meses, EUR)</label>
+            <button id="setSmnBtn" type="button" class="mini-action-btn" data-text="setSmnBtn">= SMN ×14</button>
+          </div>
+          <div class="stepper">
+            <button id="gross12mDown" type="button" aria-label="-500 EUR">−500</button>
+            <input size="1" id="gross12mInput" type="text" inputmode="decimal" autocomplete="off" data-min="0.00" data-max="1000000.00" value="18200.00" dir="ltr">
+            <button id="gross12mUp" type="button" aria-label="+500 EUR">+500</button>
+          </div>
+        </div>
+
+        <div class="two-col-fields">
+          <div class="field">
+            <label for="irsRateInput" class="label" data-text="irsRateLabel">Retenção IRS Anterior (%)</label>
+            <div class="stepper">
+              <button id="irsRateDown" type="button" aria-label="-1%">−1</button>
+              <input size="1" id="irsRateInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="50" value="12" dir="ltr">
+              <button id="irsRateUp" type="button" aria-label="+1%">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ageInput" class="label" data-text="ageLabel">Idade (Anos)</label>
+            <div class="stepper">
+              <button id="ageDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="ageInput" type="text" inputmode="numeric" autocomplete="off" data-min="16" data-max="75" value="35" dir="ltr">
+              <button id="ageUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-fields">
+          <div class="field">
+            <label for="daysWorkedInput" class="label" data-text="daysWorkedLabel">Dias Trabalho / 24m (≥360)</label>
+            <div class="stepper">
+              <button id="daysWorkedDown" type="button" aria-label="-30">−30</button>
+              <input size="1" id="daysWorkedInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="730" value="720" dir="ltr">
+              <button id="daysWorkedUp" type="button" aria-label="+30">+30</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="contribMonthsInput" class="label" data-text="contribMonthsLabel">Meses Descontos (desde último)</label>
+            <div class="stepper">
+              <button id="contribMonthsDown" type="button" aria-label="-3">−3</button>
+              <input size="1" id="contribMonthsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="600" value="36" dir="ltr">
+              <button id="contribMonthsUp" type="button" aria-label="+3">+3</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="contribYearsInput" class="label" data-text="contribYearsLabel">Anos Descontos (últimos 20a)</label>
+          <div class="stepper">
+            <button id="contribYearsDown" type="button" aria-label="-5">−5</button>
+            <input size="1" id="contribYearsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="20" value="10" dir="ltr">
+            <button id="contribYearsUp" type="button" aria-label="+5">+5</button>
+          </div>
+        </div>
+
+        <button id="majoracaoBtn" type="button" class="toggle-gate-btn" aria-pressed="false">
+          <span class="toggle-check" aria-hidden="true">✓</span>
+          <span data-text="majoracaoLabel">Majoração +10% (casal ambos desempregados ou família monoparental com dependentes)</span>
+        </button>
+
+        <button id="involuntaryBtn" type="button" class="toggle-gate-btn" aria-pressed="true">
+          <span class="toggle-check" aria-hidden="true">✓</span>
+          <span data-text="involuntaryLabel">Desemprego involuntário e inscrição ativa no IEFP (Centro de Emprego)</span>
+        </button>
+      </section>
+
+      <section class="card actions-card">
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Cêntimos exatos BigInt · IAS 2026 = 537,13 € · RMMG = 920,00 € · 65% R · Teto min(2,5 IAS, 75% R líq.) · 0% corte após 180d</p>
+        <div class="trace-meta" dir="ltr">
+          <span data-text="traceLabel">Regra ativa:</span>
+          <code id="traceRuleVal">pt-subsidio-desemprego-2026</code>
+        </div>
+
+        <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+          <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-text="shareIncludeScenarioLabel">Incluir os meus rendimentos, descontos e ligação # ao partilhar</span>
+        </button>
+
+        <div class="action-row">
+          <button id="shareBtn" type="button" class="btn-primary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+            <span data-text="shareResultBtn">Partilhar</span>
+          </button>
+          <button id="copySummary" type="button" class="btn-secondary">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="copySummary">Copiar</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+          <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Imprimir</button>
+          <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Repor</button>
+        </div>
+
+        <div id="copyFallbackBox" class="copy-fallback" hidden>
+          <div class="copy-fallback-head">
+            <label for="copyFallbackArea" data-text="copyManualHint">Selecione e copie o resumo:</label>
+            <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Fechar</button>
+          </div>
+          <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+        </div>
+
+        <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort">Estimativa informativa local (Segurança Social 2026, DL 220/2006). Isento de IRS e TSU. Confirme sempre na Segurança Social Direta.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Ajuda e Definições</h2>
+      <button id="close" aria-label="Fechar">×</button>
+    </form>
+
+    <div class="lang-row">
+      <label for="language" data-text="language">Idioma</label>
+      <select id="language" aria-label="Idioma"></select>
+    </div>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">Partilhar ligação da app</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Regras Oficiais 2026 — Segurança Social (DL n.º 220/2006)</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Majoração +10%, Fim do Corte aos 180 Dias e Duração (Art. 37.º)</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Aviso Legal e Privacidade Local</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" hidden data-text="checkUpdate">Procurar e instalar atualizações</button>
+    <p data-text="browserUpdates">Atualiza automaticamente no navegador. Apps instaladas atualizam no botão acima.</p>
+    <span id="updateStatus" role="status" aria-live="polite"></span>
+    <a id="offline" href="./offline.html" download="pt-subsidio-desemprego.html">
+      <span data-text="download">Descarregar HTML offline</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp">Ficheiro HTML único e autónomo que funciona 100% offline em qualquer navegador.</p>
+    <details id="versions">
+      <summary data-text="pastTitle">Histórico de versões</summary>
+      <div class="current-version"><span data-text="pastCurrent">Versão atual</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint">Versões anteriores arquivadas no GitHub Pages para consulta.</p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Ver todas as versões</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p class="install-hint" data-text="installApple">No Safari, toque em Partilhar → Adicionar ao ecrã principal.</p>
+    <h3>Android</h3>
+    <p class="install-hint" data-text="installAndroid">No Chrome, toque no menu (⋮) → Instalar app ou Adicionar ao ecrã principal.</p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author">Criado por TaiOne · Código aberto sob licença MIT.</p>
+      <div class="footer-links">
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Mais apps da TaiOne ↗</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pt-subsidio-desemprego&amp;lang=pt&amp;v=v001" target="_blank" rel="noopener noreferrer" data-text="feedback">Reportar problema / sugestão / ideia</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undoBtn">Anular</button>
+  </div>
+</body>
+</html>

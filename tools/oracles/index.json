@@ -1,0 +1,1279 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "pt-subsidio-desemprego",
+  "cases": [
+    {
+      "id": "PT-SD-01-DEFAULT-SALARIO-MEDIO-18200",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art28-29-37",
+        "Portaria-480-A-2025-1"
+      ],
+      "input": {
+        "total12mGrossEur": "18200.00",
+        "irsRatePct": "12",
+        "ageYears": "35",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "36",
+        "contribYearsLast20": "10",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "151667",
+        "refMonthlyNetCents": "116784",
+        "base65MonthlyCents": "98584",
+        "cap75NetCents": "87588",
+        "monthlyBenefitCents": "87588",
+        "dailyBenefitCents": "2920",
+        "days1To180MonthlyCents": "87588",
+        "days181PlusMonthlyCents": "87588",
+        "baseDurationDays": "420",
+        "bonusDurationDays": "60",
+        "totalDurationDays": "480",
+        "totalBenefitCents": "1401408",
+        "atCap75Net": true,
+        "atCap250Ias": false,
+        "atFloor": false
+      },
+      "derivation": [
+        "R_m = round(1820000/12) = 151667c (€1,516.67). R_net = round(151667 * 77 / 100) = 116784c. Base 65% = 98584c, capped at 75% R_net = 87588c (€875.88/mo, €29.20/day). Age 35 & >=24m -> 420d + 2*30d = 480d -> total = 87588 * 480 / 30 = 1401408c (€14,014.08)."
+      ]
+    },
+    {
+      "id": "PT-SD-02-TETO-25-IAS-35000",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "Portaria-480-A-2025-1-IAS-537.13",
+        "DL-220-2006-Art29"
+      ],
+      "input": {
+        "total12mGrossEur": "35000.00",
+        "irsRatePct": "20",
+        "ageYears": "42",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "48",
+        "contribYearsLast20": "15",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "291667",
+        "refMonthlyNetCents": "201250",
+        "cap75NetCents": "150938",
+        "monthlyBenefitCents": "134283",
+        "dailyBenefitCents": "4476",
+        "baseDurationDays": "540",
+        "bonusDurationDays": "135",
+        "totalDurationDays": "675",
+        "totalBenefitCents": "3021368",
+        "atCap250Ias": true,
+        "atCap75Net": false,
+        "atFloor": false
+      },
+      "derivation": [
+        "R_m = 291667c, R_net = round(291667*69/100) = 201250c, 75% R_net = 150938c > 2.5 IAS = 134283c (€1,342.83/mo, €44.76/day). Age 42 & >=24m -> 540d + 3*45d = 675d -> total = round(134283*675/30) = 3021368c."
+      ]
+    },
+    {
+      "id": "PT-SD-03-SMN-920X14-12880",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-139-2025-RMMG-920",
+        "DL-220-2006-Art28-29"
+      ],
+      "input": {
+        "total12mGrossEur": "12880.00",
+        "irsRatePct": "0",
+        "ageYears": "27",
+        "daysWorked24m": "450",
+        "contribMonthsSinceLast": "18",
+        "contribYearsLast20": "5",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "107333",
+        "refMonthlyNetCents": "95526",
+        "qualifiesFloor115": true,
+        "statutoryFloorCents": "61770",
+        "base65MonthlyCents": "69766",
+        "cap75NetCents": "71645",
+        "monthlyBenefitCents": "69766",
+        "dailyBenefitCents": "2326",
+        "baseDurationDays": "210",
+        "bonusDurationDays": "30",
+        "totalDurationDays": "240",
+        "totalBenefitCents": "558128",
+        "atCap250Ias": false,
+        "atCap75Net": false,
+        "atFloor": false
+      },
+      "derivation": [
+        "14*920 = €12,880 -> R_m = 107333c (>= 92000c RMMG, floor = 1.15 IAS = 61770c). R_net = round(107333*89/100) = 95526c, 75% R_net = 71645c. 65% R_m = 69766c (between floor and cap). Age 27 & 18m -> 210 + 30 = 240d -> total = 558128c."
+      ]
+    },
+    {
+      "id": "PT-SD-04-MAJORACAO-MONOPARENTAL-16800",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art28-Majoracao10"
+      ],
+      "input": {
+        "total12mGrossEur": "16800.00",
+        "irsRatePct": "0",
+        "ageYears": "52",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "60",
+        "contribYearsLast20": "20",
+        "majoracao10": true,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "140000",
+        "refMonthlyNetCents": "124600",
+        "base65MonthlyCents": "91000",
+        "noMajoracaoMonthlyCents": "91000",
+        "cap75NetCents": "93450",
+        "monthlyBenefitCents": "93450",
+        "majoracaoGainMonthlyCents": "2450",
+        "dailyBenefitCents": "3115",
+        "baseDurationDays": "540",
+        "bonusDurationDays": "240",
+        "totalDurationDays": "780",
+        "totalBenefitCents": "2429700",
+        "atCap75Net": true
+      },
+      "derivation": [
+        "R_m = 140000c, R_net = 124600c, base 65% = 91000c, +10% = 100100c, capped at 75% R_net = 93450c (+2450c gain). Age 52 >=50 & >=24m -> 540 + 4*60 = 780d -> total = 93450 * 26 = 2429700c."
+      ]
+    },
+    {
+      "id": "PT-SD-05-CAP-75-NET-HIGH-IRS",
+      "kind": "synthetic",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art29-n2-n3"
+      ],
+      "input": {
+        "total12mGrossEur": "24000.00",
+        "irsRatePct": "25",
+        "ageYears": "35",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "24",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "200000",
+        "refMonthlyNetCents": "128000",
+        "base65MonthlyCents": "130000",
+        "cap75NetCents": "96000",
+        "monthlyBenefitCents": "96000",
+        "dailyBenefitCents": "3200",
+        "totalDurationDays": "420",
+        "totalBenefitCents": "1344000",
+        "atCap75Net": true,
+        "atCap250Ias": false
+      },
+      "derivation": [
+        "R_m = €2,000, deductions 11%+25%=36% -> R_net = €1,280, 75% R_net = €960 < 65% R_m (€1,300) and < 2.5 IAS. 420d = 14m -> €13,440."
+      ]
+    },
+    {
+      "id": "PT-SD-06-FLOOR-100-IAS-LOW-WAGE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art29-n4",
+        "Portaria-480-A-2025-1"
+      ],
+      "input": {
+        "total12mGrossEur": "9600.00",
+        "irsRatePct": "0",
+        "ageYears": "25",
+        "daysWorked24m": "400",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "80000",
+        "refMonthlyNetCents": "71200",
+        "qualifiesFloor115": false,
+        "statutoryFloorCents": "53713",
+        "effectiveFloorCents": "53713",
+        "base65MonthlyCents": "52000",
+        "cap75NetCents": "53400",
+        "monthlyBenefitCents": "53713",
+        "dailyBenefitCents": "1790",
+        "atCap75Net": false,
+        "atFloor": true
+      },
+      "derivation": [
+        "Official Segurança Social 2026 Guide (p. 37): R_m = €800 < RMMG €920 -> floor = 1.0 IAS (€537.13). Base 65% = €520, 75% R_net = €534.00. Statutory 1.0 IAS floor takes precedence over 75% net cap -> max(min(52000, 53400), 53713) = €537.13/mo."
+      ]
+    },
+    {
+      "id": "PT-SD-07-FLOOR-100-NET-CAP-VERY-LOW",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art29-n4"
+      ],
+      "input": {
+        "total12mGrossEur": "6000.00",
+        "irsRatePct": "0",
+        "ageYears": "22",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "50000",
+        "refMonthlyNetCents": "44500",
+        "statutoryFloorCents": "53713",
+        "effectiveFloorCents": "44500",
+        "cap75NetCents": "33375",
+        "monthlyBenefitCents": "44500",
+        "totalDurationDays": "150",
+        "totalBenefitCents": "222500",
+        "atFloor": true,
+        "atCap75Net": false
+      },
+      "derivation": [
+        "R_m = €500, R_net = €445. Effective floor = min(1.0 IAS €537.13, 100% R_net €445) = €445.00; floor takes precedence over 75% R_net -> €445.00/mo * 5m = €2,225.00."
+      ]
+    },
+    {
+      "id": "PT-SD-08-FLOOR-115-IAS-AT-RMMG-920",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art29-n5",
+        "DL-139-2025-RMMG-920"
+      ],
+      "input": {
+        "total12mGrossEur": "11040.00",
+        "irsRatePct": "0",
+        "ageYears": "28",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "92000",
+        "refMonthlyNetCents": "81880",
+        "qualifiesFloor115": true,
+        "statutoryFloorCents": "61770",
+        "effectiveFloorCents": "61770",
+        "base65MonthlyCents": "59800",
+        "cap75NetCents": "61410",
+        "monthlyBenefitCents": "61770",
+        "dailyBenefitCents": "2059",
+        "atFloor": true,
+        "atCap75Net": false
+      },
+      "derivation": [
+        "Official Segurança Social 2026 Guide (p. 37): R_m = 11040/12 = €920.00 = RMMG -> qualifiesFloor115 = true (61770c). Floor 1.15 IAS (€617.70) takes precedence over 75% R_net (€614.10) and stays below 100% R_net (€818.80) -> €617.70/mo (€20.59/day)."
+      ]
+    },
+    {
+      "id": "PT-SD-09-FLOOR-115-IAS-UNCONSTRAINED",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art29-n5"
+      ],
+      "input": {
+        "total12mGrossEur": "11400.00",
+        "irsRatePct": "0",
+        "ageYears": "28",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "95000",
+        "refMonthlyNetCents": "84550",
+        "qualifiesFloor115": true,
+        "statutoryFloorCents": "61770",
+        "base65MonthlyCents": "61750",
+        "cap75NetCents": "63413",
+        "monthlyBenefitCents": "61770",
+        "dailyBenefitCents": "2059",
+        "atFloor": true,
+        "atCap75Net": false
+      },
+      "derivation": [
+        "R_m = €950 >= RMMG €920 -> floor 1.15 IAS = €617.70 (€20.59/day). Base 65% = €617.50 < €617.70 < 75% R_net (€634.13) -> lifted to exact €617.70 floor!"
+      ]
+    },
+    {
+      "id": "PT-SD-10-ZERO-GROSS-EARNINGS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art29"
+      ],
+      "input": {
+        "total12mGrossEur": "0.00",
+        "irsRatePct": "0",
+        "ageYears": "30",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "0",
+        "refMonthlyNetCents": "0",
+        "effectiveFloorCents": "0",
+        "monthlyBenefitCents": "0",
+        "dailyBenefitCents": "0",
+        "totalBenefitCents": "0",
+        "grossReplacementBps": "0",
+        "netReplacementBps": "0"
+      },
+      "derivation": [
+        "Zero earnings -> R_m = 0, R_net = 0 -> floor capped at 0, cap = 0 -> €0.00 with zero divide-by-zero."
+      ]
+    },
+    {
+      "id": "PT-SD-11-INELIGIBLE-DAYS-359",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art22"
+      ],
+      "input": {
+        "total12mGrossEur": "18000.00",
+        "irsRatePct": "10",
+        "ageYears": "35",
+        "daysWorked24m": "359",
+        "contribMonthsSinceLast": "24",
+        "contribYearsLast20": "10",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "daysEligible": false,
+        "eligible": false,
+        "monthlyBenefitCents": "0",
+        "dailyBenefitCents": "0",
+        "totalDurationDays": "0",
+        "totalBenefitCents": "0"
+      },
+      "derivation": [
+        "359 days < 360 statutory prazo de garantia -> ineligible -> €0 and 0 days."
+      ]
+    },
+    {
+      "id": "PT-SD-12-ELIGIBLE-DAYS-360-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art22"
+      ],
+      "input": {
+        "total12mGrossEur": "18000.00",
+        "irsRatePct": "0",
+        "ageYears": "35",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "daysEligible": true,
+        "eligible": true,
+        "refMonthlyGrossCents": "150000",
+        "base65MonthlyCents": "97500",
+        "cap75NetCents": "100125",
+        "monthlyBenefitCents": "97500",
+        "baseDurationDays": "180",
+        "totalDurationDays": "180",
+        "totalBenefitCents": "585000"
+      },
+      "derivation": [
+        "360 days exactly meets prazo de garantia -> eligible. R_m = €1,500, 65% = €975 < 75% R_net (€1,001.25). Age 35 & <15m -> 180d (6m) -> €5,850.00."
+      ]
+    },
+    {
+      "id": "PT-SD-13-INELIGIBLE-VOLUNTARY-QUIT",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art18"
+      ],
+      "input": {
+        "total12mGrossEur": "24000.00",
+        "irsRatePct": "10",
+        "ageYears": "40",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "48",
+        "contribYearsLast20": "15",
+        "majoracao10": false,
+        "involuntaryIefp": false
+      },
+      "expected": {
+        "daysEligible": true,
+        "eligible": false,
+        "monthlyBenefitCents": "0",
+        "totalDurationDays": "0",
+        "totalBenefitCents": "0"
+      },
+      "derivation": [
+        "involuntaryIefp = false -> ineligible despite 720 days -> €0 and 0 days."
+      ]
+    },
+    {
+      "id": "PT-SD-14-AGE-29-LT15M-150D",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "29",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "14",
+        "contribYearsLast20": "4",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "150",
+        "fiveYearBlocks": "0",
+        "bonusPer5YDays": "30",
+        "bonusDurationDays": "0",
+        "totalDurationDays": "150",
+        "monthlyBenefitCents": "78000",
+        "totalBenefitCents": "390000"
+      },
+      "derivation": [
+        "Age 29 (<30) & 14m (<15) -> 150d; 4y -> 0 blocks. R_m = €1,200, 65% = €780 -> 5m * €780 = €3,900."
+      ]
+    },
+    {
+      "id": "PT-SD-15-AGE-29-15TO23M-210D-BONUS30",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "29",
+        "daysWorked24m": "450",
+        "contribMonthsSinceLast": "15",
+        "contribYearsLast20": "5",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "210",
+        "fiveYearBlocks": "1",
+        "bonusPer5YDays": "30",
+        "bonusDurationDays": "30",
+        "totalDurationDays": "240",
+        "totalBenefitCents": "624000"
+      },
+      "derivation": [
+        "Age 29 & 15m -> 210d + 1*30d = 240d (8m) * €780 = €6,240."
+      ]
+    },
+    {
+      "id": "PT-SD-16-AGE-29-GE24M-330D",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "29",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "24",
+        "contribYearsLast20": "9",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "330",
+        "fiveYearBlocks": "1",
+        "bonusDurationDays": "30",
+        "totalDurationDays": "360",
+        "totalBenefitCents": "936000"
+      },
+      "derivation": [
+        "Age 29 & 24m -> 330d + 1*30d = 360d (12m) * €780 = €9,360."
+      ]
+    },
+    {
+      "id": "PT-SD-17-AGE-30-LT15M-180D",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "30",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "14",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "180",
+        "bonusPer5YDays": "30",
+        "totalDurationDays": "180",
+        "totalBenefitCents": "468000"
+      },
+      "derivation": [
+        "Age 30 (30-39) & 14m -> 180d (6m) * €780 = €4,680."
+      ]
+    },
+    {
+      "id": "PT-SD-18-AGE-39-15TO23M-330D",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "39",
+        "daysWorked24m": "500",
+        "contribMonthsSinceLast": "23",
+        "contribYearsLast20": "10",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "330",
+        "fiveYearBlocks": "2",
+        "bonusPer5YDays": "30",
+        "bonusDurationDays": "60",
+        "totalDurationDays": "390",
+        "totalBenefitCents": "1014000"
+      },
+      "derivation": [
+        "Age 39 & 23m -> 330d + 2*30d = 390d (13m) * €780 = €10,140."
+      ]
+    },
+    {
+      "id": "PT-SD-19-AGE-40-LT15M-210D-BONUS45",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "40",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "5",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "210",
+        "fiveYearBlocks": "1",
+        "bonusPer5YDays": "45",
+        "bonusDurationDays": "45",
+        "totalDurationDays": "255",
+        "totalBenefitCents": "663000"
+      },
+      "derivation": [
+        "Age 40 (40-49) & 12m -> 210d + 1*45d = 255d (8.5m) * €780 = €6,630."
+      ]
+    },
+    {
+      "id": "PT-SD-20-AGE-49-15TO23M-360D",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "49",
+        "daysWorked24m": "540",
+        "contribMonthsSinceLast": "20",
+        "contribYearsLast20": "15",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "360",
+        "fiveYearBlocks": "3",
+        "bonusPer5YDays": "45",
+        "bonusDurationDays": "135",
+        "totalDurationDays": "495",
+        "totalBenefitCents": "1287000"
+      },
+      "derivation": [
+        "Age 49 & 20m -> 360d + 3*45d = 495d (16.5m) * €780 = €12,870."
+      ]
+    },
+    {
+      "id": "PT-SD-21-AGE-50-LT15M-270D-BONUS60",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "50",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "5",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "270",
+        "fiveYearBlocks": "1",
+        "bonusPer5YDays": "60",
+        "bonusDurationDays": "60",
+        "totalDurationDays": "330",
+        "totalBenefitCents": "858000"
+      },
+      "derivation": [
+        "Age 50 (>=50) & 12m -> 270d + 1*60d = 330d (11m) * €780 = €8,580."
+      ]
+    },
+    {
+      "id": "PT-SD-22-AGE-50-15TO23M-480D",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "50",
+        "daysWorked24m": "540",
+        "contribMonthsSinceLast": "18",
+        "contribYearsLast20": "10",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "480",
+        "fiveYearBlocks": "2",
+        "bonusPer5YDays": "60",
+        "bonusDurationDays": "120",
+        "totalDurationDays": "600",
+        "totalBenefitCents": "1560000"
+      },
+      "derivation": [
+        "Age 50 & 18m -> 480d + 2*60d = 600d (20m) * €780 = €15,600."
+      ]
+    },
+    {
+      "id": "PT-SD-23-AGE-55-GE24M-540D-MAX-BONUS240",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art37-DL64-2012"
+      ],
+      "input": {
+        "total12mGrossEur": "14400.00",
+        "irsRatePct": "0",
+        "ageYears": "55",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "120",
+        "contribYearsLast20": "20",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "baseDurationDays": "540",
+        "fiveYearBlocks": "4",
+        "bonusPer5YDays": "60",
+        "bonusDurationDays": "240",
+        "totalDurationDays": "780",
+        "totalBenefitCents": "2028000"
+      },
+      "derivation": [
+        "Age 55 & >=24m -> 540d + 4*60d = 780d (26m) * €780 = €20,280."
+      ]
+    },
+    {
+      "id": "PT-SD-24-MAJORACAO-AT-25-IAS-CAP-ZERO-GAIN",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "DL-220-2006-Art28-29"
+      ],
+      "input": {
+        "total12mGrossEur": "36000.00",
+        "irsRatePct": "15",
+        "ageYears": "45",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "36",
+        "contribYearsLast20": "10",
+        "majoracao10": true,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "monthlyBenefitCents": "134283",
+        "noMajoracaoMonthlyCents": "134283",
+        "majoracaoGainMonthlyCents": "0",
+        "atCap250Ias": true,
+        "totalDurationDays": "630",
+        "totalBenefitCents": "2819943"
+      },
+      "derivation": [
+        "Already at 2.5 IAS cap (€1,342.83) without majoração -> +10% majoração cannot exceed 2.5 IAS cap (gain = 0). 540 + 2*45 = 630d (21m) -> 134283 * 21 = 2819943c."
+      ]
+    },
+    {
+      "id": "PT-SD-25-GUIDE-P37-4200-100PCT-NET-FLOOR",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "SegSocial-Guide-2026-p37",
+        "DL-220-2006-Art29"
+      ],
+      "input": {
+        "total12mGrossEur": "4200.00",
+        "irsRatePct": "0",
+        "ageYears": "25",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "35000",
+        "refMonthlyNetCents": "31150",
+        "statutoryFloorCents": "53713",
+        "effectiveFloorCents": "31150",
+        "monthlyBenefitCents": "31150",
+        "dailyBenefitCents": "1038",
+        "atFloor": true,
+        "atCap75Net": false
+      },
+      "derivation": [
+        "Official Segurança Social 2026 Guide (p. 37): €4,200/yr -> R_m = €350.00, R_net = €311.50 (after 11% TSU, 0% IRS). Floor 1.0 IAS (€537.13) capped at 100% R_net = €311.50/mo."
+      ]
+    },
+    {
+      "id": "PT-SD-26-GUIDE-P37-11060-115IAS-FLOOR",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "sourceRefs": [
+        "SegSocial-Guide-2026-p37",
+        "DL-220-2006-Art29-n5"
+      ],
+      "input": {
+        "total12mGrossEur": "11060.00",
+        "irsRatePct": "0",
+        "ageYears": "28",
+        "daysWorked24m": "360",
+        "contribMonthsSinceLast": "12",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "92167",
+        "refMonthlyNetCents": "82029",
+        "qualifiesFloor115": true,
+        "statutoryFloorCents": "61770",
+        "effectiveFloorCents": "61770",
+        "monthlyBenefitCents": "61770",
+        "dailyBenefitCents": "2059",
+        "atFloor": true,
+        "atCap75Net": false
+      },
+      "derivation": [
+        "Official Segurança Social 2026 Guide (p. 37): €11,060/yr -> R_m = €921.67 >= €920 RMMG -> floor 1.15 IAS = €617.70/mo takes precedence over 75% R_net (€615.22)."
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "PT-SD-AMOUNT-001: Exact EUR cents (0.00..1000000.00) with decimal dot, strictly rejecting thousands commas and sub-cent precision",
+      "digits": 2,
+      "decimal": ".",
+      "group": ",",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "100000000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "18,200.00",
+        null
+      ],
+      "extra": [
+        [
+          "18200.00",
+          1820000
+        ],
+        [
+          "12880",
+          1288000
+        ],
+        [
+          "18200.555",
+          null
+        ],
+        [
+          "-100.00",
+          null
+        ],
+        [
+          "1000000.01",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "total12mGrossField": {
+        "basis": "PT-SD-FIELD-GROSS-001",
+        "field": "total12mGrossEur",
+        "outputId": "monthlyBenefitCents",
+        "valid": [
+          "18200.00",
+          87588
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1.00",
+            null
+          ],
+          [
+            "18,200.00",
+            null
+          ],
+          [
+            "18200.555",
+            null
+          ],
+          [
+            "1000000.01",
+            null
+          ],
+          [
+            "35000.00",
+            134283
+          ]
+        ]
+      },
+      "irsRateField": {
+        "basis": "PT-SD-FIELD-IRS-001",
+        "field": "irsRatePct",
+        "outputId": "monthlyBenefitCents",
+        "valid": [
+          "12",
+          87588
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "51",
+            null
+          ],
+          [
+            "12.5",
+            null
+          ],
+          [
+            "0",
+            98584
+          ]
+        ]
+      },
+      "ageField": {
+        "basis": "PT-SD-FIELD-AGE-001",
+        "field": "ageYears",
+        "outputId": "totalDurationDays",
+        "valid": [
+          "35",
+          480
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "15",
+            null
+          ],
+          [
+            "76",
+            null
+          ],
+          [
+            "35.5",
+            null
+          ],
+          [
+            "50",
+            660
+          ]
+        ]
+      },
+      "daysWorked24mField": {
+        "basis": "PT-SD-FIELD-DAYS-001",
+        "field": "daysWorked24m",
+        "outputId": "totalDurationDays",
+        "valid": [
+          "720",
+          480
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "731",
+            null
+          ],
+          [
+            "360.5",
+            null
+          ],
+          [
+            "359",
+            0
+          ]
+        ]
+      },
+      "contribMonthsField": {
+        "basis": "PT-SD-FIELD-MONTHS-001",
+        "field": "contribMonthsSinceLast",
+        "outputId": "baseDurationDays",
+        "valid": [
+          "36",
+          420
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "601",
+            null
+          ],
+          [
+            "18.5",
+            null
+          ],
+          [
+            "12",
+            180
+          ]
+        ]
+      },
+      "contribYearsLast20Field": {
+        "basis": "PT-SD-FIELD-YEARS20-001",
+        "field": "contribYearsLast20",
+        "outputId": "bonusDurationDays",
+        "valid": [
+          "10",
+          60
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1",
+            null
+          ],
+          [
+            "21",
+            null
+          ],
+          [
+            "5.5",
+            null
+          ],
+          [
+            "20",
+            120
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "qualifying360Gate": {
+        "basis": "PT-SD-BOUNDARY-DAYS-360",
+        "field": "daysWorked24m",
+        "outputId": "totalDurationDays",
+        "before": [
+          {
+            "daysWorked24m": "359"
+          },
+          0
+        ],
+        "at": [
+          {
+            "daysWorked24m": "360"
+          },
+          480
+        ],
+        "after": [
+          {
+            "daysWorked24m": "720"
+          },
+          480
+        ]
+      },
+      "cap250IasBoundary": {
+        "basis": "PT-SD-BOUNDARY-CAP-250IAS",
+        "field": "total12mGrossEur",
+        "outputId": "monthlyBenefitCents",
+        "before": [
+          {
+            "total12mGrossEur": "24780.00",
+            "irsRatePct": "0"
+          },
+          134225
+        ],
+        "at": [
+          {
+            "total12mGrossEur": "24800.00",
+            "irsRatePct": "0"
+          },
+          134283
+        ],
+        "after": [
+          {
+            "total12mGrossEur": "40000.00",
+            "irsRatePct": "0"
+          },
+          134283
+        ]
+      },
+      "floor115RmmgBoundary": {
+        "basis": "PT-SD-BOUNDARY-FLOOR-115IAS",
+        "field": "total12mGrossEur",
+        "outputId": "statutoryFloorCents",
+        "before": [
+          {
+            "total12mGrossEur": "11039.88",
+            "irsRatePct": "0"
+          },
+          53713
+        ],
+        "at": [
+          {
+            "total12mGrossEur": "11040.00",
+            "irsRatePct": "0"
+          },
+          61770
+        ],
+        "after": [
+          {
+            "total12mGrossEur": "12880.00",
+            "irsRatePct": "0"
+          },
+          61770
+        ]
+      },
+      "age30DurationJump": {
+        "basis": "PT-SD-BOUNDARY-AGE-30",
+        "field": "ageYears",
+        "outputId": "baseDurationDays",
+        "before": [
+          {
+            "ageYears": "29",
+            "contribMonthsSinceLast": "12"
+          },
+          150
+        ],
+        "at": [
+          {
+            "ageYears": "30",
+            "contribMonthsSinceLast": "12"
+          },
+          180
+        ],
+        "after": [
+          {
+            "ageYears": "40",
+            "contribMonthsSinceLast": "12"
+          },
+          210
+        ]
+      },
+      "age50DurationJump": {
+        "basis": "PT-SD-BOUNDARY-AGE-50",
+        "field": "ageYears",
+        "outputId": "baseDurationDays",
+        "before": [
+          {
+            "ageYears": "49",
+            "contribMonthsSinceLast": "18"
+          },
+          360
+        ],
+        "at": [
+          {
+            "ageYears": "50",
+            "contribMonthsSinceLast": "18"
+          },
+          480
+        ],
+        "after": [
+          {
+            "ageYears": "55",
+            "contribMonthsSinceLast": "18"
+          },
+          480
+        ]
+      },
+      "months24DurationJump": {
+        "basis": "PT-SD-BOUNDARY-MONTHS-24",
+        "field": "contribMonthsSinceLast",
+        "outputId": "baseDurationDays",
+        "before": [
+          {
+            "ageYears": "35",
+            "contribMonthsSinceLast": "14"
+          },
+          180
+        ],
+        "at": [
+          {
+            "ageYears": "35",
+            "contribMonthsSinceLast": "15"
+          },
+          330
+        ],
+        "after": [
+          {
+            "ageYears": "35",
+            "contribMonthsSinceLast": "24"
+          },
+          420
+        ]
+      },
+      "bonus5YearBlockJump": {
+        "basis": "PT-SD-BOUNDARY-BONUS-5Y",
+        "field": "contribYearsLast20",
+        "outputId": "bonusDurationDays",
+        "before": [
+          {
+            "ageYears": "42",
+            "contribYearsLast20": "4"
+          },
+          0
+        ],
+        "at": [
+          {
+            "ageYears": "42",
+            "contribYearsLast20": "5"
+          },
+          45
+        ],
+        "after": [
+          {
+            "ageYears": "42",
+            "contribYearsLast20": "10"
+          },
+          90
+        ]
+      }
+    }
+  }
+}

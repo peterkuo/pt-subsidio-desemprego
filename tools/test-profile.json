@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "devices",
+      "kind": "approved",
+      "source": "webapp-kit/design.md",
+      "section": "適用範圍與裝置優先順序",
+      "scope": "葡萄牙 Segurança Social 2026 失業給付（Subsídio de Desemprego，DL 220/2006）資格檢核（24 個月內 ≥360 天受僱繳費＋非自願失業與 IEFP 登記）、65% 參考薪資、1 IAS（€537.13）／1.15 IAS（€617.70，RMMG ≥€920）下限與 2.5 IAS（€1,342.83）／75% 淨參考薪資上限、單親／雙失業家庭 +10% 加給、180 天後 0% 減額（2018 年起已廢止）與年齡×年資給付天數表之桌機雙欄一屏、手機觸控與 A4 列印",
+      "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機直橫向觸控與離線單檔",
+      "version": "R219 r3"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "pt-subsidio-desemprego-estimate",
+      "name": "輸入近 14 個月前 12 個月稅前總薪資（含假期與聖誕津貼）、IRS 預扣率、年齡、近 24 個月工作天數、累計繳費月數、近 20 年繳費年數及家庭加給條件，即時計算 2026 葡萄牙失業給付月領／日領金額、總給付天數與總額",
+      "sources": ["devices"],
+      "environments": [
+        {
+          "id": "phone",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 740], "sample": [390, 844], "max": [1024, 1366] },
+          "dpr": [1],
+          "minimum": "頂列 ≤ 56px，首屏即見月領／日領金額、總天數與上限／下限橫條對照，無水平溢位",
+          "fallback": "保留完整數值輸入、加減步進與純文字複製區",
+          "reason": "葡萄牙受僱者於手機快速核對失業給付資格、上限與天數"
+        },
+        {
+          "id": "landscape",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [740, 360], "sample": [844, 390], "max": [1366, 1024] },
+          "dpr": [1],
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
+        },
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "any",
+          "css": { "min": [640, 480], "sample": [1280, 800], "max": [1920, 1080] },
+          "dpr": [1],
+          "minimum": "1280×800 雙欄一屏收盡，支援 UTF-8 CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 65% 基準、2.5 IAS 與 75% 淨額上限、+10% 加給、天數拆解與列印留存"
+        }
+      ]
+    }
+  ]
+}
