@@ -732,6 +732,27 @@ dialog footer {
   .two-col-fields { grid-template-columns: minmax(0, 1fr) }
 }
 
+
+/* Mobile 44px tap-target guardrail (WCAG / Verify Web App smoke) */
+@media (max-width: 860px) {
+  button,
+  select,
+  input[type="number"],
+  input[type="text"],
+  input[type="date"],
+  .icon-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-ghost,
+  .btn-sm,
+  .chip,
+  .chip-btn,
+  .chip-toggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 @media print {
   @page { size: A4 portrait; margin: 12mm }
   body { background: #fff; padding: 0; min-height: 0 }
@@ -1021,7 +1042,7 @@ dialog footer {
       <p data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <div class="footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Mais apps da TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pt-subsidio-desemprego&amp;lang=pt&amp;v=v002" target="_blank" rel="noopener noreferrer" data-text="feedback">Reportar problema / sugestão / ideia</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pt-subsidio-desemprego&amp;lang=pt&amp;v=v003" target="_blank" rel="noopener noreferrer" data-text="feedback">Reportar problema / sugestão / ideia</a>
         <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
 
 Copyright (c) 2026 TaiOne
@@ -1052,7 +1073,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" hidden data-text="undoBtn">Anular</button>
   </div>
 <script>
-const RELEASE = 'v002';
+const RELEASE = 'v003';
 </script>
 <script>
 'use strict';
