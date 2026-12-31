@@ -118,7 +118,7 @@ const messages = {
     pastUnavailable: 'Histórico indisponível offline.',
     installApple: 'No Safari, toque em Partilhar → Adicionar ao ecrã principal.',
     installAndroid: 'No Chrome, toque no menu (⋮) → Instalar app ou Adicionar ao ecrã principal.',
-    author: 'Criado por TaiOne · Código aberto sob licença MIT.',
+    author: "TaiOne soa como Taiwan. Se você gostar destas pequenas ferramentas, espero que goste um pouquinho mais de Taiwan também.",
     moreApps: 'Mais apps da TaiOne ↗',
     feedback: 'Reportar problema / sugestão / ideia'
   },
@@ -238,7 +238,7 @@ const messages = {
     pastUnavailable: 'Version history unavailable offline.',
     installApple: 'In Safari, tap Share → Add to Home Screen.',
     installAndroid: 'In Chrome, tap the menu (⋮) → Install app or Add to Home screen.',
-    author: 'Built by TaiOne · Open source under MIT License.',
+    author: "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
     moreApps: 'More apps by TaiOne ↗',
     feedback: 'Report issue / suggestion / wish'
   }
