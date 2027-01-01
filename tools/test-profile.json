@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "status": "confirmed",
   "device": "general",
-  "checkedVersion": "v001",
+  "checkedVersion": "v004",
   "sources": [
     {
       "id": "devices",
       "kind": "approved",
       "source": "webapp-kit/design.md",
       "section": "適用範圍與裝置優先順序",
-      "scope": "葡萄牙 Segurança Social 2026 失業給付（Subsídio de Desemprego，DL 220/2006）資格檢核（24 個月內 ≥360 天受僱繳費＋非自願失業與 IEFP 登記）、65% 參考薪資、1 IAS（€537.13）／1.15 IAS（€617.70，RMMG ≥€920）下限與 2.5 IAS（€1,342.83）／75% 淨參考薪資上限、單親／雙失業家庭 +10% 加給、180 天後 0% 減額（2018 年起已廢止）與年齡×年資給付天數表之桌機雙欄一屏、手機觸控與 A4 列印",
+      "scope": "葡萄牙 Segurança Social 2027（及 2026 歷史模式）失業給付（Subsídio de Desemprego，DL 220/2006、DL 166/2026）資格檢核（24 個月內 ≥360 天受僱繳費＋非自願失業與 IEFP 登記＋Art. 18(3) 退休年齡 66a11m/66a9m 與 15 年年資排除）、65% 參考薪資、2027 IAS €555.39（1.15 IAS €638.70、2.5 IAS €1,388.48、RMMG €970）與 2026 IAS €537.13（1.15 IAS €617.70、2.5 IAS €1,342.83、RMMG €920）、單親／雙失業家庭 +10% 加給、180 天後 0% 減額與年齡×年資給付天數表之桌機雙欄一屏、手機觸控與 A4 列印",
       "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機直橫向觸控與離線單檔",
       "version": "R219 r3"
     }

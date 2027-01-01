@@ -15,3 +15,4 @@
 
 ## 📥 Recent Inbox
 - `v001` initial implementation & 24 independent hand-calculated Oracles + 14 R230 probes completed on `2026-12-30`.
+- `v004` (`2027-01-01`, MAINT-0101): Added 3-period ruleSets (`pt-subsidio-desemprego-2026`, `pt-subsidio-desemprego-2026-dl166` effective `2026-12-31`, `pt-subsidio-desemprego-2027` active default with IAS €555.39 / Portaria 620-E/2026/1, RMMG €970.00 / DL 236-B/2026, retirement age 66y11m / Portaria 476/2025/1); fixed Art. 18(3) DL 220/2006 old-age pension exclusion (`ageMonths` + 15-year qualifying period); promoted `docs/LAW-SPEC.md` to `R0-VERIFIED`; expanded Oracles to 34 cases and R230 probes to 15 checks. Local commit only, awaiting Codex independent re-verification.

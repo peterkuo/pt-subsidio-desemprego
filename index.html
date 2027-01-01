@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ee">
-  <meta name="description" content="Simulador de Subsídio de Desemprego da Segurança Social em Portugal (2026): IAS 537,13 €, 65% da remuneração de referência, pisos 1/1,15 IAS, tetos 2,5 IAS e 75% líquido, majoração +10% e duração por idade e descontos.">
+  <meta name="description" content="Simulador de Subsídio de Desemprego da Segurança Social em Portugal (2027 e histórico 2026): IAS 555,39 €, RMMG 970 €, 65% da remuneração de referência, pisos 1/1,15 IAS, tetos 2,5 IAS e 75% líquido, majoração +10%, exclusão reforma (66a11m) e duração por idade e descontos.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Subsídio de Desemprego PT (Segurança Social 2026)">
-  <meta property="og:description" content="Simulador local de Subsídio de Desemprego em Portugal (2026): IAS 537,13 €, RMMG 920 €, 65% R, limites 1,15/2,5 IAS e 75% líquido, majoração +10% e tabela Art. 37.º DL 220/2006.">
-  <title>Subsídio de Desemprego PT (Segurança Social 2026)</title>
+  <meta property="og:title" content="Subsídio de Desemprego PT (Segurança Social 2027)">
+  <meta property="og:description" content="Simulador local de Subsídio de Desemprego em Portugal (2027 e histórico 2026): IAS 555,39 €, RMMG 970 €, 65% R, limites 1,15/2,5 IAS e 75% líquido, majoração +10% e tabela Art. 37.º DL 220/2006.">
+  <title>Subsídio de Desemprego PT (Segurança Social 2027)</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -33,7 +33,7 @@
         <div class="title-row">
           <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><path d="M8 5V3.5A1.5 1.5 0 0 1 9.5 2h5A1.5 1.5 0 0 1 16 3.5V5"/><path d="M3 11h18"/><path d="M9 15h6"/></svg>
           <strong id="appTitle" data-text="appTitle">Subsídio de Desemprego</strong>
-          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">PT · SS 2026</span>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">PT · SS 2027</span>
         </div>
         <span class="ver-wrap" dir="ltr">
           <small id="version"></small>
@@ -49,7 +49,7 @@
     </header>
 
     <div id="lawReview" class="law-banner" role="status" hidden>
-      <span data-text="lawReviewText">Data de revisão anual PT 2027 (01/01/2027) atingida. Confirme o novo IAS e RMMG em seg-social.pt.</span>
+      <span data-text="lawReviewText">Data de revisão anual PT 2028 (01/01/2028) atingida. Confirme o novo IAS e RMMG em seg-social.pt.</span>
     </div>
 
     <div id="storageBanner" class="storage-banner" role="status" hidden>
@@ -88,7 +88,7 @@
           <div class="bar-row">
             <span class="bar-label" data-text="barCapIasLabel">Teto 2,5 IAS</span>
             <div class="bar-track"><span id="barCapIasFill" class="bar-fill" style="width:100%"></span></div>
-            <strong id="barCapIasVal" class="bar-val num" dir="ltr">1 342,83 €</strong>
+            <strong id="barCapIasVal" class="bar-val num" dir="ltr">1 388,48 €</strong>
           </div>
           <div class="bar-row">
             <span class="bar-label" data-text="barFinalLabel">Prestação Final</span>
@@ -125,11 +125,20 @@
 
       <section class="card controls-card">
         <div class="field preset-field">
-          <span class="label" data-text="presetSectionLabel">Cenários rápidos (Segurança Social 2026 · IAS 537,13 €)</span>
+          <span class="label" data-text="periodSectionLabel">Período legal (vigente 2027 e histórico 2026)</span>
+          <div class="preset-grid-3" role="group">
+            <button id="period2027Btn" type="button" class="preset-btn" aria-pressed="true" data-text="period2027">2027 · IAS 555,39 €</button>
+            <button id="period2026Dl166Btn" type="button" class="preset-btn" aria-pressed="false" data-text="period2026Dl166">31/12/2026 · DL 166</button>
+            <button id="period2026Btn" type="button" class="preset-btn" aria-pressed="false" data-text="period2026">2026 · IAS 537,13 €</button>
+          </div>
+        </div>
+
+        <div class="field preset-field">
+          <span class="label" data-text="presetSectionLabel">Cenários rápidos (Segurança Social 2027 · IAS 555,39 €)</span>
           <div class="preset-grid-4" role="group">
             <button id="presetSalMedioBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetSalMedio">Salário Médio · 18.200 €</button>
             <button id="presetTetoIasBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetTetoIas">Teto 2,5 IAS · 35.000 €</button>
-            <button id="presetSmnMinBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSmnMin">SMN 2026 · 920 € × 14</button>
+            <button id="presetSmnMinBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSmnMin">SMN 2027 · 970 € × 14</button>
             <button id="presetMajoracaoBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetMajoracao">Monoparental +10%</button>
           </div>
         </div>
@@ -148,6 +157,26 @@
 
         <div class="two-col-fields">
           <div class="field">
+            <label for="ageInput" class="label" data-text="ageLabel">Idade (Anos)</label>
+            <div class="stepper">
+              <button id="ageDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="ageInput" type="text" inputmode="numeric" autocomplete="off" data-min="16" data-max="75" value="35" dir="ltr">
+              <button id="ageUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ageMonthsInput" class="label" data-text="ageMonthsLabel">Meses Extra (0–11)</label>
+            <div class="stepper">
+              <button id="ageMonthsDown" type="button" aria-label="-1m">−1</button>
+              <input size="1" id="ageMonthsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="11" value="0" dir="ltr">
+              <button id="ageMonthsUp" type="button" aria-label="+1m">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-fields">
+          <div class="field">
             <label for="irsRateInput" class="label" data-text="irsRateLabel">Retenção IRS Anterior (%)</label>
             <div class="stepper">
               <button id="irsRateDown" type="button" aria-label="-1%">−1</button>
@@ -157,11 +186,11 @@
           </div>
 
           <div class="field">
-            <label for="ageInput" class="label" data-text="ageLabel">Idade (Anos)</label>
+            <label for="contribYearsInput" class="label" data-text="contribYearsLabel">Anos Descontos (últimos 20a)</label>
             <div class="stepper">
-              <button id="ageDown" type="button" aria-label="-1">−1</button>
-              <input size="1" id="ageInput" type="text" inputmode="numeric" autocomplete="off" data-min="16" data-max="75" value="35" dir="ltr">
-              <button id="ageUp" type="button" aria-label="+1">+1</button>
+              <button id="contribYearsDown" type="button" aria-label="-5">−5</button>
+              <input size="1" id="contribYearsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="20" value="10" dir="ltr">
+              <button id="contribYearsUp" type="button" aria-label="+5">+5</button>
             </div>
           </div>
         </div>
@@ -186,15 +215,6 @@
           </div>
         </div>
 
-        <div class="field">
-          <label for="contribYearsInput" class="label" data-text="contribYearsLabel">Anos Descontos (últimos 20a)</label>
-          <div class="stepper">
-            <button id="contribYearsDown" type="button" aria-label="-5">−5</button>
-            <input size="1" id="contribYearsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="20" value="10" dir="ltr">
-            <button id="contribYearsUp" type="button" aria-label="+5">+5</button>
-          </div>
-        </div>
-
         <button id="majoracaoBtn" type="button" class="toggle-gate-btn" aria-pressed="false">
           <span class="toggle-check" aria-hidden="true">✓</span>
           <span data-text="majoracaoLabel">Majoração +10% (casal ambos desempregados ou família monoparental com dependentes)</span>
@@ -204,13 +224,18 @@
           <span class="toggle-check" aria-hidden="true">✓</span>
           <span data-text="involuntaryLabel">Desemprego involuntário e inscrição ativa no IEFP (Centro de Emprego)</span>
         </button>
+
+        <button id="pension15yBtn" type="button" class="toggle-gate-btn" aria-pressed="false">
+          <span class="toggle-check" aria-hidden="true">✓</span>
+          <span data-text="pension15yLabel">Cumpre 15 anos de descontos para pensão de velhice (Art. 18.º n.º 3: exclui na idade legal de reforma)</span>
+        </button>
       </section>
 
       <section class="card actions-card">
-        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Cêntimos exatos BigInt · IAS 2026 = 537,13 € · RMMG = 920,00 € · 65% R · Teto min(2,5 IAS, 75% R líq.) · 0% corte após 180d</p>
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Cêntimos exatos BigInt · IAS 2027 = 555,39 € · RMMG = 970,00 € (2026: 537,13 € / 920 €) · 65% R · 0% corte após 180d</p>
         <div class="trace-meta" dir="ltr">
           <span data-text="traceLabel">Regra ativa:</span>
-          <code id="traceRuleVal">pt-subsidio-desemprego-2026</code>
+          <code id="traceRuleVal">pt-subsidio-desemprego-2027</code>
         </div>
 
         <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
@@ -302,8 +327,8 @@
       <p data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <div class="footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Mais apps da TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pt-subsidio-desemprego&amp;lang=pt&amp;v=v003" target="_blank" rel="noopener noreferrer" data-text="feedback">Reportar problema / sugestão / ideia</a>
-        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pt-subsidio-desemprego&amp;lang=pt&amp;v=v004" target="_blank" rel="noopener noreferrer" data-text="feedback">Reportar problema / sugestão / ideia</a>
+        <a href="./LICENSE" dir="ltr">© 2026–2027 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>

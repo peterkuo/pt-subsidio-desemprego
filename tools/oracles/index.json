@@ -19,7 +19,9 @@
         "contribMonthsSinceLast": "36",
         "contribYearsLast20": "10",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -41,7 +43,8 @@
       },
       "derivation": [
         "R_m = round(1820000/12) = 151667c (€1,516.67). R_net = round(151667 * 77 / 100) = 116784c. Base 65% = 98584c, capped at 75% R_net = 87588c (€875.88/mo, €29.20/day). Age 35 & >=24m -> 420d + 2*30d = 480d -> total = 87588 * 480 / 30 = 1401408c (€14,014.08)."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-02-TETO-25-IAS-35000",
@@ -60,7 +63,9 @@
         "contribMonthsSinceLast": "48",
         "contribYearsLast20": "15",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -79,7 +84,8 @@
       },
       "derivation": [
         "R_m = 291667c, R_net = round(291667*69/100) = 201250c, 75% R_net = 150938c > 2.5 IAS = 134283c (€1,342.83/mo, €44.76/day). Age 42 & >=24m -> 540d + 3*45d = 675d -> total = round(134283*675/30) = 3021368c."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-03-SMN-920X14-12880",
@@ -98,7 +104,9 @@
         "contribMonthsSinceLast": "18",
         "contribYearsLast20": "5",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -120,7 +128,8 @@
       },
       "derivation": [
         "14*920 = €12,880 -> R_m = 107333c (>= 92000c RMMG, floor = 1.15 IAS = 61770c). R_net = round(107333*89/100) = 95526c, 75% R_net = 71645c. 65% R_m = 69766c (between floor and cap). Age 27 & 18m -> 210 + 30 = 240d -> total = 558128c."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-04-MAJORACAO-MONOPARENTAL-16800",
@@ -138,7 +147,9 @@
         "contribMonthsSinceLast": "60",
         "contribYearsLast20": "20",
         "majoracao10": true,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -158,7 +169,8 @@
       },
       "derivation": [
         "R_m = 140000c, R_net = 124600c, base 65% = 91000c, +10% = 100100c, capped at 75% R_net = 93450c (+2450c gain). Age 52 >=50 & >=24m -> 540 + 4*60 = 780d -> total = 93450 * 26 = 2429700c."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-05-CAP-75-NET-HIGH-IRS",
@@ -176,7 +188,9 @@
         "contribMonthsSinceLast": "24",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -193,7 +207,8 @@
       },
       "derivation": [
         "R_m = €2,000, deductions 11%+25%=36% -> R_net = €1,280, 75% R_net = €960 < 65% R_m (€1,300) and < 2.5 IAS. 420d = 14m -> €13,440."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-06-FLOOR-100-IAS-LOW-WAGE",
@@ -212,7 +227,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -230,7 +247,8 @@
       },
       "derivation": [
         "Official Segurança Social 2026 Guide (p. 37): R_m = €800 < RMMG €920 -> floor = 1.0 IAS (€537.13). Base 65% = €520, 75% R_net = €534.00. Statutory 1.0 IAS floor takes precedence over 75% net cap -> max(min(52000, 53400), 53713) = €537.13/mo."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-07-FLOOR-100-NET-CAP-VERY-LOW",
@@ -248,7 +266,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -265,7 +285,8 @@
       },
       "derivation": [
         "R_m = €500, R_net = €445. Effective floor = min(1.0 IAS €537.13, 100% R_net €445) = €445.00; floor takes precedence over 75% R_net -> €445.00/mo * 5m = €2,225.00."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-08-FLOOR-115-IAS-AT-RMMG-920",
@@ -284,7 +305,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -302,7 +325,8 @@
       },
       "derivation": [
         "Official Segurança Social 2026 Guide (p. 37): R_m = 11040/12 = €920.00 = RMMG -> qualifiesFloor115 = true (61770c). Floor 1.15 IAS (€617.70) takes precedence over 75% R_net (€614.10) and stays below 100% R_net (€818.80) -> €617.70/mo (€20.59/day)."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-09-FLOOR-115-IAS-UNCONSTRAINED",
@@ -320,7 +344,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -337,7 +363,8 @@
       },
       "derivation": [
         "R_m = €950 >= RMMG €920 -> floor 1.15 IAS = €617.70 (€20.59/day). Base 65% = €617.50 < €617.70 < 75% R_net (€634.13) -> lifted to exact €617.70 floor!"
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-10-ZERO-GROSS-EARNINGS",
@@ -355,7 +382,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -370,7 +399,8 @@
       },
       "derivation": [
         "Zero earnings -> R_m = 0, R_net = 0 -> floor capped at 0, cap = 0 -> €0.00 with zero divide-by-zero."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-11-INELIGIBLE-DAYS-359",
@@ -388,7 +418,9 @@
         "contribMonthsSinceLast": "24",
         "contribYearsLast20": "10",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "daysEligible": false,
@@ -400,7 +432,8 @@
       },
       "derivation": [
         "359 days < 360 statutory prazo de garantia -> ineligible -> €0 and 0 days."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-12-ELIGIBLE-DAYS-360-BOUNDARY",
@@ -418,7 +451,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "daysEligible": true,
@@ -433,7 +468,8 @@
       },
       "derivation": [
         "360 days exactly meets prazo de garantia -> eligible. R_m = €1,500, 65% = €975 < 75% R_net (€1,001.25). Age 35 & <15m -> 180d (6m) -> €5,850.00."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-13-INELIGIBLE-VOLUNTARY-QUIT",
@@ -451,7 +487,9 @@
         "contribMonthsSinceLast": "48",
         "contribYearsLast20": "15",
         "majoracao10": false,
-        "involuntaryIefp": false
+        "involuntaryIefp": false,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "daysEligible": true,
@@ -462,7 +500,8 @@
       },
       "derivation": [
         "involuntaryIefp = false -> ineligible despite 720 days -> €0 and 0 days."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-14-AGE-29-LT15M-150D",
@@ -480,7 +519,9 @@
         "contribMonthsSinceLast": "14",
         "contribYearsLast20": "4",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "150",
@@ -493,7 +534,8 @@
       },
       "derivation": [
         "Age 29 (<30) & 14m (<15) -> 150d; 4y -> 0 blocks. R_m = €1,200, 65% = €780 -> 5m * €780 = €3,900."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-15-AGE-29-15TO23M-210D-BONUS30",
@@ -511,7 +553,9 @@
         "contribMonthsSinceLast": "15",
         "contribYearsLast20": "5",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "210",
@@ -523,7 +567,8 @@
       },
       "derivation": [
         "Age 29 & 15m -> 210d + 1*30d = 240d (8m) * €780 = €6,240."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-16-AGE-29-GE24M-330D",
@@ -541,7 +586,9 @@
         "contribMonthsSinceLast": "24",
         "contribYearsLast20": "9",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "330",
@@ -552,7 +599,8 @@
       },
       "derivation": [
         "Age 29 & 24m -> 330d + 1*30d = 360d (12m) * €780 = €9,360."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-17-AGE-30-LT15M-180D",
@@ -570,7 +618,9 @@
         "contribMonthsSinceLast": "14",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "180",
@@ -580,7 +630,8 @@
       },
       "derivation": [
         "Age 30 (30-39) & 14m -> 180d (6m) * €780 = €4,680."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-18-AGE-39-15TO23M-330D",
@@ -598,7 +649,9 @@
         "contribMonthsSinceLast": "23",
         "contribYearsLast20": "10",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "330",
@@ -610,7 +663,8 @@
       },
       "derivation": [
         "Age 39 & 23m -> 330d + 2*30d = 390d (13m) * €780 = €10,140."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-19-AGE-40-LT15M-210D-BONUS45",
@@ -628,7 +682,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "5",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "210",
@@ -640,7 +696,8 @@
       },
       "derivation": [
         "Age 40 (40-49) & 12m -> 210d + 1*45d = 255d (8.5m) * €780 = €6,630."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-20-AGE-49-15TO23M-360D",
@@ -658,7 +715,9 @@
         "contribMonthsSinceLast": "20",
         "contribYearsLast20": "15",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "360",
@@ -670,7 +729,8 @@
       },
       "derivation": [
         "Age 49 & 20m -> 360d + 3*45d = 495d (16.5m) * €780 = €12,870."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-21-AGE-50-LT15M-270D-BONUS60",
@@ -688,7 +748,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "5",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "270",
@@ -700,7 +762,8 @@
       },
       "derivation": [
         "Age 50 (>=50) & 12m -> 270d + 1*60d = 330d (11m) * €780 = €8,580."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-22-AGE-50-15TO23M-480D",
@@ -718,7 +781,9 @@
         "contribMonthsSinceLast": "18",
         "contribYearsLast20": "10",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "480",
@@ -730,7 +795,8 @@
       },
       "derivation": [
         "Age 50 & 18m -> 480d + 2*60d = 600d (20m) * €780 = €15,600."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-23-AGE-55-GE24M-540D-MAX-BONUS240",
@@ -748,7 +814,9 @@
         "contribMonthsSinceLast": "120",
         "contribYearsLast20": "20",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "baseDurationDays": "540",
@@ -760,7 +828,8 @@
       },
       "derivation": [
         "Age 55 & >=24m -> 540d + 4*60d = 780d (26m) * €780 = €20,280."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-24-MAJORACAO-AT-25-IAS-CAP-ZERO-GAIN",
@@ -778,7 +847,9 @@
         "contribMonthsSinceLast": "36",
         "contribYearsLast20": "10",
         "majoracao10": true,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "monthlyBenefitCents": "134283",
@@ -790,7 +861,8 @@
       },
       "derivation": [
         "Already at 2.5 IAS cap (€1,342.83) without majoração -> +10% majoração cannot exceed 2.5 IAS cap (gain = 0). 540 + 2*45 = 630d (21m) -> 134283 * 21 = 2819943c."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-25-GUIDE-P37-4200-100PCT-NET-FLOOR",
@@ -809,7 +881,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -824,7 +898,8 @@
       },
       "derivation": [
         "Official Segurança Social 2026 Guide (p. 37): €4,200/yr -> R_m = €350.00, R_net = €311.50 (after 11% TSU, 0% IRS). Floor 1.0 IAS (€537.13) capped at 100% R_net = €311.50/mo."
-      ]
+      ],
+      "evaluationDate": "2026-12-30"
     },
     {
       "id": "PT-SD-26-GUIDE-P37-11060-115IAS-FLOOR",
@@ -843,7 +918,9 @@
         "contribMonthsSinceLast": "12",
         "contribYearsLast20": "0",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "ageMonths": "0",
+        "hasPensionQualifying15y": false
       },
       "expected": {
         "eligible": true,
@@ -859,6 +936,301 @@
       },
       "derivation": [
         "Official Segurança Social 2026 Guide (p. 37): €11,060/yr -> R_m = €921.67 >= €920 RMMG -> floor 1.15 IAS = €617.70/mo takes precedence over 75% R_net (€615.22)."
+      ],
+      "evaluationDate": "2026-12-30"
+    },
+    {
+      "id": "PT-SD-27-2027-CAP-25-IAS-36000",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2027",
+      "evaluationDate": "2027-01-15",
+      "sourceRefs": [
+        "Portaria-620-E-2026-1-IAS-555.39",
+        "DL-220-2006-Art29-37"
+      ],
+      "input": {
+        "total12mGrossEur": "36000.00",
+        "irsRatePct": "20",
+        "ageYears": "50",
+        "ageMonths": "0",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "120",
+        "contribYearsLast20": "10",
+        "majoracao10": false,
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
+      },
+      "expected": {
+        "eligible": true,
+        "oldAgePensionExcluded": false,
+        "iasCents": "55539",
+        "cap250IasCents": "138848",
+        "monthlyBenefitCents": "138848",
+        "dailyBenefitCents": "4628",
+        "baseDurationDays": "540",
+        "bonusDurationDays": "120",
+        "totalDurationDays": "660",
+        "totalBenefitCents": "3054656",
+        "atCap250Ias": true,
+        "dl166Active": true
+      },
+      "derivation": [
+        "2027 IAS €555.39 -> 2.5 IAS = €1,388.475 -> €1,388.48/mo (€46.28/d). R=€36,000, RR=€3,000, net=€2,070, 75% net=€1,552.50 > 2.5 IAS. Age 50, >=24m -> 540 + 2*60 = 660d -> €30,546.56."
+      ]
+    },
+    {
+      "id": "PT-SD-28-2027-FLOOR-115-IAS-AT-RMMG-970",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2027",
+      "evaluationDate": "2027-01-15",
+      "sourceRefs": [
+        "Portaria-620-E-2026-1-IAS-555.39",
+        "DL-236-B-2026-RMMG-970"
+      ],
+      "input": {
+        "total12mGrossEur": "11640.00",
+        "irsRatePct": "0",
+        "ageYears": "40",
+        "ageMonths": "0",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "24",
+        "contribYearsLast20": "0",
+        "majoracao10": false,
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "97000",
+        "qualifiesFloor115": true,
+        "statutoryFloorCents": "63870",
+        "monthlyBenefitCents": "63870",
+        "dailyBenefitCents": "2129",
+        "totalDurationDays": "540",
+        "totalBenefitCents": "1149660",
+        "atFloor": true
+      },
+      "derivation": [
+        "2027 RMMG €970.00 -> R=€11,640 -> RR=€970.00 >= RMMG -> floor 1.15 IAS = round(55539*115/100)=63870c (€638.70). 65% RR=€630.50 < €638.70 -> €638.70/mo * 18m = €11,496.60."
+      ]
+    },
+    {
+      "id": "PT-SD-29-2027-SMN-970X14-13580",
+      "kind": "official",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2027",
+      "evaluationDate": "2027-01-15",
+      "sourceRefs": [
+        "DL-236-B-2026-RMMG-970",
+        "DL-220-2006-Art28-29"
+      ],
+      "input": {
+        "total12mGrossEur": "13580.00",
+        "irsRatePct": "0",
+        "ageYears": "27",
+        "ageMonths": "0",
+        "daysWorked24m": "450",
+        "contribMonthsSinceLast": "18",
+        "contribYearsLast20": "5",
+        "majoracao10": false,
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
+      },
+      "expected": {
+        "eligible": true,
+        "refMonthlyGrossCents": "113167",
+        "refMonthlyNetCents": "100719",
+        "qualifiesFloor115": true,
+        "statutoryFloorCents": "63870",
+        "base65MonthlyCents": "73559",
+        "cap75NetCents": "75539",
+        "monthlyBenefitCents": "73559",
+        "dailyBenefitCents": "2452",
+        "baseDurationDays": "210",
+        "bonusDurationDays": "30",
+        "totalDurationDays": "240",
+        "totalBenefitCents": "588472"
+      },
+      "derivation": [
+        "2027 SMN €970*14 = €13,580 -> RR=113167c, net=100719c, 65%=73559c (between 63870c floor and 75539c cap). Age 27, 18m, 5y -> 240d -> €5,884.72."
+      ]
+    },
+    {
+      "id": "PT-SD-30-2026-OLD-AGE-67Y-20Y-EXCLUDED",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "evaluationDate": "2026-01-15",
+      "sourceRefs": [
+        "DL-220-2006-Art18-n3",
+        "Portaria-358-2024-1-66y9m",
+        "DL-187-2007-Art19-15y"
+      ],
+      "input": {
+        "total12mGrossEur": "18000.00",
+        "irsRatePct": "10",
+        "ageYears": "67",
+        "ageMonths": "0",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "240",
+        "contribYearsLast20": "20",
+        "majoracao10": false,
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
+      },
+      "expected": {
+        "eligible": false,
+        "reachedRetirementAge": true,
+        "meetsPensionQualifying15y": true,
+        "oldAgePensionExcluded": true,
+        "monthlyBenefitCents": "0",
+        "totalDurationDays": "0",
+        "totalBenefitCents": "0"
+      },
+      "derivation": [
+        "2026 retirement age 66y9m (801m). Age 67y0m (804m >= 801m) & 20 qualifying years (>=15y) -> Art. 18(3) DL 220/2006 exclusion -> €0.00, 0 days."
+      ]
+    },
+    {
+      "id": "PT-SD-31-2026-OLD-AGE-66Y8M-ELIGIBLE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026",
+      "evaluationDate": "2026-01-15",
+      "sourceRefs": [
+        "DL-220-2006-Art18-n3",
+        "Portaria-358-2024-1-66y9m"
+      ],
+      "input": {
+        "total12mGrossEur": "18000.00",
+        "irsRatePct": "10",
+        "ageYears": "66",
+        "ageMonths": "8",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "240",
+        "contribYearsLast20": "20",
+        "majoracao10": false,
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
+      },
+      "expected": {
+        "eligible": true,
+        "reachedRetirementAge": false,
+        "oldAgePensionExcluded": false,
+        "monthlyBenefitCents": "88875",
+        "totalDurationDays": "780",
+        "totalBenefitCents": "2310750"
+      },
+      "derivation": [
+        "2026 retirement age 66y9m (801m). Age 66y8m (800m < 801m) -> eligible -> €888.75/mo, 780d, €23,107.50."
+      ]
+    },
+    {
+      "id": "PT-SD-32-2027-OLD-AGE-66Y10M-ELIGIBLE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2027",
+      "evaluationDate": "2027-01-15",
+      "sourceRefs": [
+        "DL-220-2006-Art18-n3",
+        "Portaria-476-2025-1-66y11m"
+      ],
+      "input": {
+        "total12mGrossEur": "18000.00",
+        "irsRatePct": "10",
+        "ageYears": "66",
+        "ageMonths": "10",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "240",
+        "contribYearsLast20": "20",
+        "majoracao10": false,
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
+      },
+      "expected": {
+        "eligible": true,
+        "reachedRetirementAge": false,
+        "oldAgePensionExcluded": false,
+        "retirementAgeMonths": "803",
+        "monthlyBenefitCents": "88875",
+        "totalDurationDays": "780",
+        "totalBenefitCents": "2310750"
+      },
+      "derivation": [
+        "2027 retirement age 66y11m (803m). Age 66y10m (802m < 803m) -> eligible -> €888.75/mo, 780d."
+      ]
+    },
+    {
+      "id": "PT-SD-33-2027-OLD-AGE-66Y11M-EXCLUDED",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2027",
+      "evaluationDate": "2027-01-15",
+      "sourceRefs": [
+        "DL-220-2006-Art18-n3",
+        "Portaria-476-2025-1-66y11m",
+        "DL-187-2007-Art19-15y"
+      ],
+      "input": {
+        "total12mGrossEur": "18000.00",
+        "irsRatePct": "10",
+        "ageYears": "66",
+        "ageMonths": "11",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "240",
+        "contribYearsLast20": "10",
+        "majoracao10": false,
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": true
+      },
+      "expected": {
+        "eligible": false,
+        "reachedRetirementAge": true,
+        "meetsPensionQualifying15y": true,
+        "oldAgePensionExcluded": true,
+        "retirementAgeMonths": "803",
+        "monthlyBenefitCents": "0",
+        "totalDurationDays": "0",
+        "totalBenefitCents": "0"
+      },
+      "derivation": [
+        "2027 retirement age 66y11m (803m). Age 66y11m (803m >= 803m) & explicit lifetime 15y pension qualifying -> Art. 18(3) exclusion -> €0.00, 0 days."
+      ]
+    },
+    {
+      "id": "PT-SD-34-2026-12-31-DL166-TRANSITION",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "pt-subsidio-desemprego-2026-dl166",
+      "evaluationDate": "2026-12-31",
+      "sourceRefs": [
+        "DL-166-2026-Art49-63",
+        "Portaria-480-A-2025-1-IAS-537.13"
+      ],
+      "input": {
+        "total12mGrossEur": "35000.00",
+        "irsRatePct": "20",
+        "ageYears": "42",
+        "ageMonths": "0",
+        "daysWorked24m": "720",
+        "contribMonthsSinceLast": "48",
+        "contribYearsLast20": "15",
+        "majoracao10": false,
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
+      },
+      "expected": {
+        "eligible": true,
+        "iasCents": "53713",
+        "cap250IasCents": "134283",
+        "monthlyBenefitCents": "134283",
+        "totalDurationDays": "675",
+        "dl166Active": true
+      },
+      "derivation": [
+        "2026-12-31 transition day: DL 166/2026 PSU active (dl166Active=true) while 2026 IAS €537.13 & 2.5 IAS €1,342.83 still apply until 2027-01-01."
       ]
     }
   ],
@@ -1119,55 +1491,57 @@
         ]
       },
       "cap250IasBoundary": {
-        "basis": "PT-SD-BOUNDARY-CAP-250IAS",
+        "basis": "PT-SD-BOUNDARY-CAP-250IAS-2027",
         "field": "total12mGrossEur",
         "outputId": "monthlyBenefitCents",
+        "evaluationDate": "2027-01-15",
         "before": [
           {
-            "total12mGrossEur": "24780.00",
+            "total12mGrossEur": "25620.00",
             "irsRatePct": "0"
           },
-          134225
+          138775
         ],
         "at": [
           {
-            "total12mGrossEur": "24800.00",
+            "total12mGrossEur": "25640.00",
             "irsRatePct": "0"
           },
-          134283
+          138848
         ],
         "after": [
           {
             "total12mGrossEur": "40000.00",
             "irsRatePct": "0"
           },
-          134283
+          138848
         ]
       },
       "floor115RmmgBoundary": {
-        "basis": "PT-SD-BOUNDARY-FLOOR-115IAS",
+        "basis": "PT-SD-BOUNDARY-FLOOR-115IAS-2027",
         "field": "total12mGrossEur",
         "outputId": "statutoryFloorCents",
+        "evaluationDate": "2027-01-15",
         "before": [
           {
-            "total12mGrossEur": "11039.88",
+            "total12mGrossEur": "11639.88",
             "irsRatePct": "0"
           },
-          53713
+          55539
         ],
         "at": [
           {
-            "total12mGrossEur": "11040.00",
+            "total12mGrossEur": "11640.00",
             "irsRatePct": "0"
           },
-          61770
+          63870
         ],
         "after": [
           {
-            "total12mGrossEur": "12880.00",
+            "total12mGrossEur": "13580.00",
             "irsRatePct": "0"
           },
-          61770
+          63870
         ]
       },
       "age30DurationJump": {
@@ -1272,6 +1646,36 @@
             "contribYearsLast20": "10"
           },
           90
+        ]
+      },
+      "oldAgeRetirementBoundary": {
+        "basis": "PT-SD-BOUNDARY-OLD-AGE-66Y11M-2027",
+        "field": "ageMonths",
+        "outputId": "totalDurationDays",
+        "evaluationDate": "2027-01-15",
+        "before": [
+          {
+            "ageYears": "66",
+            "ageMonths": "10",
+            "contribYearsLast20": "20"
+          },
+          780
+        ],
+        "at": [
+          {
+            "ageYears": "66",
+            "ageMonths": "11",
+            "contribYearsLast20": "20"
+          },
+          0
+        ],
+        "after": [
+          {
+            "ageYears": "67",
+            "ageMonths": "0",
+            "contribYearsLast20": "20"
+          },
+          0
         ]
       }
     }

@@ -12,14 +12,15 @@ if (!ptCalcMod) {
 
 const {
   isLawReviewDue,
+  DEFAULT_EVALUATION_DATE,
   MAX_TOTAL_12M_GROSS_CENTS,
   MAX_IRS_RATE_PCT,
   MIN_INPUT_AGE,
   MAX_INPUT_AGE,
+  MAX_INPUT_AGE_MONTHS,
   MAX_DAYS_WORKED_24M,
   MAX_CONTRIB_MONTHS,
   MAX_CONTRIB_YEARS_LAST20,
-  CAP_250_IAS_CENTS,
   DEFAULT_STATE,
   SCENARIO_PRESETS,
   fmtEurCents,
@@ -75,6 +76,12 @@ if (typeof document !== 'undefined') {
       max: MAX_INPUT_AGE,
       default: DEFAULT_STATE.ageYears
     },
+    ageMonths: {
+      type: 'int',
+      min: 0,
+      max: MAX_INPUT_AGE_MONTHS,
+      default: DEFAULT_STATE.ageMonths
+    },
     daysWorked24m: {
       type: 'int',
       min: 0,
@@ -100,10 +107,21 @@ if (typeof document !== 'undefined') {
     involuntaryIefp: {
       type: 'boolean',
       default: DEFAULT_STATE.involuntaryIefp
+    },
+    hasPensionQualifying15y: {
+      type: 'boolean',
+      default: DEFAULT_STATE.hasPensionQualifying15y
     }
   }, {
     normalizeState: safeHydrateStorageState
   });
+
+  const PERIOD_BTN_MAP = [
+    ['2027-01-01', 'period2027Btn'],
+    ['2026-12-31', 'period2026Dl166Btn'],
+    ['2026-12-30', 'period2026Btn']
+  ];
+  let activePeriodDate = DEFAULT_EVALUATION_DATE;
 
   const PRESET_BTN_MAP = [
     ['salMedio', 'presetSalMedioBtn'],
@@ -116,11 +134,13 @@ if (typeof document !== 'undefined') {
     return a.total12mGrossCents === b.total12mGrossCents &&
       a.irsRatePct === b.irsRatePct &&
       a.ageYears === b.ageYears &&
+      a.ageMonths === b.ageMonths &&
       a.daysWorked24m === b.daysWorked24m &&
       a.contribMonthsSinceLast === b.contribMonthsSinceLast &&
       a.contribYearsLast20 === b.contribYearsLast20 &&
       Boolean(a.majoracao10) === Boolean(b.majoracao10) &&
-      Boolean(a.involuntaryIefp) === Boolean(b.involuntaryIefp);
+      Boolean(a.involuntaryIefp) === Boolean(b.involuntaryIefp) &&
+      Boolean(a.hasPensionQualifying15y) === Boolean(b.hasPensionQualifying15y);
   }
 
   let invalidScenarioHashReason = null;
@@ -193,6 +213,18 @@ if (typeof document !== 'undefined') {
         stepMax: MAX_INPUT_AGE
       },
       {
+        id: 'ageMonthsInput',
+        field: 'ageMonths',
+        parse: raw => parseBoundedIntStrict(raw, { min: 0, max: MAX_INPUT_AGE_MONTHS }),
+        formatDisplay: val => String(val),
+        formatFocus: val => String(val),
+        stepDownId: 'ageMonthsDown',
+        stepUpId: 'ageMonthsUp',
+        stepDelta: 1,
+        stepMin: 0,
+        stepMax: MAX_INPUT_AGE_MONTHS
+      },
+      {
         id: 'daysWorkedInput',
         field: 'daysWorked24m',
         parse: raw => parseBoundedIntStrict(raw, { min: 0, max: MAX_DAYS_WORKED_24M }),
@@ -239,16 +271,24 @@ if (typeof document !== 'undefined') {
         }
       }
 
+      for (const [periodDate, btnId] of PERIOD_BTN_MAP) {
+        const btn = el(btnId);
+        if (btn) btn.setAttribute('aria-pressed', String(activePeriodDate === periodDate));
+      }
+
       const majBtn = el('majoracaoBtn');
       if (majBtn) majBtn.setAttribute('aria-pressed', String(Boolean(state.majoracao10)));
       const invBtn = el('involuntaryBtn');
       if (invBtn) invBtn.setAttribute('aria-pressed', String(Boolean(state.involuntaryIefp)));
+      const penBtn = el('pension15yBtn');
+      if (penBtn) penBtn.setAttribute('aria-pressed', String(Boolean(state.hasPensionQualifying15y)));
 
+      const activeRmmg14 = activePeriodDate.startsWith('2026') ? 1288000 : 1358000;
       const smnBtn = el('setSmnBtn');
       if (smnBtn) {
         const hasUnrelatedDraft = draftKeys.some(k => k !== 'total12mGrossCents');
         const alreadySmn = !invalidScenarioHashReason && !Object.hasOwn(drafts, 'total12mGrossCents') &&
-          state.total12mGrossCents === 1288000;
+          state.total12mGrossCents === activeRmmg14;
         smnBtn.disabled = hasUnrelatedDraft || alreadySmn;
       }
 
@@ -299,7 +339,7 @@ if (typeof document !== 'undefined') {
         return retractAllOutputs(t.invalidHashHint);
       }
 
-      const res = evaluateRuntimeWithDrafts(state, drafts);
+      const res = evaluateRuntimeWithDrafts(state, drafts, { evaluationDate: activePeriodDate });
 
       if (!res.ok || (hasDraftError && draftKeys.length > 0)) {
         const badInput = res.errorDomId ? el(res.errorDomId) : null;
@@ -309,6 +349,7 @@ if (typeof document !== 'undefined') {
         if (res.status === 'notApplicable') errMsg = t.dateNotApplicableHint;
         else if (res.errorKind === 'irs') errMsg = t.invalidIrsFmt;
         else if (res.errorKind === 'age') errMsg = t.invalidAgeFmt;
+        else if (res.errorKind === 'ageMonths') errMsg = t.invalidAgeMonthsFmt;
         else if (res.errorKind === 'days') errMsg = t.invalidDaysFmt;
         else if (res.errorKind === 'months') errMsg = t.invalidMonthsFmt;
         else if (res.errorKind === 'years20') errMsg = t.invalidYears20Fmt;
@@ -342,17 +383,18 @@ if (typeof document !== 'undefined') {
 
       el('traceRuleVal').textContent = res.snapshot.ruleSetId;
 
-      const maxBar = Math.max(1, res.base65MonthlyCents, res.cap75NetCents, CAP_250_IAS_CENTS, res.monthlyBenefitCents);
+      const cap250 = res.cap250IasCents;
+      const maxBar = Math.max(1, res.base65MonthlyCents, res.cap75NetCents, cap250, res.monthlyBenefitCents);
       const pctW = v => `${Math.min(100, Math.max(0, Math.round((v / maxBar) * 1000) / 10))}%`;
 
       el('barBase65Val').textContent = fmtM(res.base65MonthlyCents);
       el('barCap75Val').textContent = fmtM(res.cap75NetCents);
-      el('barCapIasVal').textContent = fmtM(CAP_250_IAS_CENTS);
+      el('barCapIasVal').textContent = fmtM(cap250);
       bFinVal.textContent = fmtM(res.monthlyBenefitCents);
 
       b65Fill.style.width = pctW(res.base65MonthlyCents);
       b75Fill.style.width = pctW(res.cap75NetCents);
-      bIasFill.style.width = pctW(CAP_250_IAS_CENTS);
+      bIasFill.style.width = pctW(cap250);
       bFinFill.style.width = pctW(res.monthlyBenefitCents);
 
       b65Fill.classList.remove('is-winner');
@@ -391,17 +433,27 @@ if (typeof document !== 'undefined') {
 
       if (!res.eligible) {
         pill.dataset.status = 'warn';
-        pill.textContent = t.statusIneligible;
         banner.dataset.tone = 'warn';
-        banner.textContent = !res.daysEligible
-          ? t.insightIneligibleDaysFmt.replaceAll('{days}', String(res.daysWorked24m))
-          : t.insightIneligibleVoluntary;
+        if (res.oldAgePensionExcluded) {
+          const retY = Math.floor(res.retirementAgeMonths / 12);
+          const retM = res.retirementAgeMonths % 12;
+          const retAgeStr = L === 'pt' ? `${retY}a ${retM}m` : `${retY}y ${retM}m`;
+          pill.textContent = t.statusOldAgeExcluded;
+          banner.textContent = t.insightOldAgeExcludedFmt.replaceAll('{retAge}', retAgeStr);
+        } else if (!res.daysEligible) {
+          pill.textContent = t.statusIneligible;
+          const tpl = res.dl166Active ? t.insightIneligibleDaysPsuFmt : t.insightIneligibleDaysFmt;
+          banner.textContent = tpl.replaceAll('{days}', String(res.daysWorked24m));
+        } else {
+          pill.textContent = t.statusIneligible;
+          banner.textContent = t.insightIneligibleVoluntary;
+        }
       } else {
         pill.dataset.status = 'ok';
         let capNote = t.insightStandardNote;
         if (res.atCap250Ias) {
           pill.textContent = t.statusCap250Fmt;
-          capNote = t.insightCap250Note;
+          capNote = t.insightCap250Note.replaceAll('{cap250}', fmtM(res.cap250IasCents));
         } else if (res.atCap75Net) {
           pill.textContent = t.statusCap75Fmt;
           capNote = t.insightCap75Note.replaceAll('{cap75}', fmtM(res.cap75NetCents));
@@ -409,6 +461,8 @@ if (typeof document !== 'undefined') {
           pill.textContent = res.qualifiesFloor115 ? t.statusFloor115Fmt : t.statusFloor100Fmt;
           capNote = res.qualifiesFloor115
             ? t.insightFloor115Note
+              .replaceAll('{floor115}', fmtM(res.floor115IasCents))
+              .replaceAll('{rmmg}', fmtM(res.rmmgCents))
             : t.insightFloor100Note.replaceAll('{floor}', fmtM(res.effectiveFloorCents));
         } else {
           pill.textContent = t.statusEligibleFmt.replaceAll('{days}', String(res.totalDurationDays));
@@ -486,8 +540,9 @@ if (typeof document !== 'undefined') {
         [{ kind: 'text', value: 'Eligible (≥360 days/24m & involuntary/IEFP)' }, { kind: 'text', value: res.eligible ? 'true' : 'false' }, { kind: 'text', value: `${res.daysWorked24m} days` }],
         [{ kind: 'text', value: 'Base 65% Reference Remuneration' }, { kind: 'validated-number', minor: BigInt(res.base65MonthlyCents), digits: 2 }, { kind: 'text', value: 'EUR/month' }],
         [{ kind: 'text', value: '75% Net Reference Cap' }, { kind: 'validated-number', minor: BigInt(res.cap75NetCents), digits: 2 }, { kind: 'text', value: 'EUR/month' }],
-        [{ kind: 'text', value: '2.5 IAS Statutory Cap (2026)' }, { kind: 'validated-number', minor: BigInt(CAP_250_IAS_CENTS), digits: 2 }, { kind: 'text', value: 'EUR/month (IAS €537.13)' }],
-        [{ kind: 'text', value: 'Effective Statutory Floor' }, { kind: 'validated-number', minor: BigInt(res.effectiveFloorCents), digits: 2 }, { kind: 'text', value: res.qualifiesFloor115 ? '1.15 IAS (€617.70, R >= €920)' : '1.0 IAS (€537.13)' }],
+        [{ kind: 'text', value: '2.5 IAS Statutory Cap' }, { kind: 'validated-number', minor: BigInt(res.cap250IasCents), digits: 2 }, { kind: 'text', value: `EUR/month (IAS €${formatCentsForInput(res.iasCents)}, rule ${res.snapshot.ruleSetId})` }],
+        [{ kind: 'text', value: 'Effective Statutory Floor' }, { kind: 'validated-number', minor: BigInt(res.effectiveFloorCents), digits: 2 }, { kind: 'text', value: res.qualifiesFloor115 ? `1.15 IAS (€${formatCentsForInput(res.floor115IasCents)}, R >= €${formatCentsForInput(res.rmmgCents)})` : `1.0 IAS (€${formatCentsForInput(res.iasCents)})` }],
+        [{ kind: 'text', value: 'Old-Age Pension Exclusion (Art. 18(3))' }, { kind: 'text', value: res.oldAgePensionExcluded ? 'excluded' : 'not-excluded' }, { kind: 'text', value: `Age ${res.ageYears}y ${res.ageMonths}m vs ${Math.floor(res.retirementAgeMonths / 12)}y ${res.retirementAgeMonths % 12}m` }],
         [{ kind: 'text', value: '+10% Majoração Applied' }, { kind: 'text', value: res.majoracao10 ? 'true' : 'false' }, { kind: 'text', value: `Gain +${formatCentsForInput(res.majoracaoGainMonthlyCents)} EUR/month` }],
         [{ kind: 'text', value: 'Monthly Benefit (Days 1–180 & Days 181+)' }, { kind: 'validated-number', minor: BigInt(res.monthlyBenefitCents), digits: 2 }, { kind: 'text', value: 'EUR/month (IRS & SS exempt, 0% cut)' }],
         [{ kind: 'text', value: 'Daily Benefit (÷30)' }, { kind: 'validated-number', minor: BigInt(res.dailyBenefitCents), digits: 2 }, { kind: 'text', value: 'EUR/day' }],
@@ -525,13 +580,22 @@ if (typeof document !== 'undefined') {
     invalidScenarioHashReason = null;
     workbench.render();
   };
-  for (const inputId of ['gross12mInput', 'irsRateInput', 'ageInput', 'daysWorkedInput', 'contribMonthsInput', 'contribYearsInput']) {
+  for (const inputId of ['gross12mInput', 'irsRateInput', 'ageInput', 'ageMonthsInput', 'daysWorkedInput', 'contribMonthsInput', 'contribYearsInput']) {
     const inp = el(inputId);
     if (inp) inp.addEventListener('input', clearInvalidHashOnInteraction);
   }
-  for (const btnId of ['gross12mDown', 'gross12mUp', 'irsRateDown', 'irsRateUp', 'ageDown', 'ageUp', 'daysWorkedDown', 'daysWorkedUp', 'contribMonthsDown', 'contribMonthsUp', 'contribYearsDown', 'contribYearsUp', 'resetBtn']) {
+  for (const btnId of ['gross12mDown', 'gross12mUp', 'irsRateDown', 'irsRateUp', 'ageDown', 'ageUp', 'ageMonthsDown', 'ageMonthsUp', 'daysWorkedDown', 'daysWorkedUp', 'contribMonthsDown', 'contribMonthsUp', 'contribYearsDown', 'contribYearsUp', 'resetBtn']) {
     const b = el(btnId);
     if (b) b.addEventListener('click', clearInvalidHashOnInteraction, true);
+  }
+
+  for (const [periodDate, btnId] of PERIOD_BTN_MAP) {
+    const btn = el(btnId);
+    if (!btn) continue;
+    btn.onclick = () => {
+      activePeriodDate = periodDate;
+      workbench.render();
+    };
   }
 
   for (const [presetKey, btnId] of PRESET_BTN_MAP) {
@@ -571,6 +635,18 @@ if (typeof document !== 'undefined') {
     };
   }
 
+  const penBtn = el('pension15yBtn');
+  if (penBtn) {
+    penBtn.onclick = () => {
+      invalidScenarioHashReason = null;
+      const cur = workbench.getState();
+      workbench.applyMutation({
+        patch: { hasPensionQualifying15y: !cur.hasPensionQualifying15y },
+        mergeKey: 'toggle-pension15y'
+      });
+    };
+  }
+
   const smnBtn = el('setSmnBtn');
   if (smnBtn) {
     smnBtn.onclick = () => {
@@ -581,8 +657,9 @@ if (typeof document !== 'undefined') {
       if (document.activeElement && document.activeElement.id === 'gross12mInput') {
         document.activeElement.blur();
       }
+      const smn14Cents = activePeriodDate.startsWith('2026') ? 1288000 : 1358000;
       workbench.applyMutation({
-        patch: { total12mGrossCents: 1288000 },
+        patch: { total12mGrossCents: smn14Cents },
         clearFieldDrafts: ['total12mGrossCents'],
         mergeKey: 'set-smn-14m'
       });

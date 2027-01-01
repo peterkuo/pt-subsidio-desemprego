@@ -62,12 +62,12 @@
     },
     "cap250IasBoundary": {
       "kind": "boundary",
-      "basis": "PT-SD-BOUNDARY-CAP-250IAS",
+      "basis": "PT-SD-BOUNDARY-CAP-250IAS-2027",
       "regional": true
     },
     "floor115RmmgBoundary": {
       "kind": "boundary",
-      "basis": "PT-SD-BOUNDARY-FLOOR-115IAS",
+      "basis": "PT-SD-BOUNDARY-FLOOR-115IAS-2027",
       "regional": true
     },
     "age30DurationJump": {
@@ -88,6 +88,11 @@
     "bonus5YearBlockJump": {
       "kind": "boundary",
       "basis": "PT-SD-BOUNDARY-BONUS-5Y",
+      "regional": true
+    },
+    "oldAgeRetirementBoundary": {
+      "kind": "boundary",
+      "basis": "PT-SD-BOUNDARY-OLD-AGE-66Y11M-2027",
       "regional": true
     }
   }

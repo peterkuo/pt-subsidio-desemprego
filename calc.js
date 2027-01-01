@@ -1,8 +1,10 @@
 'use strict';
 
-// Single-source-of-truth adapter delegating all Portugal Segurança Social 2026
-// Subsídio de Desemprego (Decreto-Lei n.º 220/2006, Portaria n.º 480-A/2025/1 IAS €537.13,
-// Decreto-Lei n.º 139/2025 RMMG €920.00) exact EUR-cent BigInt calculations to calculator-kit.
+// Single-source-of-truth adapter delegating all Portugal Segurança Social 2026–2027
+// Subsídio de Desemprego (Decreto-Lei n.º 220/2006, DL n.º 166/2026,
+// Portaria n.º 620-E/2026/1 IAS 2027 €555.39, DL n.º 236-B/2026 RMMG 2027 €970.00,
+// Portaria n.º 476/2025/1 66y11m; 2026 historical: IAS €537.13, RMMG €920.00, 66y9m)
+// exact EUR-cent BigInt calculations to calculator-kit.
 const PtSubsidioDesempregoCalc = (() => {
 const isNodeCjs = typeof module !== 'undefined' && typeof require === 'function';
 const CK = isNodeCjs
@@ -17,9 +19,9 @@ if (!CK || !DESCRIPTOR) {
 }
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
-const PT_PARAMS = DESCRIPTOR.params.pt2026;
+const PT_PARAMS = DESCRIPTOR.params.pt2027;
 
-const DEFAULT_EVALUATION_DATE = '2026-12-30';
+const DEFAULT_EVALUATION_DATE = '2027-01-01';
 
 const LAW_META = Object.freeze({
   region: 'PT',
@@ -50,6 +52,7 @@ const MAX_TOTAL_12M_GROSS_CENTS = Number(PT_PARAMS.maxTotal12mGrossCents);
 const MAX_IRS_RATE_PCT = Number(PT_PARAMS.maxIrsRatePct);
 const MIN_INPUT_AGE = Number(PT_PARAMS.minInputAge);
 const MAX_INPUT_AGE = Number(PT_PARAMS.maxInputAge);
+const MAX_INPUT_AGE_MONTHS = Number(PT_PARAMS.maxInputAgeMonths);
 const MAX_DAYS_WORKED_24M = Number(PT_PARAMS.maxDaysWorked24m);
 const MAX_CONTRIB_MONTHS = Number(PT_PARAMS.maxContribMonths);
 const MAX_CONTRIB_YEARS_LAST20 = Number(PT_PARAMS.maxContribYearsLast20);
@@ -64,11 +67,13 @@ const DEFAULT_STATE = Object.freeze({
   total12mGrossCents: 1820000,
   irsRatePct: 12,
   ageYears: 35,
+  ageMonths: 0,
   daysWorked24m: 720,
   contribMonthsSinceLast: 36,
   contribYearsLast20: 10,
   majoracao10: false,
-  involuntaryIefp: true
+  involuntaryIefp: true,
+  hasPensionQualifying15y: false
 });
 
 const SCENARIO_PRESETS = Object.freeze({
@@ -77,31 +82,37 @@ const SCENARIO_PRESETS = Object.freeze({
     total12mGrossCents: 3500000,
     irsRatePct: 20,
     ageYears: 42,
+    ageMonths: 0,
     daysWorked24m: 720,
     contribMonthsSinceLast: 48,
     contribYearsLast20: 15,
     majoracao10: false,
-    involuntaryIefp: true
+    involuntaryIefp: true,
+    hasPensionQualifying15y: false
   }),
   smnMin: Object.freeze({
-    total12mGrossCents: 1288000,
+    total12mGrossCents: 1358000,
     irsRatePct: 0,
     ageYears: 27,
+    ageMonths: 0,
     daysWorked24m: 450,
     contribMonthsSinceLast: 18,
     contribYearsLast20: 5,
     majoracao10: false,
-    involuntaryIefp: true
+    involuntaryIefp: true,
+    hasPensionQualifying15y: false
   }),
   majoracao: Object.freeze({
     total12mGrossCents: 1680000,
     irsRatePct: 0,
     ageYears: 52,
+    ageMonths: 0,
     daysWorked24m: 720,
     contribMonthsSinceLast: 60,
     contribYearsLast20: 20,
     majoracao10: true,
-    involuntaryIefp: true
+    involuntaryIefp: true,
+    hasPensionQualifying15y: false
   })
 });
 
@@ -224,6 +235,7 @@ function parseBoundedIntStrict(raw, { min = 0, max = MAX_CONTRIB_MONTHS } = {}) 
 const INT_FIELD_SPECS = Object.freeze([
   { key: 'irsRatePct', domId: 'irsRateInput', kind: 'irs', min: 0, max: MAX_IRS_RATE_PCT },
   { key: 'ageYears', domId: 'ageInput', kind: 'age', min: MIN_INPUT_AGE, max: MAX_INPUT_AGE },
+  { key: 'ageMonths', domId: 'ageMonthsInput', kind: 'ageMonths', min: 0, max: MAX_INPUT_AGE_MONTHS },
   { key: 'daysWorked24m', domId: 'daysWorkedInput', kind: 'days', min: 0, max: MAX_DAYS_WORKED_24M },
   { key: 'contribMonthsSinceLast', domId: 'contribMonthsInput', kind: 'months', min: 0, max: MAX_CONTRIB_MONTHS },
   { key: 'contribYearsLast20', domId: 'contribYearsInput', kind: 'years20', min: 0, max: MAX_CONTRIB_YEARS_LAST20 }
@@ -233,17 +245,20 @@ const RUNTIME_STATE_ALLOWED_KEYS = new Set([
   'total12mGrossCents',
   'irsRatePct',
   'ageYears',
+  'ageMonths',
   'daysWorked24m',
   'contribMonthsSinceLast',
   'contribYearsLast20',
   'majoracao10',
-  'involuntaryIefp'
+  'involuntaryIefp',
+  'hasPensionQualifying15y'
 ]);
 
 const RUNTIME_DRAFT_ALLOWED_KEYS = new Set([
   'total12mGrossCents',
   'irsRatePct',
   'ageYears',
+  'ageMonths',
   'daysWorked24m',
   'contribMonthsSinceLast',
   'contribYearsLast20'
@@ -280,6 +295,9 @@ function validateRuntimeStateStrict(state) {
   if (typeof state.involuntaryIefp !== 'boolean') {
     return { ok: false, status: 'invalid', errorField: 'involuntaryIefp', errorDomId: null, errorKind: 'bool', reason: 'invalid-involuntaryIefp' };
   }
+  if (typeof state.hasPensionQualifying15y !== 'boolean') {
+    return { ok: false, status: 'invalid', errorField: 'hasPensionQualifying15y', errorDomId: null, errorKind: 'bool', reason: 'invalid-hasPensionQualifying15y' };
+  }
   return { ok: true };
 }
 
@@ -300,11 +318,13 @@ function normalizeStateRuntime(raw) {
     total12mGrossCents: Object.hasOwn(raw, 'total12mGrossCents') ? raw.total12mGrossCents : DEFAULT_STATE.total12mGrossCents,
     irsRatePct: Object.hasOwn(raw, 'irsRatePct') ? raw.irsRatePct : DEFAULT_STATE.irsRatePct,
     ageYears: Object.hasOwn(raw, 'ageYears') ? raw.ageYears : DEFAULT_STATE.ageYears,
+    ageMonths: Object.hasOwn(raw, 'ageMonths') ? raw.ageMonths : DEFAULT_STATE.ageMonths,
     daysWorked24m: Object.hasOwn(raw, 'daysWorked24m') ? raw.daysWorked24m : DEFAULT_STATE.daysWorked24m,
     contribMonthsSinceLast: Object.hasOwn(raw, 'contribMonthsSinceLast') ? raw.contribMonthsSinceLast : DEFAULT_STATE.contribMonthsSinceLast,
     contribYearsLast20: Object.hasOwn(raw, 'contribYearsLast20') ? raw.contribYearsLast20 : DEFAULT_STATE.contribYearsLast20,
     majoracao10: Object.hasOwn(raw, 'majoracao10') ? raw.majoracao10 : DEFAULT_STATE.majoracao10,
-    involuntaryIefp: Object.hasOwn(raw, 'involuntaryIefp') ? raw.involuntaryIefp : DEFAULT_STATE.involuntaryIefp
+    involuntaryIefp: Object.hasOwn(raw, 'involuntaryIefp') ? raw.involuntaryIefp : DEFAULT_STATE.involuntaryIefp,
+    hasPensionQualifying15y: Object.hasOwn(raw, 'hasPensionQualifying15y') ? raw.hasPensionQualifying15y : DEFAULT_STATE.hasPensionQualifying15y
   };
   const check = validateRuntimeStateStrict(merged);
   if (!check.ok) {
@@ -329,16 +349,18 @@ function encodeScenarioHash(cleanState) {
     g: String(cleanState.total12mGrossCents),
     irs: String(cleanState.irsRatePct),
     age: String(cleanState.ageYears),
+    am: String(cleanState.ageMonths),
     d24: String(cleanState.daysWorked24m),
     cm: String(cleanState.contribMonthsSinceLast),
     y20: String(cleanState.contribYearsLast20),
     maj: cleanState.majoracao10 ? '1' : '0',
-    inv: cleanState.involuntaryIefp ? '1' : '0'
+    inv: cleanState.involuntaryIefp ? '1' : '0',
+    p15: cleanState.hasPensionQualifying15y ? '1' : '0'
   });
   return '#' + p.toString();
 }
 
-const SCENARIO_HASH_KEYS = Object.freeze(['g', 'irs', 'age', 'd24', 'cm', 'y20', 'maj', 'inv']);
+const SCENARIO_HASH_KEYS = Object.freeze(['g', 'irs', 'age', 'am', 'd24', 'cm', 'y20', 'maj', 'inv', 'p15']);
 
 // Distinguishes:
 // - null: no hash present ("" or "#")
@@ -391,11 +413,12 @@ function parseScenarioHash(hashStr) {
   const g = parseParam('g', 0, MAX_TOTAL_12M_GROSS_CENTS, DEFAULT_STATE.total12mGrossCents);
   const irs = parseParam('irs', 0, MAX_IRS_RATE_PCT, DEFAULT_STATE.irsRatePct);
   const age = parseParam('age', MIN_INPUT_AGE, MAX_INPUT_AGE, DEFAULT_STATE.ageYears);
+  const am = parseParam('am', 0, MAX_INPUT_AGE_MONTHS, DEFAULT_STATE.ageMonths);
   const d24 = parseParam('d24', 0, MAX_DAYS_WORKED_24M, DEFAULT_STATE.daysWorked24m);
   const cm = parseParam('cm', 0, MAX_CONTRIB_MONTHS, DEFAULT_STATE.contribMonthsSinceLast);
   const y20 = parseParam('y20', 0, MAX_CONTRIB_YEARS_LAST20, DEFAULT_STATE.contribYearsLast20);
 
-  for (const res of [g, irs, age, d24, cm, y20]) {
+  for (const res of [g, irs, age, am, d24, cm, y20]) {
     if (!res.ok) return { ok: false, invalidHash: true, reason: res.reason };
   }
 
@@ -417,6 +440,15 @@ function parseScenarioHash(hashStr) {
     invVal = rawInv === '1';
   }
 
+  let p15Val = DEFAULT_STATE.hasPensionQualifying15y;
+  if (p.has('p15')) {
+    const rawP15 = p.get('p15');
+    if (rawP15 !== '0' && rawP15 !== '1') {
+      return { ok: false, invalidHash: true, reason: 'invalid-hash-p15' };
+    }
+    p15Val = rawP15 === '1';
+  }
+
   return {
     ok: true,
     invalidHash: false,
@@ -424,11 +456,13 @@ function parseScenarioHash(hashStr) {
       total12mGrossCents: g.value,
       irsRatePct: irs.value,
       ageYears: age.value,
+      ageMonths: am.value,
       daysWorked24m: d24.value,
       contribMonthsSinceLast: cm.value,
       contribYearsLast20: y20.value,
       majoracao10: majVal,
-      involuntaryIefp: invVal
+      involuntaryIefp: invVal,
+      hasPensionQualifying15y: p15Val
     }
   };
 }
@@ -457,11 +491,22 @@ function projectSnapshotToResult(cleanState, snapshot, dateCtx) {
     total12mGrossCents: intOut('checkedTotal12mGrossCents'),
     irsRatePct: intOut('checkedIrsRatePct'),
     ageYears: intOut('checkedAgeYears'),
+    ageMonths: intOut('checkedAgeMonths'),
     daysWorked24m: intOut('checkedDaysWorked24m'),
     contribMonthsSinceLast: intOut('checkedContribMonths'),
     contribYearsLast20: intOut('checkedContribYearsLast20'),
     majoracao10: Boolean(cleanState.majoracao10),
     involuntaryIefp: Boolean(cleanState.involuntaryIefp),
+    hasPensionQualifying15y: Boolean(cleanState.hasPensionQualifying15y),
+    reachedRetirementAge: Boolean(out.reachedRetirementAge),
+    meetsPensionQualifying15y: Boolean(out.meetsPensionQualifying15y),
+    oldAgePensionExcluded: Boolean(out.oldAgePensionExcluded),
+    iasCents: intOut('iasCents'),
+    rmmgCents: intOut('rmmgCents'),
+    cap250IasCents: intOut('cap250IasCents'),
+    floor115IasCents: intOut('floor115IasCents'),
+    retirementAgeMonths: intOut('retirementAgeMonths'),
+    dl166Active: Boolean(out.dl166Active),
     daysEligible: Boolean(out.daysEligible),
     eligible: Boolean(out.eligible),
     refMonthlyGrossCents: intOut('refMonthlyGrossCents'),
@@ -618,11 +663,13 @@ function evaluateRuntimeWithDrafts(state = DEFAULT_STATE, drafts = {}, options =
     total12mGrossCents: Object.hasOwn(state, 'total12mGrossCents') ? state.total12mGrossCents : DEFAULT_STATE.total12mGrossCents,
     irsRatePct: Object.hasOwn(state, 'irsRatePct') ? state.irsRatePct : DEFAULT_STATE.irsRatePct,
     ageYears: Object.hasOwn(state, 'ageYears') ? state.ageYears : DEFAULT_STATE.ageYears,
+    ageMonths: Object.hasOwn(state, 'ageMonths') ? state.ageMonths : DEFAULT_STATE.ageMonths,
     daysWorked24m: Object.hasOwn(state, 'daysWorked24m') ? state.daysWorked24m : DEFAULT_STATE.daysWorked24m,
     contribMonthsSinceLast: Object.hasOwn(state, 'contribMonthsSinceLast') ? state.contribMonthsSinceLast : DEFAULT_STATE.contribMonthsSinceLast,
     contribYearsLast20: Object.hasOwn(state, 'contribYearsLast20') ? state.contribYearsLast20 : DEFAULT_STATE.contribYearsLast20,
     majoracao10: Object.hasOwn(state, 'majoracao10') ? state.majoracao10 : DEFAULT_STATE.majoracao10,
-    involuntaryIefp: Object.hasOwn(state, 'involuntaryIefp') ? state.involuntaryIefp : DEFAULT_STATE.involuntaryIefp
+    involuntaryIefp: Object.hasOwn(state, 'involuntaryIefp') ? state.involuntaryIefp : DEFAULT_STATE.involuntaryIefp,
+    hasPensionQualifying15y: Object.hasOwn(state, 'hasPensionQualifying15y') ? state.hasPensionQualifying15y : DEFAULT_STATE.hasPensionQualifying15y
   };
 
   if (Object.hasOwn(drafts, 'total12mGrossCents')) {
@@ -684,11 +731,13 @@ function evaluateRuntimeWithDrafts(state = DEFAULT_STATE, drafts = {}, options =
     total12mGrossEur: CK.formatMinorToDecimalString(BigInt(cleanRuntime.total12mGrossCents), 2, '.'),
     irsRatePct: String(cleanRuntime.irsRatePct),
     ageYears: String(cleanRuntime.ageYears),
+    ageMonths: String(cleanRuntime.ageMonths),
     daysWorked24m: String(cleanRuntime.daysWorked24m),
     contribMonthsSinceLast: String(cleanRuntime.contribMonthsSinceLast),
     contribYearsLast20: String(cleanRuntime.contribYearsLast20),
     majoracao10: Boolean(cleanRuntime.majoracao10),
-    involuntaryIefp: Boolean(cleanRuntime.involuntaryIefp)
+    involuntaryIefp: Boolean(cleanRuntime.involuntaryIefp),
+    hasPensionQualifying15y: Boolean(cleanRuntime.hasPensionQualifying15y)
   };
 
   const evalRes = kitEngine.evaluate(engineInputs, {
@@ -717,11 +766,13 @@ const ALLOWED_PUBLIC_INPUT_KEYS = new Set([
   'total12mGrossCents',
   'irsRatePct',
   'ageYears',
+  'ageMonths',
   'daysWorked24m',
   'contribMonthsSinceLast',
   'contribYearsLast20',
   'majoracao10',
   'involuntaryIefp',
+  'hasPensionQualifying15y',
   'evaluationDate'
 ]);
 
@@ -763,14 +814,16 @@ function computePtSubsidioDesemprego(input = {}, options = {}) {
     total12mGrossCents: DEFAULT_STATE.total12mGrossCents,
     irsRatePct: DEFAULT_STATE.irsRatePct,
     ageYears: DEFAULT_STATE.ageYears,
+    ageMonths: DEFAULT_STATE.ageMonths,
     daysWorked24m: DEFAULT_STATE.daysWorked24m,
     contribMonthsSinceLast: DEFAULT_STATE.contribMonthsSinceLast,
     contribYearsLast20: DEFAULT_STATE.contribYearsLast20,
     majoracao10: DEFAULT_STATE.majoracao10,
-    involuntaryIefp: DEFAULT_STATE.involuntaryIefp
+    involuntaryIefp: DEFAULT_STATE.involuntaryIefp,
+    hasPensionQualifying15y: DEFAULT_STATE.hasPensionQualifying15y
   };
 
-  for (const boolKey of ['majoracao10', 'involuntaryIefp']) {
+  for (const boolKey of ['majoracao10', 'involuntaryIefp', 'hasPensionQualifying15y']) {
     if (Object.hasOwn(src, boolKey)) {
       if (typeof src[boolKey] !== 'boolean') {
         return { ok: false, status: 'invalid', errorField: boolKey, reason: 'must-be-boolean', actionsAllowed: false, snapshot: null };
@@ -855,6 +908,7 @@ return Object.freeze({
   MAX_IRS_RATE_PCT,
   MIN_INPUT_AGE,
   MAX_INPUT_AGE,
+  MAX_INPUT_AGE_MONTHS,
   MAX_DAYS_WORKED_24M,
   MAX_CONTRIB_MONTHS,
   MAX_CONTRIB_YEARS_LAST20,

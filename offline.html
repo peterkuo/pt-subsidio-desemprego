@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ee">
-  <meta name="description" content="Simulador de Subsídio de Desemprego da Segurança Social em Portugal (2026): IAS 537,13 €, 65% da remuneração de referência, pisos 1/1,15 IAS, tetos 2,5 IAS e 75% líquido, majoração +10% e duração por idade e descontos.">
+  <meta name="description" content="Simulador de Subsídio de Desemprego da Segurança Social em Portugal (2027 e histórico 2026): IAS 555,39 €, RMMG 970 €, 65% da remuneração de referência, pisos 1/1,15 IAS, tetos 2,5 IAS e 75% líquido, majoração +10%, exclusão reforma (66a11m) e duração por idade e descontos.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Subsídio de Desemprego PT (Segurança Social 2026)">
-  <meta property="og:description" content="Simulador local de Subsídio de Desemprego em Portugal (2026): IAS 537,13 €, RMMG 920 €, 65% R, limites 1,15/2,5 IAS e 75% líquido, majoração +10% e tabela Art. 37.º DL 220/2006.">
-  <title>Subsídio de Desemprego PT (Segurança Social 2026)</title>
+  <meta property="og:title" content="Subsídio de Desemprego PT (Segurança Social 2027)">
+  <meta property="og:description" content="Simulador local de Subsídio de Desemprego em Portugal (2027 e histórico 2026): IAS 555,39 €, RMMG 970 €, 65% R, limites 1,15/2,5 IAS e 75% líquido, majoração +10% e tabela Art. 37.º DL 220/2006.">
+  <title>Subsídio de Desemprego PT (Segurança Social 2027)</title>
   <meta name="robots" content="noindex">
   <style>
 :root {
@@ -406,6 +406,12 @@ button:disabled { opacity: 0.48; cursor: not-allowed }
   color: var(--accent);
 }
 
+.preset-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
 .preset-grid-4 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -793,7 +799,7 @@ dialog footer {
         <div class="title-row">
           <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="15" rx="2.5"/><path d="M8 5V3.5A1.5 1.5 0 0 1 9.5 2h5A1.5 1.5 0 0 1 16 3.5V5"/><path d="M3 11h18"/><path d="M9 15h6"/></svg>
           <strong id="appTitle" data-text="appTitle">Subsídio de Desemprego</strong>
-          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">PT · SS 2026</span>
+          <span id="regionBadge" class="region-pill" dir="ltr" data-text="regionBadge">PT · SS 2027</span>
         </div>
         <span class="ver-wrap" dir="ltr">
           <small id="version"></small>
@@ -809,7 +815,7 @@ dialog footer {
     </header>
 
     <div id="lawReview" class="law-banner" role="status" hidden>
-      <span data-text="lawReviewText">Data de revisão anual PT 2027 (01/01/2027) atingida. Confirme o novo IAS e RMMG em seg-social.pt.</span>
+      <span data-text="lawReviewText">Data de revisão anual PT 2028 (01/01/2028) atingida. Confirme o novo IAS e RMMG em seg-social.pt.</span>
     </div>
 
     <div id="storageBanner" class="storage-banner" role="status" hidden>
@@ -848,7 +854,7 @@ dialog footer {
           <div class="bar-row">
             <span class="bar-label" data-text="barCapIasLabel">Teto 2,5 IAS</span>
             <div class="bar-track"><span id="barCapIasFill" class="bar-fill" style="width:100%"></span></div>
-            <strong id="barCapIasVal" class="bar-val num" dir="ltr">1 342,83 €</strong>
+            <strong id="barCapIasVal" class="bar-val num" dir="ltr">1 388,48 €</strong>
           </div>
           <div class="bar-row">
             <span class="bar-label" data-text="barFinalLabel">Prestação Final</span>
@@ -885,11 +891,20 @@ dialog footer {
 
       <section class="card controls-card">
         <div class="field preset-field">
-          <span class="label" data-text="presetSectionLabel">Cenários rápidos (Segurança Social 2026 · IAS 537,13 €)</span>
+          <span class="label" data-text="periodSectionLabel">Período legal (vigente 2027 e histórico 2026)</span>
+          <div class="preset-grid-3" role="group">
+            <button id="period2027Btn" type="button" class="preset-btn" aria-pressed="true" data-text="period2027">2027 · IAS 555,39 €</button>
+            <button id="period2026Dl166Btn" type="button" class="preset-btn" aria-pressed="false" data-text="period2026Dl166">31/12/2026 · DL 166</button>
+            <button id="period2026Btn" type="button" class="preset-btn" aria-pressed="false" data-text="period2026">2026 · IAS 537,13 €</button>
+          </div>
+        </div>
+
+        <div class="field preset-field">
+          <span class="label" data-text="presetSectionLabel">Cenários rápidos (Segurança Social 2027 · IAS 555,39 €)</span>
           <div class="preset-grid-4" role="group">
             <button id="presetSalMedioBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetSalMedio">Salário Médio · 18.200 €</button>
             <button id="presetTetoIasBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetTetoIas">Teto 2,5 IAS · 35.000 €</button>
-            <button id="presetSmnMinBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSmnMin">SMN 2026 · 920 € × 14</button>
+            <button id="presetSmnMinBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetSmnMin">SMN 2027 · 970 € × 14</button>
             <button id="presetMajoracaoBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetMajoracao">Monoparental +10%</button>
           </div>
         </div>
@@ -908,6 +923,26 @@ dialog footer {
 
         <div class="two-col-fields">
           <div class="field">
+            <label for="ageInput" class="label" data-text="ageLabel">Idade (Anos)</label>
+            <div class="stepper">
+              <button id="ageDown" type="button" aria-label="-1">−1</button>
+              <input size="1" id="ageInput" type="text" inputmode="numeric" autocomplete="off" data-min="16" data-max="75" value="35" dir="ltr">
+              <button id="ageUp" type="button" aria-label="+1">+1</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="ageMonthsInput" class="label" data-text="ageMonthsLabel">Meses Extra (0–11)</label>
+            <div class="stepper">
+              <button id="ageMonthsDown" type="button" aria-label="-1m">−1</button>
+              <input size="1" id="ageMonthsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="11" value="0" dir="ltr">
+              <button id="ageMonthsUp" type="button" aria-label="+1m">+1</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="two-col-fields">
+          <div class="field">
             <label for="irsRateInput" class="label" data-text="irsRateLabel">Retenção IRS Anterior (%)</label>
             <div class="stepper">
               <button id="irsRateDown" type="button" aria-label="-1%">−1</button>
@@ -917,11 +952,11 @@ dialog footer {
           </div>
 
           <div class="field">
-            <label for="ageInput" class="label" data-text="ageLabel">Idade (Anos)</label>
+            <label for="contribYearsInput" class="label" data-text="contribYearsLabel">Anos Descontos (últimos 20a)</label>
             <div class="stepper">
-              <button id="ageDown" type="button" aria-label="-1">−1</button>
-              <input size="1" id="ageInput" type="text" inputmode="numeric" autocomplete="off" data-min="16" data-max="75" value="35" dir="ltr">
-              <button id="ageUp" type="button" aria-label="+1">+1</button>
+              <button id="contribYearsDown" type="button" aria-label="-5">−5</button>
+              <input size="1" id="contribYearsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="20" value="10" dir="ltr">
+              <button id="contribYearsUp" type="button" aria-label="+5">+5</button>
             </div>
           </div>
         </div>
@@ -946,15 +981,6 @@ dialog footer {
           </div>
         </div>
 
-        <div class="field">
-          <label for="contribYearsInput" class="label" data-text="contribYearsLabel">Anos Descontos (últimos 20a)</label>
-          <div class="stepper">
-            <button id="contribYearsDown" type="button" aria-label="-5">−5</button>
-            <input size="1" id="contribYearsInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="20" value="10" dir="ltr">
-            <button id="contribYearsUp" type="button" aria-label="+5">+5</button>
-          </div>
-        </div>
-
         <button id="majoracaoBtn" type="button" class="toggle-gate-btn" aria-pressed="false">
           <span class="toggle-check" aria-hidden="true">✓</span>
           <span data-text="majoracaoLabel">Majoração +10% (casal ambos desempregados ou família monoparental com dependentes)</span>
@@ -964,13 +990,18 @@ dialog footer {
           <span class="toggle-check" aria-hidden="true">✓</span>
           <span data-text="involuntaryLabel">Desemprego involuntário e inscrição ativa no IEFP (Centro de Emprego)</span>
         </button>
+
+        <button id="pension15yBtn" type="button" class="toggle-gate-btn" aria-pressed="false">
+          <span class="toggle-check" aria-hidden="true">✓</span>
+          <span data-text="pension15yLabel">Cumpre 15 anos de descontos para pensão de velhice (Art. 18.º n.º 3: exclui na idade legal de reforma)</span>
+        </button>
       </section>
 
       <section class="card actions-card">
-        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Cêntimos exatos BigInt · IAS 2026 = 537,13 € · RMMG = 920,00 € · 65% R · Teto min(2,5 IAS, 75% R líq.) · 0% corte após 180d</p>
+        <p id="formulaRuleBar" class="statutory-bar" data-text="formulaRuleBar">Cêntimos exatos BigInt · IAS 2027 = 555,39 € · RMMG = 970,00 € (2026: 537,13 € / 920 €) · 65% R · 0% corte após 180d</p>
         <div class="trace-meta" dir="ltr">
           <span data-text="traceLabel">Regra ativa:</span>
-          <code id="traceRuleVal">pt-subsidio-desemprego-2026</code>
+          <code id="traceRuleVal">pt-subsidio-desemprego-2027</code>
         </div>
 
         <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
@@ -1042,8 +1073,8 @@ dialog footer {
       <p data-text="author">TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.</p>
       <div class="footer-links">
         <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Mais apps da TaiOne ↗</a>
-        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pt-subsidio-desemprego&amp;lang=pt&amp;v=v003" target="_blank" rel="noopener noreferrer" data-text="feedback">Reportar problema / sugestão / ideia</a>
-        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=pt-subsidio-desemprego&amp;lang=pt&amp;v=v004" target="_blank" rel="noopener noreferrer" data-text="feedback">Reportar problema / sugestão / ideia</a>
+        <details dir="ltr" lang="en"><summary>© 2026–2027 TaiOne · MIT License</summary><pre>MIT License
 
 Copyright (c) 2026 TaiOne
 
@@ -1073,7 +1104,7 @@ SOFTWARE.</pre></details>
     <button id="undoBtn" type="button" hidden data-text="undoBtn">Anular</button>
   </div>
 <script>
-const RELEASE = 'v003';
+const RELEASE = 'v004';
 </script>
 <script>
 'use strict';
@@ -1082,9 +1113,9 @@ const RELEASE = 'v003';
 const messages = {
   pt: {
     name: 'Português (PT)',
-    title: 'Subsídio de Desemprego PT (Segurança Social 2026)',
+    title: 'Subsídio de Desemprego PT (Segurança Social 2027)',
     appTitle: 'Subsídio de Desemprego',
-    regionBadge: 'PT · SS 2026',
+    regionBadge: 'PT · SS 2027',
     help: 'Ajuda e Definições',
     language: 'Idioma',
     share: 'Partilhar ligação da app',
@@ -1099,7 +1130,7 @@ const messages = {
     csvExported: 'CSV exportado.',
     close: 'Fechar',
     copyManualHint: 'Selecione e copie o resumo:',
-    lawReviewText: 'Data de revisão anual PT 2027 (01/01/2027) atingida. Confirme o novo IAS e RMMG em seg-social.pt.',
+    lawReviewText: 'Data de revisão anual PT 2028 (01/01/2028) atingida. Confirme o novo IAS e RMMG em seg-social.pt.',
     storageRecoveryMsg: 'As definições guardadas usam um formato incompatível. A executar com valores seguros.',
     storageRecoverBtn: 'Repor dados guardados',
     errorRecovery: 'Ocorreu um erro inesperado. Reponha os campos ou recarregue a página.',
@@ -1114,24 +1145,30 @@ const messages = {
     kpiAfter180Label: 'Após 180 Dias & Impostos',
     kpiAfter180Title: '0% Corte · Isento IRS/TSU',
     kpiAfter180Sub: 'Corte de 10% revogado em 2018 (Lei 114/2017) · Valor líquido = bruto',
-    presetSectionLabel: 'Cenários rápidos (Segurança Social 2026 · IAS 537,13 €)',
+    periodSectionLabel: 'Período legal (vigente 2027 e histórico 2026)',
+    period2027: '2027 · IAS 555,39 €',
+    period2026Dl166: '31/12/2026 · DL 166',
+    period2026: '2026 · IAS 537,13 €',
+    presetSectionLabel: 'Cenários rápidos (Segurança Social 2027 · IAS 555,39 €)',
     presetSalMedio: 'Salário Médio · 18.200 €',
     presetTetoIas: 'Teto 2,5 IAS · 35.000 €',
-    presetSmnMin: 'SMN 2026 · 920 € × 14',
+    presetSmnMin: 'SMN 2027 · 970 € × 14',
     presetMajoracao: 'Monoparental +10%',
     gross12mLabel: 'Remunerações Brutas (12 dos últimos 14 meses, EUR)',
     setSmnBtn: '= SMN ×14',
     irsRateLabel: 'Retenção IRS Anterior (%)',
     ageLabel: 'Idade (Anos)',
+    ageMonthsLabel: 'Meses Extra (0–11)',
     daysWorkedLabel: 'Dias Trabalho / 24m (≥360)',
     contribMonthsLabel: 'Meses Descontos (desde último)',
     contribYearsLabel: 'Anos Descontos (últimos 20a)',
     majoracaoLabel: 'Majoração +10% (Art. 28.º-A: casal com filhos a cargo ou monoparental, mediante requerimento e prova)',
     involuntaryLabel: 'Desemprego involuntário e inscrição ativa no IEFP (Centro de Emprego)',
-    formulaRuleBar: 'Cêntimos exatos BigInt · IAS 2026 = 537,13 € · RMMG = 920,00 € · 65% R · Teto min(2,5 IAS, 75% R líq.) · 0% corte após 180d',
+    pension15yLabel: 'Cumpre 15 anos de descontos para pensão de velhice (Art. 18.º n.º 3: exclui na idade legal de reforma)',
+    formulaRuleBar: 'Cêntimos exatos BigInt · IAS 2027 = 555,39 € · RMMG = 970,00 € (2026: 537,13 € / 920 €) · 65% R · 0% corte após 180d',
     traceLabel: 'Regra ativa:',
     shareIncludeScenarioLabel: 'Incluir os meus rendimentos, descontos e ligação # ao partilhar',
-    disclaimerShort: 'Estimativa informativa local (Segurança Social 2026, DL 220/2006). Isento de IRS e TSU. Confirme sempre na Segurança Social Direta.',
+    disclaimerShort: 'Estimativa informativa local (Segurança Social 2027 e histórico 2026, DL 220/2006 e DL 166/2026). Isento de IRS e TSU. Confirme sempre na Segurança Social Direta.',
     statusPaused: 'Cálculo em pausa',
     statusEligibleFmt: 'Elegível · {days} dias',
     statusCap250Fmt: 'Elegível · Teto 2,5 IAS',
@@ -1139,40 +1176,44 @@ const messages = {
     statusFloor115Fmt: 'Elegível · Piso 1,15 IAS',
     statusFloor100Fmt: 'Elegível · Piso 1,0 IAS',
     statusIneligible: 'Sem direito ao Subsídio Ordinário',
+    statusOldAgeExcluded: 'Excluído · Idade de Reforma',
     heroPerMonthFmt: '{val} / mês',
     heroSubFmt: 'Ref. mensal {refM} (líq. {refNet}) · Diário {daily}/dia · {days} dias ({months} meses)',
     dailySubFmt: 'Dias 1–180: {m}/mês · Dias 181+: {m}/mês (0% corte)',
     durationSubFmt: 'Base {base}d + acréscimo {bonus}d ({blocks}×5a × {per5}d)',
     totalSubFmt: '{days} dias ({months} meses) · {gPct} bruto / {nPct} líq.',
     insightEligibleFmt: 'Com {days} dias de concessão ({base}d base + {bonus}d acréscimo), recebe {monthly}/mês ({daily}/dia), num total estimado de {total}. {capNote}',
-    insightCap250Note: 'Aplicado o teto máximo de 2,5 IAS (1.342,83 €/mês).',
+    insightCap250Note: 'Aplicado o teto máximo de 2,5 IAS ({cap250}/mês).',
     insightCap75Note: 'Aplicado o limite de 75% da remuneração líquida de referência ({cap75}).',
-    insightFloor115Note: 'Aplicado o piso majorado de 1,15 IAS (617,70 €/mês, remuneração ≥ RMMG 920 €).',
+    insightFloor115Note: 'Aplicado o piso majorado de 1,15 IAS ({floor115}/mês, remuneração ≥ RMMG {rmmg}).',
     insightFloor100Note: 'Aplicado o piso mínimo legal ({floor}).',
     insightMajNote: 'A majoração de +10% acrescenta {gain}/mês após limites legais.',
     insightStandardNote: 'Valor apurado a 65% da remuneração de referência, mantido sem redução após 180 dias.',
-    insightIneligibleDaysFmt: 'Prazo de garantia insuficiente: tem {days} dias nos últimos 24 meses (mínimo legal: 360 dias, Art. 22.º DL 220/2006). Poderá avaliar o Subsídio Social de Desemprego (≥180 dias).',
+    insightIneligibleDaysFmt: 'Prazo de garantia insuficiente: tem {days} dias nos últimos 24 meses (mínimo legal: 360 dias, Art. 22.º DL 220/2006). No período anterior a 31/12/2026 poderá avaliar o Subsídio Social de Desemprego (≥180 dias).',
+    insightIneligibleDaysPsuFmt: 'Prazo de garantia insuficiente: tem {days} dias nos últimos 24 meses (mínimo legal: 360 dias, Art. 22.º DL 220/2006). Desde 31/12/2026 (DL 166/2026), o antigo Subsídio Social de Desemprego foi substituído pela Prestação Social Única (PSU).',
     insightIneligibleVoluntary: 'Requer desemprego involuntário e inscrição no IEFP. Denúncia voluntária sem justa causa não confere direito ao Subsídio de Desemprego.',
+    insightOldAgeExcludedFmt: 'Excluído nos termos do Art. 18.º n.º 3 do DL 220/2006: atingiu a idade normal de acesso à pensão de velhice ({retAge}) com prazo de garantia de 15 anos cumprido (DL 187/2007).',
     invalidHashHint: 'Ligação # inválida ou incompleta. Reponha ou edite um campo para recalcular.',
     invalidEurFmt: 'Introduza um valor em EUR entre {min} e {max} com ponto decimal (sem vírgulas).',
     invalidIrsFmt: 'Introduza a taxa de retenção IRS inteira entre 0 e 50%.',
     invalidAgeFmt: 'Introduza uma idade inteira entre 16 e 75 anos.',
+    invalidAgeMonthsFmt: 'Introduza os meses adicionais entre 0 e 11.',
     invalidDaysFmt: 'Introduza os dias trabalhados nos últimos 24 meses entre 0 e 730.',
     invalidMonthsFmt: 'Introduza os meses de descontos entre 0 e 600.',
     invalidYears20Fmt: 'Introduza os anos de descontos nos últimos 20 anos entre 0 e 20.',
-    dateNotApplicableHint: 'Data de cálculo fora da vigência de 2026 (01/01/2026 a 31/12/2026).',
-    sharePublicText: 'Simulador de Subsídio de Desemprego Portugal 2026 (Segurança Social · IAS 537,13 € · DL 220/2006).',
+    dateNotApplicableHint: 'Data de cálculo fora da vigência suportada (01/01/2026 a 31/12/2027).',
+    sharePublicText: 'Simulador de Subsídio de Desemprego Portugal 2027 (Segurança Social · IAS 555,39 € · DL 220/2006 e DL 166/2026).',
     shareCopied: 'Ligação pública copiada.',
     copied: 'Resumo copiado.',
     copiedSuccess: 'Resumo e ligação # copiados.',
-    summaryTemplate: 'Subsídio de Desemprego PT 2026 (Segurança Social)\nBruto 12m: {gross12m} (Ref. {refM}/mês, IRS {irs}% + 11% TSU) | Idade: {age}a | Dias/24m: {d24}\nEstado: {status}\nPrestação: {monthly}/mês ({daily}/dia) · Duração: {days} dias ({base}d + {bonus}d)\nTotal Estimado: {total} (Isento IRS/TSU · 0% corte após 180 dias)',
+    summaryTemplate: 'Subsídio de Desemprego PT (Segurança Social)\nBruto 12m: {gross12m} (Ref. {refM}/mês, IRS {irs}% + 11% TSU) | Idade: {age}a | Dias/24m: {d24}\nEstado: {status}\nPrestação: {monthly}/mês ({daily}/dia) · Duração: {days} dias ({base}d + {bonus}d)\nTotal Estimado: {total} (Isento IRS/TSU · 0% corte após 180 dias)',
     csvColItem: 'Rubrica',
     csvColValue: 'Valor',
     csvColUnit: 'Unidade / Nota',
-    rulesHeading: 'Regras Oficiais 2026 — Segurança Social (DL n.º 220/2006)',
-    rulesBody: 'Com o IAS 2026 fixado em 537,13 € (Portaria n.º 480-A/2025/1) e o Salário Mínimo Nacional (RMMG) em 920,00 € (DL n.º 139/2025), o Subsídio de Desemprego exige prazo de garantia de ≥360 dias de trabalho por conta de outrem nos últimos 24 meses e desemprego involuntário com inscrição no IEFP. O montante corresponde a 65% da remuneração de referência (soma bruta dos primeiros 12 dos últimos 14 meses ÷ 12, incluindo subsídios de férias e Natal), sujeito ao teto de min(2,5 IAS = 1.342,83 €, 75% da remuneração líquida de referência apurada nos termos do Art. 29.º n.º 4 após 11% TSU + retenção IRS). O piso mínimo legal de 1,0 IAS (537,13 €) ou 1,15 IAS (617,70 € se R ≥ 920 €) prevalece sobre o limite de 75% líquido e nunca excede 100% da remuneração líquida (Guia Prático SS 2026, p. 37).',
-    scopeHeading: 'Majoração +10% (Art. 28.º-A), Fim do Corte aos 180 Dias e Duração (Art. 37.º)',
-    scopeBody: 'Nos termos do Art. 28.º-A (DL 119/2021), a majoração de +10% aplica-se mediante requerimento e prova a famílias monoparentais com filhos ou equiparados a cargo e a casais com dependentes em que ambos os cônjuges/unidos de facto estejam desempregados (recebendo subsídio ou estando o outro cônjuge inscrito no IEFP sem prestação), dentro dos tetos legais. A antiga redução de 10% após 180 dias foi revogada pela Lei n.º 114/2017 desde 01/01/2018. A duração varia entre 150 e 540 dias base consoante idade e meses de descontos, somando +30/+45/+60 dias por cada bloco completo de 5 anos nos últimos 20 anos (sujeito às regras de contagem, reaproveitamento e reinício do Art. 37.º n.º 3–5 após concessão anterior). O subsídio é isento de IRS e TSU.',
+    rulesHeading: 'Regras Oficiais 2027 (e Histórico 2026) — Segurança Social (DL n.º 220/2006)',
+    rulesBody: 'Em 2027, o IAS está fixado em 555,39 € (Portaria n.º 620-E/2026/1) e a RMMG Continental em 970,00 € (DL n.º 236-B/2026) — pisos 1,0 IAS = 555,39 € e 1,15 IAS = 638,70 €, teto 2,5 IAS = 1.388,48 € (histórico 2026: IAS 537,13 €, RMMG 920,00 €, 1,15 IAS 617,70 €, 2,5 IAS 1.342,83 €). O Subsídio de Desemprego exige ≥360 dias nos últimos 24 meses, desemprego involuntário com inscrição no IEFP e não estar excluído por reforma (Art. 18.º n.º 3: idade normal de 66a 11m em 2027 — Portaria 476/2025/1 — ou 66a 9m em 2026 — Portaria 358/2024/1 — com 15 anos de descontos). O montante é 65% da remuneração de referência (R/12), sujeito ao teto min(2,5 IAS, 75% R líquida após 11% TSU + IRS) e piso legal que prevalece sobre os 75% líquidos até 100% da R líquida.',
+    scopeHeading: 'Majoração +10% (Art. 28.º-A), DL 166/2026 (PSU) e Duração (Art. 37.º)',
+    scopeBody: 'Nos termos do Art. 28.º-A (DL 119/2021, atualizado pelo DL 166/2026 desde 31/12/2026), a majoração de +10% aplica-se mediante requerimento e prova a famílias monoparentais ou casais ambos desempregados com dependentes, dentro dos limites do Art. 29.º. Desde 31/12/2026 (DL 166/2026), o antigo subsídio social de desemprego foi integrado na Prestação Social Única (PSU), mantendo-se o subsídio contributivo e a tabela de duração de 150 a 540 dias base + acréscimos de +30/+45/+60 dias por cada 5 anos nos últimos 20 anos. Corte de 10% após 180 dias revogado desde 2018 (Lei 114/2017). Isento de IRS e TSU.',
     disclaimerHeading: 'Aviso Legal e Privacidade Local',
     disclaimerBody: 'Todos os cálculos executam localmente no seu navegador em aritmética inteira exata (BigInt). Os seus rendimentos e histórico contributivo não são enviados para servidores e só entram na partilha se ativar explicitamente a opção acima.',
     checkUpdate: 'Procurar e instalar atualizações',
@@ -1202,9 +1243,9 @@ const messages = {
   },
   en: {
     name: 'English',
-    title: 'Portugal Unemployment Benefit (Segurança Social 2026)',
+    title: 'Portugal Unemployment Benefit (Segurança Social 2027)',
     appTitle: 'Portugal Unemployment Benefit',
-    regionBadge: 'PT · SS 2026',
+    regionBadge: 'PT · SS 2027',
     help: 'Help & Settings',
     language: 'Language',
     share: 'Share app link',
@@ -1219,7 +1260,7 @@ const messages = {
     csvExported: 'CSV exported.',
     close: 'Close',
     copyManualHint: 'Select and copy the summary:',
-    lawReviewText: 'Annual PT 2027 statutory review date (1 Jan 2027) reached. Verify updated IAS & RMMG on seg-social.pt.',
+    lawReviewText: 'Annual PT 2028 statutory review date (1 Jan 2028) reached. Verify updated IAS & RMMG on seg-social.pt.',
     storageRecoveryMsg: 'Saved settings use an incompatible format. Running on safe defaults.',
     storageRecoverBtn: 'Reset saved data',
     errorRecovery: 'Unexpected error. Reset fields or reload the page.',
@@ -1234,24 +1275,30 @@ const messages = {
     kpiAfter180Label: 'After 180 Days & Tax',
     kpiAfter180Title: '0% Cut · IRS/SS Exempt',
     kpiAfter180Sub: '10% cut revoked in 2018 (Law 114/2017) · Net cash = gross',
-    presetSectionLabel: 'Quick scenarios (Segurança Social 2026 · IAS €537.13)',
+    periodSectionLabel: 'Statutory period (2027 active & 2026 historical)',
+    period2027: '2027 · IAS €555.39',
+    period2026Dl166: '2026-12-31 · DL 166',
+    period2026: '2026 · IAS €537.13',
+    presetSectionLabel: 'Quick scenarios (Segurança Social 2027 · IAS €555.39)',
     presetSalMedio: 'Mid Wage · €18,200',
     presetTetoIas: '2.5 IAS Cap · €35,000',
-    presetSmnMin: '2026 SMN · €920 × 14',
+    presetSmnMin: '2027 SMN · €970 × 14',
     presetMajoracao: 'Single Parent +10%',
     gross12mLabel: 'Gross Earnings (First 12 of Last 14 Months, EUR)',
     setSmnBtn: '= SMN ×14',
     irsRateLabel: 'Prior IRS Withholding (%)',
     ageLabel: 'Age (Years)',
+    ageMonthsLabel: 'Extra Months (0–11)',
     daysWorkedLabel: 'Salaried Days / 24m (≥360)',
     contribMonthsLabel: 'Contrib. Months (since last)',
     contribYearsLabel: 'Contrib. Years (last 20y)',
     majoracaoLabel: '+10% Majoração (Art. 28-A: couple with dependent children or single parent, requires application & proof)',
     involuntaryLabel: 'Involuntary unemployment & registered at IEFP Employment Centre',
-    formulaRuleBar: 'Exact BigInt EUR cents · 2026 IAS €537.13 · RMMG €920.00 · 65% R · Cap min(2.5 IAS, 75% Net R) · 0% cut after 180d',
+    pension15yLabel: 'Fulfils 15-year old-age pension qualifying period (Art. 18(3): excluded at legal retirement age)',
+    formulaRuleBar: 'Exact BigInt EUR cents · 2027 IAS €555.39 · RMMG €970.00 (2026: €537.13 / €920) · 65% R · 0% cut after 180d',
     traceLabel: 'Active rule:',
     shareIncludeScenarioLabel: 'Include my earnings, contribution history & # link when sharing',
-    disclaimerShort: 'Local informational estimate (Segurança Social 2026, DL 220/2006). Exempt from IRS & SS. Verify on Segurança Social Direta.',
+    disclaimerShort: 'Local informational estimate (Segurança Social 2027 & 2026 historical, DL 220/2006 & DL 166/2026). Exempt from IRS & SS. Verify on Segurança Social Direta.',
     statusPaused: 'Calculation paused',
     statusEligibleFmt: 'Eligible · {days} days',
     statusCap250Fmt: 'Eligible · 2.5 IAS Cap',
@@ -1259,40 +1306,44 @@ const messages = {
     statusFloor115Fmt: 'Eligible · 1.15 IAS Floor',
     statusFloor100Fmt: 'Eligible · 1.0 IAS Floor',
     statusIneligible: 'Not Eligible for Standard Benefit',
+    statusOldAgeExcluded: 'Excluded · Retirement Age',
     heroPerMonthFmt: '{val} / mo',
     heroSubFmt: 'Ref. monthly {refM} (net {refNet}) · Daily {daily}/day · {days} days ({months} mo)',
     dailySubFmt: 'Days 1–180: {m}/mo · Days 181+: {m}/mo (0% cut)',
     durationSubFmt: 'Base {base}d + bonus {bonus}d ({blocks}×5y × {per5}d)',
     totalSubFmt: '{days} days ({months} mo) · {gPct} gross / {nPct} net',
     insightEligibleFmt: 'For {days} total days ({base}d base + {bonus}d bonus), estimated benefit is {monthly}/mo ({daily}/day), totaling {total}. {capNote}',
-    insightCap250Note: 'Capped at the 2.5 IAS statutory maximum (€1,342.83/mo).',
+    insightCap250Note: 'Capped at the 2.5 IAS statutory maximum ({cap250}/mo).',
     insightCap75Note: 'Capped at 75% of net reference remuneration ({cap75}).',
-    insightFloor115Note: 'Raised to the enhanced 1.15 IAS floor (€617.70/mo, prior wage ≥ €920 RMMG).',
+    insightFloor115Note: 'Raised to the enhanced 1.15 IAS floor ({floor115}/mo, prior wage ≥ {rmmg} RMMG).',
     insightFloor100Note: 'Raised to the statutory minimum floor ({floor}).',
     insightMajNote: 'The +10% majoração adds {gain}/mo after statutory caps.',
     insightStandardNote: 'Calculated at 65% of reference remuneration, flat with no cut after 180 days.',
-    insightIneligibleDaysFmt: 'Qualifying period not met: {days} salaried days in last 24 months (statutory minimum: 360 days, Art. 22 DL 220/2006). You may check Subsídio Social de Desemprego (≥180 days).',
+    insightIneligibleDaysFmt: 'Qualifying period not met: {days} salaried days in last 24 months (statutory minimum: 360 days, Art. 22 DL 220/2006). Prior to 31 Dec 2026 you could check Subsídio Social de Desemprego (≥180 days).',
+    insightIneligibleDaysPsuFmt: 'Qualifying period not met: {days} salaried days in last 24 months (statutory minimum: 360 days, Art. 22 DL 220/2006). Since 31 Dec 2026 (DL 166/2026), non-contributory social unemployment benefit was replaced by Prestação Social Única (PSU).',
     insightIneligibleVoluntary: 'Requires involuntary unemployment and IEFP registration. Voluntary resignation without just cause does not qualify.',
+    insightOldAgeExcludedFmt: 'Excluded under Art. 18(3) DL 220/2006: claimant has reached normal old-age retirement age ({retAge}) and fulfilled the 15-year pension qualifying period (DL 187/2007).',
     invalidHashHint: 'Invalid or incomplete # scenario link. Reset or edit any field to recalculate.',
     invalidEurFmt: 'Enter a EUR amount between {min} and {max} using a decimal dot (no commas).',
     invalidIrsFmt: 'Enter an integer IRS withholding rate between 0 and 50%.',
     invalidAgeFmt: 'Enter an integer age between 16 and 75.',
+    invalidAgeMonthsFmt: 'Enter extra age months between 0 and 11.',
     invalidDaysFmt: 'Enter salaried days in last 24 months between 0 and 730.',
     invalidMonthsFmt: 'Enter contribution months between 0 and 600.',
     invalidYears20Fmt: 'Enter contribution years in last 20 years between 0 and 20.',
-    dateNotApplicableHint: 'Evaluation date is outside the 2026 statutory period (2026-01-01 to 2026-12-31).',
-    sharePublicText: 'Portugal Unemployment Benefit Calculator 2026 (Segurança Social · IAS €537.13 · DL 220/2006).',
+    dateNotApplicableHint: 'Evaluation date is outside the supported statutory window (2026-01-01 to 2027-12-31).',
+    sharePublicText: 'Portugal Unemployment Benefit Calculator 2027 (Segurança Social · IAS €555.39 · DL 220/2006 & DL 166/2026).',
     shareCopied: 'Public app link copied.',
     copied: 'Summary copied.',
     copiedSuccess: 'Summary and # link copied.',
-    summaryTemplate: 'Portugal Unemployment Benefit 2026 (Segurança Social)\n12m Gross: {gross12m} (Ref. {refM}/mo, IRS {irs}% + 11% SS) | Age: {age} | Days/24m: {d24}\nStatus: {status}\nBenefit: {monthly}/mo ({daily}/day) · Duration: {days} days ({base}d + {bonus}d)\nEstimated Total: {total} (IRS & SS Exempt · 0% cut after 180 days)',
+    summaryTemplate: 'Portugal Unemployment Benefit (Segurança Social)\n12m Gross: {gross12m} (Ref. {refM}/mo, IRS {irs}% + 11% SS) | Age: {age} | Days/24m: {d24}\nStatus: {status}\nBenefit: {monthly}/mo ({daily}/day) · Duration: {days} days ({base}d + {bonus}d)\nEstimated Total: {total} (IRS & SS Exempt · 0% cut after 180 days)',
     csvColItem: 'Item',
     csvColValue: 'Value',
     csvColUnit: 'Unit / Note',
-    rulesHeading: 'Official 2026 Rules — Segurança Social (DL 220/2006)',
-    rulesBody: 'Using 2026 IAS €537.13 (Portaria 480-A/2025/1) and 2026 Mainland RMMG €920.00 (DL 139/2025), Subsídio de Desemprego requires ≥360 salaried contribution days in the last 24 months, involuntary unemployment, and IEFP registration. The benefit equals 65% of reference remuneration (gross earnings in first 12 of last 14 months ÷ 12, including 13th/14th holiday & Christmas bonuses), capped at min(2.5 IAS = €1,342.83, 75% net reference wage deducted under Art. 29(4) for 11% SS + IRS withholding). The statutory floor of 1.0 IAS (€537.13) or 1.15 IAS (€617.70 if R ≥ €920) takes precedence over the 75% net cap and is bounded by 100% net reference wage (Segurança Social 2026 Guide, p. 37).',
-    scopeHeading: '+10% Majoração (Art. 28-A), No 180-Day Cut & Duration (Art. 37)',
-    scopeBody: 'Under Art. 28-A (DL 119/2021), +10% majoração requires formal application and proof and applies to single-parent households with dependent children or couples with dependent children where both spouses/partners are unemployed (both receiving benefit, or the non-receiving unemployed spouse is registered at IEFP), subject to statutory caps. The former 10% cut after 180 days was revoked by Law 114/2017 effective 1 Jan 2018. Duration ranges from 150 to 540 base days by age × contribution months, plus +30/+45/+60 bonus days per complete 5-year block in the last 20 years (subject to Art. 37(3)–(5) carryover and reset rules after a prior unemployment claim). Exempt from IRS and Social Security.',
+    rulesHeading: 'Official 2027 Rules (& 2026 Historical) — Segurança Social (DL 220/2006)',
+    rulesBody: 'For 2027, IAS is €555.39 (Portaria 620-E/2026/1) and Mainland RMMG is €970.00 (DL 236-B/2026) — 1.0 IAS floor €555.39, 1.15 IAS floor €638.70, 2.5 IAS cap €1,388.48 (2026 historical: IAS €537.13, RMMG €920.00, 1.15 IAS €617.70, 2.5 IAS €1,342.83). Subsídio de Desemprego requires ≥360 salaried days in the last 24 months, involuntary unemployment with IEFP registration, and no old-age pension exclusion (Art. 18(3): 66y 11m in 2027 under Portaria 476/2025/1, or 66y 9m in 2026 under Portaria 358/2024/1, with 15 qualifying years). Benefit equals 65% of reference remuneration (R/12), capped at min(2.5 IAS, 75% net reference wage after 11% SS + IRS), with statutory floor taking precedence over the 75% net cap up to 100% net reference wage.',
+    scopeHeading: '+10% Majoração (Art. 28-A), DL 166/2026 (PSU) & Duration (Art. 37)',
+    scopeBody: 'Under Art. 28-A (DL 119/2021, amended by DL 166/2026 effective 31 Dec 2026), +10% majoração requires formal application and proof for single-parent households or unemployed couples with dependent children, subject to Art. 29 statutory caps. From 31 Dec 2026 (DL 166/2026), non-contributory social unemployment benefit was replaced by Prestação Social Única (PSU), while contributory unemployment benefit and the 150–540 base day duration table (+30/+45/+60 bonus days per 5-year block in last 20y) continue unchanged. The 10% cut after 180 days was revoked in 2018 (Law 114/2017). Exempt from IRS and Social Security.',
     disclaimerHeading: 'Disclaimer & Local Privacy',
     disclaimerBody: 'All calculations run locally in your browser using exact BigInt integer cents. Your earnings and contribution history are never sent to servers and are only included in shares if you explicitly opt in above.',
     checkUpdate: 'Check for updates and install',
@@ -7265,35 +7316,49 @@ function mountCalculatorWorkbench(config) {
   "LAW_META": {
     "region": "PT",
     "jurisdiction": "PT-National",
-    "taxYear": 2026,
+    "taxYear": 2027,
     "effectiveFrom": "2026-01-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
-    "authority": "Segurança Social (ISS, I.P.) — Decreto-Lei n.º 220/2006 (redação atual), Portaria n.º 480-A/2025/1 (IAS 2026) & Decreto-Lei n.º 139/2025 (RMMG 2026)",
+    "effectiveTo": "2027-12-31",
+    "reviewDue": "2028-01-01",
+    "authority": "Segurança Social (ISS, I.P.) — Decreto-Lei n.º 220/2006 (redação atual, incl. DL n.º 166/2026), Portaria n.º 620-E/2026/1 (IAS 2027), DL n.º 236-B/2026 (RMMG 2027), Portaria n.º 476/2025/1 (idade reforma 2027); histórico 2026 (Portaria n.º 480-A/2025/1, DL n.º 139/2025, Portaria n.º 358/2024/1)",
     "officialUrl": "https://www.seg-social.pt/subsidio-de-desemprego",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Europe/Lisbon",
     "sources": [
-      "Portaria n.º 480-A/2025/1, de 30 de dezembro (Diário da República): fixa o Indexante dos Apoios Sociais (IAS) para 2026 em 537,13 €, com efeitos a 1 de janeiro de 2026 (limite mínimo geral 1,0 IAS = 537,13 €/mês; limite mínimo majorado 1,15 IAS = 617,70 €/mês; limite máximo 2,5 IAS = 1.342,83 €/mês).",
-      "Decreto-Lei n.º 139/2025, de 29 de dezembro: fixa a Retribuição Mínima Mensal Garantida (RMMG / Salário Mínimo Nacional) em Portugal Continental para 2026 em 920,00 €/mês (pago 14 vezes/ano; Açores 966,00 €, Madeira 980,00 €).",
-      "Decreto-Lei n.º 220/2006, de 3 de novembro (regime jurídico de proteção no desemprego): Art. 22.º (prazo de garantia de >= 360 dias de trabalho por conta de outrem com registo de remunerações nos 24 meses anteriores), Art. 28.º e Art. 28.º-A (DL 119/2021: 65% da remuneração de referência R/360 nos primeiros 12 dos últimos 14 meses; majoração de +10% mediante requerimento e prova para casal ambos desempregados com filhos/equiparados a cargo — estando o outro cônjuge a receber subsídio ou inscrito no IEFP sem prestação — ou família monoparental com dependentes; redução de 10% após 180 dias revogada pela Lei n.º 114/2017 desde 01/01/2018), Art. 29.º (teto de 2,5 IAS e 75% da remuneração líquida de referência; Art. 29.º n.º 4 dedução de 11% TSU + retenção IRS; piso de 1,0 IAS ou 1,15 IAS quando remuneração >= RMMG prevalece sobre o limite de 75% líquido, limitado a 100% da remuneração líquida), Art. 37.º (tabela de duração em dias por idade x meses de descontos + acréscimo de +30/+45/+60 dias por cada 5 anos nos últimos 20 anos; Art. 37.º n.º 3–5 regras de contagem/reaproveitamento e reinício após concessão anterior).",
+      "Portaria n.º 620-E/2026/1, de 31 de dezembro (Diário da República): fixa o Indexante dos Apoios Sociais (IAS) para 2027 em 555,39 €, com efeitos a 1 de janeiro de 2027 (1,0 IAS = 555,39 €/mês; 1,15 IAS = 638,70 €/mês; 2,5 IAS = 1.388,48 €/mês). Histórico 2026: Portaria n.º 480-A/2025/1 (IAS 537,13 €; 1,15 IAS = 617,70 €; 2,5 IAS = 1.342,83 €).",
+      "Decreto-Lei n.º 236-B/2026, de 31 de dezembro: fixa a Retribuição Mínima Mensal Garantida (RMMG / Salário Mínimo Nacional) em Portugal Continental para 2027 em 970,00 €/mês (pago 14 vezes/ano = 13.580,00 €). Histórico 2026: Decreto-Lei n.º 139/2025 (RMMG 920,00 €/mês).",
+      "Portaria n.º 476/2025/1, de 29 de dezembro de 2025 (idade normal de acesso à pensão de velhice em 2027: 66 anos e 11 meses) e Portaria n.º 358/2024/1 (2026: 66 anos e 9 meses), articuladas com o Art. 18.º n.º 3 do DL n.º 220/2006 e os Arts. 12.º e 19.º do DL n.º 187/2007 (exclusão do subsídio de desemprego quando atingida a idade legal de reforma com 15 anos de prazo de garantia).",
+      "Decreto-Lei n.º 166/2026, de 13 de agosto (Arts. 49.º e 63.º, efeitos a 31 de dezembro de 2026): institui a Prestação Social Única (PSU), extingue o subsídio social de desemprego não contributivo e atualiza a redação dos Arts. 28.º-A e 37.º do DL n.º 220/2006, mantendo inalterado o regime contributivo e a tabela ordinária de duração.",
+      "Decreto-Lei n.º 220/2006, de 3 de novembro (regime jurídico de proteção no desemprego): Art. 22.º (>= 360 dias nos últimos 24 meses), Arts. 28.º e 28.º-A (DL 119/2021: 65% da remuneração de referência R/360; majoração de +10% mediante requerimento e prova dentro dos limites do Art. 29.º; redução de 10% após 180 dias revogada pela Lei n.º 114/2017 desde 01/01/2018), Art. 29.º (tetos 2,5 IAS e 75% R_líquida; pisos 1,0/1,15 IAS prevalecem sobre 75% líquido até 100% R_líquida), Art. 37.º (tabela de duração por idade x meses + acréscimo de +30/+45/+60 dias por cada 5 anos nos últimos 20 anos).",
       "Segurança Social (seg-social.pt) & Autoridade Tributária: o Subsídio de Desemprego está totalmente isento de IRS e de contribuições para a Segurança Social (TSU), pelo que o valor mensal apurado corresponde ao montante líquido recebido."
     ],
     "exclusions": [
-      "Simulação informativa local do Subsídio de Desemprego (Portugal Continental, 2026) — não substitui o apuramento oficial da Segurança Social Direta nem a verificação de registo de remunerações.",
-      "Não abrange Subsídio Social de Desemprego (inicial ou subsequente), Subsídio de Desemprego Parcial, trabalhadores independentes (Subsídio por Cessação de Atividade), normas transitórias pré-abril 2012, nem acréscimos regionais da RMMG dos Açores/Madeira."
+      "Simulação informativa local do Subsídio de Desemprego contributivo (Portugal Continental, 2026–2027) — não substitui o apuramento oficial da Segurança Social Direta nem a verificação de registo de remunerações.",
+      "Não abrange Prestação Social Única (PSU) / antigo Subsídio Social de Desemprego, Subsídio de Desemprego Parcial, trabalhadores independentes (Subsídio por Cessação de Atividade), normas transitórias pré-abril 2012, nem acréscimos regionais da RMMG dos Açores/Madeira."
     ],
     "assumptions": [
-      "Toda a aritmética EUR decorre 100% em cêntimos inteiros exatos (BigInt, arredondamento HALF_UP, zero vírgula flutuante). A remuneração de referência mensal é R_total_12m / 12 (diária = R_total_12m / 360) e o montante diário da prestação é mensal / 30.",
-      "A remuneração líquida de referência (Art. 29.º n.º 4) deduz a TSU legal de 11% e a taxa efetiva de retenção na fonte de IRS indicada pelo utilizador (0%–50%). Conforme o Art. 29.º do DL 220/2006 e o Guia Prático da Segurança Social 2026 (p. 37), aplica-se max(min(base, min(2,5 IAS, 75% R_líquida)), min(piso_IAS, 100% R_líquida)): o piso legal (1,0 ou 1,15 IAS) prevalece sobre o teto de 75% líquido e nunca excede 100% da R_líquida."
+      "Toda a aritmética EUR decorre 100% em cêntimos inteiros exatos (BigInt, arredondamento HALF_UP, zero vírgula flutuante). A remuneração de referência mensal é R_total_12m / 12 (equivalente algébrico a R/360 × 30, conforme exemplos da p. 37 do Guia Prático SS) e o montante diário da prestação é mensal / 30.",
+      "A remuneração líquida de referência (Art. 29.º n.º 4) deduz a TSU legal de 11% e a taxa efetiva de retenção na fonte de IRS indicada pelo utilizador (0%–50%). A majoração familiar de +10% (Art. 28.º-A) aplica-se antes dos tetos legais do Art. 29.º (min(2,5 IAS, 75% R_líquida)), e o piso legal (1,0 ou 1,15 IAS) prevalece sobre o limite de 75% líquido sem nunca exceder 100% da R_líquida."
     ]
   },
   "ruleSets": [
     {
       "id": "pt-subsidio-desemprego-2026",
       "from": "2026-01-01",
-      "toExclusive": "2027-01-01",
+      "toExclusive": "2026-12-31",
       "paramsRef": "pt2026"
+    },
+    {
+      "id": "pt-subsidio-desemprego-2026-dl166",
+      "from": "2026-12-31",
+      "toExclusive": "2027-01-01",
+      "paramsRef": "pt2026Dl166"
+    },
+    {
+      "id": "pt-subsidio-desemprego-2027",
+      "from": "2027-01-01",
+      "toExclusive": "2028-01-01",
+      "paramsRef": "pt2027"
     }
   ],
   "format": {
@@ -7330,6 +7395,15 @@ function mountCalculatorWorkbench(config) {
       "min": "16",
       "max": "75",
       "default": "35",
+      "privacy": "private",
+      "required": true
+    },
+    {
+      "id": "ageMonths",
+      "type": "integer",
+      "min": "0",
+      "max": "11",
+      "default": "0",
       "privacy": "private",
       "required": true
     },
@@ -7373,21 +7447,30 @@ function mountCalculatorWorkbench(config) {
       "default": true,
       "privacy": "private",
       "required": true
+    },
+    {
+      "id": "hasPensionQualifying15y",
+      "type": "boolean",
+      "default": false,
+      "privacy": "private",
+      "required": true
     }
   ],
   "presets": [
     {
-      "id": "sal-medio-2026",
+      "id": "sal-medio-2027",
       "kind": "synthetic",
       "values": {
         "total12mGrossEur": "18200.00",
         "irsRatePct": "12",
         "ageYears": "35",
+        "ageMonths": "0",
         "daysWorked24m": "720",
         "contribMonthsSinceLast": "36",
         "contribYearsLast20": "10",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
       }
     },
     {
@@ -7397,25 +7480,29 @@ function mountCalculatorWorkbench(config) {
         "total12mGrossEur": "35000.00",
         "irsRatePct": "20",
         "ageYears": "42",
+        "ageMonths": "0",
         "daysWorked24m": "720",
         "contribMonthsSinceLast": "48",
         "contribYearsLast20": "15",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
       }
     },
     {
-      "id": "smn-920-14m",
+      "id": "smn-970-14m",
       "kind": "official",
       "values": {
-        "total12mGrossEur": "12880.00",
+        "total12mGrossEur": "13580.00",
         "irsRatePct": "0",
         "ageYears": "27",
+        "ageMonths": "0",
         "daysWorked24m": "450",
         "contribMonthsSinceLast": "18",
         "contribYearsLast20": "5",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
       }
     },
     {
@@ -7425,11 +7512,13 @@ function mountCalculatorWorkbench(config) {
         "total12mGrossEur": "16800.00",
         "irsRatePct": "0",
         "ageYears": "52",
+        "ageMonths": "0",
         "daysWorked24m": "720",
         "contribMonthsSinceLast": "60",
         "contribYearsLast20": "20",
         "majoracao10": true,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
       }
     }
   ],
@@ -7439,6 +7528,7 @@ function mountCalculatorWorkbench(config) {
       "maxIrsRatePct": "50",
       "minInputAge": "16",
       "maxInputAge": "75",
+      "maxInputAgeMonths": "11",
       "maxDaysWorked24m": "730",
       "maxContribMonths": "600",
       "maxContribYearsLast20": "20",
@@ -7451,7 +7541,56 @@ function mountCalculatorWorkbench(config) {
       "tsuRatePct": "11",
       "baseRatePct": "65",
       "netCapPct": "75",
-      "majoracaoMultiplierPct": "110"
+      "majoracaoMultiplierPct": "110",
+      "retirementAgeMonths": "801",
+      "pensionQualifyingYears": "15",
+      "dl166Active": "0"
+    },
+    "pt2026Dl166": {
+      "maxTotal12mGrossCents": "100000000",
+      "maxIrsRatePct": "50",
+      "minInputAge": "16",
+      "maxInputAge": "75",
+      "maxInputAgeMonths": "11",
+      "maxDaysWorked24m": "730",
+      "maxContribMonths": "600",
+      "maxContribYearsLast20": "20",
+      "minQualifyingDays24m": "360",
+      "iasCents": "53713",
+      "rmmgCents": "92000",
+      "floor100IasCents": "53713",
+      "floor115IasCents": "61770",
+      "cap250IasCents": "134283",
+      "tsuRatePct": "11",
+      "baseRatePct": "65",
+      "netCapPct": "75",
+      "majoracaoMultiplierPct": "110",
+      "retirementAgeMonths": "801",
+      "pensionQualifyingYears": "15",
+      "dl166Active": "1"
+    },
+    "pt2027": {
+      "maxTotal12mGrossCents": "100000000",
+      "maxIrsRatePct": "50",
+      "minInputAge": "16",
+      "maxInputAge": "75",
+      "maxInputAgeMonths": "11",
+      "maxDaysWorked24m": "730",
+      "maxContribMonths": "600",
+      "maxContribYearsLast20": "20",
+      "minQualifyingDays24m": "360",
+      "iasCents": "55539",
+      "rmmgCents": "97000",
+      "floor100IasCents": "55539",
+      "floor115IasCents": "63870",
+      "cap250IasCents": "138848",
+      "tsuRatePct": "11",
+      "baseRatePct": "65",
+      "netCapPct": "75",
+      "majoracaoMultiplierPct": "110",
+      "retirementAgeMonths": "803",
+      "pensionQualifyingYears": "15",
+      "dl166Active": "1"
     }
   },
   "nodes": [
@@ -7490,6 +7629,18 @@ function mountCalculatorWorkbench(config) {
       "errorField": "ageYears"
     },
     {
+      "id": "checkedAgeMonths",
+      "op": "round.clamp",
+      "args": [
+        "$in.ageMonths"
+      ],
+      "hardMin": {
+        "int": "0"
+      },
+      "hardMax": "$p.maxInputAgeMonths",
+      "errorField": "ageMonths"
+    },
+    {
       "id": "checkedDaysWorked24m",
       "op": "round.clamp",
       "args": [
@@ -7526,6 +7677,63 @@ function mountCalculatorWorkbench(config) {
       "errorField": "contribYearsLast20"
     },
     {
+      "id": "ageYearsInMonths",
+      "op": "math.mul",
+      "args": [
+        "$n.checkedAgeYears",
+        {
+          "int": "12"
+        }
+      ]
+    },
+    {
+      "id": "totalAgeMonths",
+      "op": "math.add",
+      "args": [
+        "$n.ageYearsInMonths",
+        "$n.checkedAgeMonths"
+      ]
+    },
+    {
+      "id": "reachedRetirementAge",
+      "op": "logic.gte",
+      "args": [
+        "$n.totalAgeMonths",
+        "$p.retirementAgeMonths"
+      ]
+    },
+    {
+      "id": "has15yInLast20",
+      "op": "logic.gte",
+      "args": [
+        "$n.checkedContribYearsLast20",
+        "$p.pensionQualifyingYears"
+      ]
+    },
+    {
+      "id": "meetsPensionQualifying15y",
+      "op": "logic.or",
+      "args": [
+        "$n.has15yInLast20",
+        "$in.hasPensionQualifying15y"
+      ]
+    },
+    {
+      "id": "oldAgePensionExcluded",
+      "op": "logic.and",
+      "args": [
+        "$n.reachedRetirementAge",
+        "$n.meetsPensionQualifying15y"
+      ]
+    },
+    {
+      "id": "notOldAgeExcluded",
+      "op": "logic.not",
+      "args": [
+        "$n.oldAgePensionExcluded"
+      ]
+    },
+    {
       "id": "daysEligible",
       "op": "logic.gte",
       "args": [
@@ -7534,11 +7742,79 @@ function mountCalculatorWorkbench(config) {
       ]
     },
     {
-      "id": "eligible",
+      "id": "eligibleBase",
       "op": "logic.and",
       "args": [
         "$n.daysEligible",
         "$in.involuntaryIefp"
+      ]
+    },
+    {
+      "id": "eligible",
+      "op": "logic.and",
+      "args": [
+        "$n.eligibleBase",
+        "$n.notOldAgeExcluded"
+      ]
+    },
+    {
+      "id": "iasCentsOut",
+      "op": "math.add",
+      "args": [
+        "$p.iasCents",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "rmmgCentsOut",
+      "op": "math.add",
+      "args": [
+        "$p.rmmgCents",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "cap250IasCentsOut",
+      "op": "math.add",
+      "args": [
+        "$p.cap250IasCents",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "floor115IasCentsOut",
+      "op": "math.add",
+      "args": [
+        "$p.floor115IasCents",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "retirementAgeMonthsOut",
+      "op": "math.add",
+      "args": [
+        "$p.retirementAgeMonths",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "dl166Active",
+      "op": "logic.gt",
+      "args": [
+        "$p.dl166Active",
+        {
+          "int": "0"
+        }
       ]
     },
     {
@@ -8303,6 +8579,56 @@ function mountCalculatorWorkbench(config) {
       "type": "integer"
     },
     {
+      "id": "checkedAgeMonths",
+      "ref": "$n.checkedAgeMonths",
+      "type": "integer"
+    },
+    {
+      "id": "reachedRetirementAge",
+      "ref": "$n.reachedRetirementAge",
+      "type": "boolean"
+    },
+    {
+      "id": "meetsPensionQualifying15y",
+      "ref": "$n.meetsPensionQualifying15y",
+      "type": "boolean"
+    },
+    {
+      "id": "oldAgePensionExcluded",
+      "ref": "$n.oldAgePensionExcluded",
+      "type": "boolean"
+    },
+    {
+      "id": "iasCents",
+      "ref": "$n.iasCentsOut",
+      "type": "money"
+    },
+    {
+      "id": "rmmgCents",
+      "ref": "$n.rmmgCentsOut",
+      "type": "money"
+    },
+    {
+      "id": "cap250IasCents",
+      "ref": "$n.cap250IasCentsOut",
+      "type": "money"
+    },
+    {
+      "id": "floor115IasCents",
+      "ref": "$n.floor115IasCentsOut",
+      "type": "money"
+    },
+    {
+      "id": "retirementAgeMonths",
+      "ref": "$n.retirementAgeMonthsOut",
+      "type": "integer"
+    },
+    {
+      "id": "dl166Active",
+      "ref": "$n.dl166Active",
+      "type": "boolean"
+    },
+    {
       "id": "checkedDaysWorked24m",
       "ref": "$n.checkedDaysWorked24m",
       "type": "integer"
@@ -8528,7 +8854,15 @@ function mountCalculatorWorkbench(config) {
       "PT-SD-23-AGE-55-GE24M-540D-MAX-BONUS240",
       "PT-SD-24-MAJORACAO-AT-25-IAS-CAP-ZERO-GAIN",
       "PT-SD-25-GUIDE-P37-4200-100PCT-NET-FLOOR",
-      "PT-SD-26-GUIDE-P37-11060-115IAS-FLOOR"
+      "PT-SD-26-GUIDE-P37-11060-115IAS-FLOOR",
+      "PT-SD-27-2027-CAP-25-IAS-36000",
+      "PT-SD-28-2027-FLOOR-115-IAS-AT-RMMG-970",
+      "PT-SD-29-2027-SMN-970X14-13580",
+      "PT-SD-30-2026-OLD-AGE-67Y-20Y-EXCLUDED",
+      "PT-SD-31-2026-OLD-AGE-66Y8M-ELIGIBLE",
+      "PT-SD-32-2027-OLD-AGE-66Y10M-ELIGIBLE",
+      "PT-SD-33-2027-OLD-AGE-66Y11M-EXCLUDED",
+      "PT-SD-34-2026-12-31-DL166-TRANSITION"
     ]
   },
   "acceptance": {
@@ -8551,9 +8885,11 @@ function mountCalculatorWorkbench(config) {
 <script>
 'use strict';
 
-// Single-source-of-truth adapter delegating all Portugal Segurança Social 2026
-// Subsídio de Desemprego (Decreto-Lei n.º 220/2006, Portaria n.º 480-A/2025/1 IAS €537.13,
-// Decreto-Lei n.º 139/2025 RMMG €920.00) exact EUR-cent BigInt calculations to calculator-kit.
+// Single-source-of-truth adapter delegating all Portugal Segurança Social 2026–2027
+// Subsídio de Desemprego (Decreto-Lei n.º 220/2006, DL n.º 166/2026,
+// Portaria n.º 620-E/2026/1 IAS 2027 €555.39, DL n.º 236-B/2026 RMMG 2027 €970.00,
+// Portaria n.º 476/2025/1 66y11m; 2026 historical: IAS €537.13, RMMG €920.00, 66y9m)
+// exact EUR-cent BigInt calculations to calculator-kit.
 const PtSubsidioDesempregoCalc = (() => {
 const isNodeCjs = typeof module !== 'undefined' && typeof require === 'function';
 const CK = isNodeCjs
@@ -8568,9 +8904,9 @@ if (!CK || !DESCRIPTOR) {
 }
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
-const PT_PARAMS = DESCRIPTOR.params.pt2026;
+const PT_PARAMS = DESCRIPTOR.params.pt2027;
 
-const DEFAULT_EVALUATION_DATE = '2026-12-30';
+const DEFAULT_EVALUATION_DATE = '2027-01-01';
 
 const LAW_META = Object.freeze({
   region: 'PT',
@@ -8601,6 +8937,7 @@ const MAX_TOTAL_12M_GROSS_CENTS = Number(PT_PARAMS.maxTotal12mGrossCents);
 const MAX_IRS_RATE_PCT = Number(PT_PARAMS.maxIrsRatePct);
 const MIN_INPUT_AGE = Number(PT_PARAMS.minInputAge);
 const MAX_INPUT_AGE = Number(PT_PARAMS.maxInputAge);
+const MAX_INPUT_AGE_MONTHS = Number(PT_PARAMS.maxInputAgeMonths);
 const MAX_DAYS_WORKED_24M = Number(PT_PARAMS.maxDaysWorked24m);
 const MAX_CONTRIB_MONTHS = Number(PT_PARAMS.maxContribMonths);
 const MAX_CONTRIB_YEARS_LAST20 = Number(PT_PARAMS.maxContribYearsLast20);
@@ -8615,11 +8952,13 @@ const DEFAULT_STATE = Object.freeze({
   total12mGrossCents: 1820000,
   irsRatePct: 12,
   ageYears: 35,
+  ageMonths: 0,
   daysWorked24m: 720,
   contribMonthsSinceLast: 36,
   contribYearsLast20: 10,
   majoracao10: false,
-  involuntaryIefp: true
+  involuntaryIefp: true,
+  hasPensionQualifying15y: false
 });
 
 const SCENARIO_PRESETS = Object.freeze({
@@ -8628,31 +8967,37 @@ const SCENARIO_PRESETS = Object.freeze({
     total12mGrossCents: 3500000,
     irsRatePct: 20,
     ageYears: 42,
+    ageMonths: 0,
     daysWorked24m: 720,
     contribMonthsSinceLast: 48,
     contribYearsLast20: 15,
     majoracao10: false,
-    involuntaryIefp: true
+    involuntaryIefp: true,
+    hasPensionQualifying15y: false
   }),
   smnMin: Object.freeze({
-    total12mGrossCents: 1288000,
+    total12mGrossCents: 1358000,
     irsRatePct: 0,
     ageYears: 27,
+    ageMonths: 0,
     daysWorked24m: 450,
     contribMonthsSinceLast: 18,
     contribYearsLast20: 5,
     majoracao10: false,
-    involuntaryIefp: true
+    involuntaryIefp: true,
+    hasPensionQualifying15y: false
   }),
   majoracao: Object.freeze({
     total12mGrossCents: 1680000,
     irsRatePct: 0,
     ageYears: 52,
+    ageMonths: 0,
     daysWorked24m: 720,
     contribMonthsSinceLast: 60,
     contribYearsLast20: 20,
     majoracao10: true,
-    involuntaryIefp: true
+    involuntaryIefp: true,
+    hasPensionQualifying15y: false
   })
 });
 
@@ -8775,6 +9120,7 @@ function parseBoundedIntStrict(raw, { min = 0, max = MAX_CONTRIB_MONTHS } = {}) 
 const INT_FIELD_SPECS = Object.freeze([
   { key: 'irsRatePct', domId: 'irsRateInput', kind: 'irs', min: 0, max: MAX_IRS_RATE_PCT },
   { key: 'ageYears', domId: 'ageInput', kind: 'age', min: MIN_INPUT_AGE, max: MAX_INPUT_AGE },
+  { key: 'ageMonths', domId: 'ageMonthsInput', kind: 'ageMonths', min: 0, max: MAX_INPUT_AGE_MONTHS },
   { key: 'daysWorked24m', domId: 'daysWorkedInput', kind: 'days', min: 0, max: MAX_DAYS_WORKED_24M },
   { key: 'contribMonthsSinceLast', domId: 'contribMonthsInput', kind: 'months', min: 0, max: MAX_CONTRIB_MONTHS },
   { key: 'contribYearsLast20', domId: 'contribYearsInput', kind: 'years20', min: 0, max: MAX_CONTRIB_YEARS_LAST20 }
@@ -8784,17 +9130,20 @@ const RUNTIME_STATE_ALLOWED_KEYS = new Set([
   'total12mGrossCents',
   'irsRatePct',
   'ageYears',
+  'ageMonths',
   'daysWorked24m',
   'contribMonthsSinceLast',
   'contribYearsLast20',
   'majoracao10',
-  'involuntaryIefp'
+  'involuntaryIefp',
+  'hasPensionQualifying15y'
 ]);
 
 const RUNTIME_DRAFT_ALLOWED_KEYS = new Set([
   'total12mGrossCents',
   'irsRatePct',
   'ageYears',
+  'ageMonths',
   'daysWorked24m',
   'contribMonthsSinceLast',
   'contribYearsLast20'
@@ -8831,6 +9180,9 @@ function validateRuntimeStateStrict(state) {
   if (typeof state.involuntaryIefp !== 'boolean') {
     return { ok: false, status: 'invalid', errorField: 'involuntaryIefp', errorDomId: null, errorKind: 'bool', reason: 'invalid-involuntaryIefp' };
   }
+  if (typeof state.hasPensionQualifying15y !== 'boolean') {
+    return { ok: false, status: 'invalid', errorField: 'hasPensionQualifying15y', errorDomId: null, errorKind: 'bool', reason: 'invalid-hasPensionQualifying15y' };
+  }
   return { ok: true };
 }
 
@@ -8851,11 +9203,13 @@ function normalizeStateRuntime(raw) {
     total12mGrossCents: Object.hasOwn(raw, 'total12mGrossCents') ? raw.total12mGrossCents : DEFAULT_STATE.total12mGrossCents,
     irsRatePct: Object.hasOwn(raw, 'irsRatePct') ? raw.irsRatePct : DEFAULT_STATE.irsRatePct,
     ageYears: Object.hasOwn(raw, 'ageYears') ? raw.ageYears : DEFAULT_STATE.ageYears,
+    ageMonths: Object.hasOwn(raw, 'ageMonths') ? raw.ageMonths : DEFAULT_STATE.ageMonths,
     daysWorked24m: Object.hasOwn(raw, 'daysWorked24m') ? raw.daysWorked24m : DEFAULT_STATE.daysWorked24m,
     contribMonthsSinceLast: Object.hasOwn(raw, 'contribMonthsSinceLast') ? raw.contribMonthsSinceLast : DEFAULT_STATE.contribMonthsSinceLast,
     contribYearsLast20: Object.hasOwn(raw, 'contribYearsLast20') ? raw.contribYearsLast20 : DEFAULT_STATE.contribYearsLast20,
     majoracao10: Object.hasOwn(raw, 'majoracao10') ? raw.majoracao10 : DEFAULT_STATE.majoracao10,
-    involuntaryIefp: Object.hasOwn(raw, 'involuntaryIefp') ? raw.involuntaryIefp : DEFAULT_STATE.involuntaryIefp
+    involuntaryIefp: Object.hasOwn(raw, 'involuntaryIefp') ? raw.involuntaryIefp : DEFAULT_STATE.involuntaryIefp,
+    hasPensionQualifying15y: Object.hasOwn(raw, 'hasPensionQualifying15y') ? raw.hasPensionQualifying15y : DEFAULT_STATE.hasPensionQualifying15y
   };
   const check = validateRuntimeStateStrict(merged);
   if (!check.ok) {
@@ -8880,16 +9234,18 @@ function encodeScenarioHash(cleanState) {
     g: String(cleanState.total12mGrossCents),
     irs: String(cleanState.irsRatePct),
     age: String(cleanState.ageYears),
+    am: String(cleanState.ageMonths),
     d24: String(cleanState.daysWorked24m),
     cm: String(cleanState.contribMonthsSinceLast),
     y20: String(cleanState.contribYearsLast20),
     maj: cleanState.majoracao10 ? '1' : '0',
-    inv: cleanState.involuntaryIefp ? '1' : '0'
+    inv: cleanState.involuntaryIefp ? '1' : '0',
+    p15: cleanState.hasPensionQualifying15y ? '1' : '0'
   });
   return '#' + p.toString();
 }
 
-const SCENARIO_HASH_KEYS = Object.freeze(['g', 'irs', 'age', 'd24', 'cm', 'y20', 'maj', 'inv']);
+const SCENARIO_HASH_KEYS = Object.freeze(['g', 'irs', 'age', 'am', 'd24', 'cm', 'y20', 'maj', 'inv', 'p15']);
 
 // Distinguishes:
 // - null: no hash present ("" or "#")
@@ -8942,11 +9298,12 @@ function parseScenarioHash(hashStr) {
   const g = parseParam('g', 0, MAX_TOTAL_12M_GROSS_CENTS, DEFAULT_STATE.total12mGrossCents);
   const irs = parseParam('irs', 0, MAX_IRS_RATE_PCT, DEFAULT_STATE.irsRatePct);
   const age = parseParam('age', MIN_INPUT_AGE, MAX_INPUT_AGE, DEFAULT_STATE.ageYears);
+  const am = parseParam('am', 0, MAX_INPUT_AGE_MONTHS, DEFAULT_STATE.ageMonths);
   const d24 = parseParam('d24', 0, MAX_DAYS_WORKED_24M, DEFAULT_STATE.daysWorked24m);
   const cm = parseParam('cm', 0, MAX_CONTRIB_MONTHS, DEFAULT_STATE.contribMonthsSinceLast);
   const y20 = parseParam('y20', 0, MAX_CONTRIB_YEARS_LAST20, DEFAULT_STATE.contribYearsLast20);
 
-  for (const res of [g, irs, age, d24, cm, y20]) {
+  for (const res of [g, irs, age, am, d24, cm, y20]) {
     if (!res.ok) return { ok: false, invalidHash: true, reason: res.reason };
   }
 
@@ -8968,6 +9325,15 @@ function parseScenarioHash(hashStr) {
     invVal = rawInv === '1';
   }
 
+  let p15Val = DEFAULT_STATE.hasPensionQualifying15y;
+  if (p.has('p15')) {
+    const rawP15 = p.get('p15');
+    if (rawP15 !== '0' && rawP15 !== '1') {
+      return { ok: false, invalidHash: true, reason: 'invalid-hash-p15' };
+    }
+    p15Val = rawP15 === '1';
+  }
+
   return {
     ok: true,
     invalidHash: false,
@@ -8975,11 +9341,13 @@ function parseScenarioHash(hashStr) {
       total12mGrossCents: g.value,
       irsRatePct: irs.value,
       ageYears: age.value,
+      ageMonths: am.value,
       daysWorked24m: d24.value,
       contribMonthsSinceLast: cm.value,
       contribYearsLast20: y20.value,
       majoracao10: majVal,
-      involuntaryIefp: invVal
+      involuntaryIefp: invVal,
+      hasPensionQualifying15y: p15Val
     }
   };
 }
@@ -9008,11 +9376,22 @@ function projectSnapshotToResult(cleanState, snapshot, dateCtx) {
     total12mGrossCents: intOut('checkedTotal12mGrossCents'),
     irsRatePct: intOut('checkedIrsRatePct'),
     ageYears: intOut('checkedAgeYears'),
+    ageMonths: intOut('checkedAgeMonths'),
     daysWorked24m: intOut('checkedDaysWorked24m'),
     contribMonthsSinceLast: intOut('checkedContribMonths'),
     contribYearsLast20: intOut('checkedContribYearsLast20'),
     majoracao10: Boolean(cleanState.majoracao10),
     involuntaryIefp: Boolean(cleanState.involuntaryIefp),
+    hasPensionQualifying15y: Boolean(cleanState.hasPensionQualifying15y),
+    reachedRetirementAge: Boolean(out.reachedRetirementAge),
+    meetsPensionQualifying15y: Boolean(out.meetsPensionQualifying15y),
+    oldAgePensionExcluded: Boolean(out.oldAgePensionExcluded),
+    iasCents: intOut('iasCents'),
+    rmmgCents: intOut('rmmgCents'),
+    cap250IasCents: intOut('cap250IasCents'),
+    floor115IasCents: intOut('floor115IasCents'),
+    retirementAgeMonths: intOut('retirementAgeMonths'),
+    dl166Active: Boolean(out.dl166Active),
     daysEligible: Boolean(out.daysEligible),
     eligible: Boolean(out.eligible),
     refMonthlyGrossCents: intOut('refMonthlyGrossCents'),
@@ -9169,11 +9548,13 @@ function evaluateRuntimeWithDrafts(state = DEFAULT_STATE, drafts = {}, options =
     total12mGrossCents: Object.hasOwn(state, 'total12mGrossCents') ? state.total12mGrossCents : DEFAULT_STATE.total12mGrossCents,
     irsRatePct: Object.hasOwn(state, 'irsRatePct') ? state.irsRatePct : DEFAULT_STATE.irsRatePct,
     ageYears: Object.hasOwn(state, 'ageYears') ? state.ageYears : DEFAULT_STATE.ageYears,
+    ageMonths: Object.hasOwn(state, 'ageMonths') ? state.ageMonths : DEFAULT_STATE.ageMonths,
     daysWorked24m: Object.hasOwn(state, 'daysWorked24m') ? state.daysWorked24m : DEFAULT_STATE.daysWorked24m,
     contribMonthsSinceLast: Object.hasOwn(state, 'contribMonthsSinceLast') ? state.contribMonthsSinceLast : DEFAULT_STATE.contribMonthsSinceLast,
     contribYearsLast20: Object.hasOwn(state, 'contribYearsLast20') ? state.contribYearsLast20 : DEFAULT_STATE.contribYearsLast20,
     majoracao10: Object.hasOwn(state, 'majoracao10') ? state.majoracao10 : DEFAULT_STATE.majoracao10,
-    involuntaryIefp: Object.hasOwn(state, 'involuntaryIefp') ? state.involuntaryIefp : DEFAULT_STATE.involuntaryIefp
+    involuntaryIefp: Object.hasOwn(state, 'involuntaryIefp') ? state.involuntaryIefp : DEFAULT_STATE.involuntaryIefp,
+    hasPensionQualifying15y: Object.hasOwn(state, 'hasPensionQualifying15y') ? state.hasPensionQualifying15y : DEFAULT_STATE.hasPensionQualifying15y
   };
 
   if (Object.hasOwn(drafts, 'total12mGrossCents')) {
@@ -9235,11 +9616,13 @@ function evaluateRuntimeWithDrafts(state = DEFAULT_STATE, drafts = {}, options =
     total12mGrossEur: CK.formatMinorToDecimalString(BigInt(cleanRuntime.total12mGrossCents), 2, '.'),
     irsRatePct: String(cleanRuntime.irsRatePct),
     ageYears: String(cleanRuntime.ageYears),
+    ageMonths: String(cleanRuntime.ageMonths),
     daysWorked24m: String(cleanRuntime.daysWorked24m),
     contribMonthsSinceLast: String(cleanRuntime.contribMonthsSinceLast),
     contribYearsLast20: String(cleanRuntime.contribYearsLast20),
     majoracao10: Boolean(cleanRuntime.majoracao10),
-    involuntaryIefp: Boolean(cleanRuntime.involuntaryIefp)
+    involuntaryIefp: Boolean(cleanRuntime.involuntaryIefp),
+    hasPensionQualifying15y: Boolean(cleanRuntime.hasPensionQualifying15y)
   };
 
   const evalRes = kitEngine.evaluate(engineInputs, {
@@ -9268,11 +9651,13 @@ const ALLOWED_PUBLIC_INPUT_KEYS = new Set([
   'total12mGrossCents',
   'irsRatePct',
   'ageYears',
+  'ageMonths',
   'daysWorked24m',
   'contribMonthsSinceLast',
   'contribYearsLast20',
   'majoracao10',
   'involuntaryIefp',
+  'hasPensionQualifying15y',
   'evaluationDate'
 ]);
 
@@ -9314,14 +9699,16 @@ function computePtSubsidioDesemprego(input = {}, options = {}) {
     total12mGrossCents: DEFAULT_STATE.total12mGrossCents,
     irsRatePct: DEFAULT_STATE.irsRatePct,
     ageYears: DEFAULT_STATE.ageYears,
+    ageMonths: DEFAULT_STATE.ageMonths,
     daysWorked24m: DEFAULT_STATE.daysWorked24m,
     contribMonthsSinceLast: DEFAULT_STATE.contribMonthsSinceLast,
     contribYearsLast20: DEFAULT_STATE.contribYearsLast20,
     majoracao10: DEFAULT_STATE.majoracao10,
-    involuntaryIefp: DEFAULT_STATE.involuntaryIefp
+    involuntaryIefp: DEFAULT_STATE.involuntaryIefp,
+    hasPensionQualifying15y: DEFAULT_STATE.hasPensionQualifying15y
   };
 
-  for (const boolKey of ['majoracao10', 'involuntaryIefp']) {
+  for (const boolKey of ['majoracao10', 'involuntaryIefp', 'hasPensionQualifying15y']) {
     if (Object.hasOwn(src, boolKey)) {
       if (typeof src[boolKey] !== 'boolean') {
         return { ok: false, status: 'invalid', errorField: boolKey, reason: 'must-be-boolean', actionsAllowed: false, snapshot: null };
@@ -9406,6 +9793,7 @@ return Object.freeze({
   MAX_IRS_RATE_PCT,
   MIN_INPUT_AGE,
   MAX_INPUT_AGE,
+  MAX_INPUT_AGE_MONTHS,
   MAX_DAYS_WORKED_24M,
   MAX_CONTRIB_MONTHS,
   MAX_CONTRIB_YEARS_LAST20,
@@ -9452,14 +9840,15 @@ if (!ptCalcMod) {
 
 const {
   isLawReviewDue,
+  DEFAULT_EVALUATION_DATE,
   MAX_TOTAL_12M_GROSS_CENTS,
   MAX_IRS_RATE_PCT,
   MIN_INPUT_AGE,
   MAX_INPUT_AGE,
+  MAX_INPUT_AGE_MONTHS,
   MAX_DAYS_WORKED_24M,
   MAX_CONTRIB_MONTHS,
   MAX_CONTRIB_YEARS_LAST20,
-  CAP_250_IAS_CENTS,
   DEFAULT_STATE,
   SCENARIO_PRESETS,
   fmtEurCents,
@@ -9515,6 +9904,12 @@ if (typeof document !== 'undefined') {
       max: MAX_INPUT_AGE,
       default: DEFAULT_STATE.ageYears
     },
+    ageMonths: {
+      type: 'int',
+      min: 0,
+      max: MAX_INPUT_AGE_MONTHS,
+      default: DEFAULT_STATE.ageMonths
+    },
     daysWorked24m: {
       type: 'int',
       min: 0,
@@ -9540,10 +9935,21 @@ if (typeof document !== 'undefined') {
     involuntaryIefp: {
       type: 'boolean',
       default: DEFAULT_STATE.involuntaryIefp
+    },
+    hasPensionQualifying15y: {
+      type: 'boolean',
+      default: DEFAULT_STATE.hasPensionQualifying15y
     }
   }, {
     normalizeState: safeHydrateStorageState
   });
+
+  const PERIOD_BTN_MAP = [
+    ['2027-01-01', 'period2027Btn'],
+    ['2026-12-31', 'period2026Dl166Btn'],
+    ['2026-12-30', 'period2026Btn']
+  ];
+  let activePeriodDate = DEFAULT_EVALUATION_DATE;
 
   const PRESET_BTN_MAP = [
     ['salMedio', 'presetSalMedioBtn'],
@@ -9556,11 +9962,13 @@ if (typeof document !== 'undefined') {
     return a.total12mGrossCents === b.total12mGrossCents &&
       a.irsRatePct === b.irsRatePct &&
       a.ageYears === b.ageYears &&
+      a.ageMonths === b.ageMonths &&
       a.daysWorked24m === b.daysWorked24m &&
       a.contribMonthsSinceLast === b.contribMonthsSinceLast &&
       a.contribYearsLast20 === b.contribYearsLast20 &&
       Boolean(a.majoracao10) === Boolean(b.majoracao10) &&
-      Boolean(a.involuntaryIefp) === Boolean(b.involuntaryIefp);
+      Boolean(a.involuntaryIefp) === Boolean(b.involuntaryIefp) &&
+      Boolean(a.hasPensionQualifying15y) === Boolean(b.hasPensionQualifying15y);
   }
 
   let invalidScenarioHashReason = null;
@@ -9633,6 +10041,18 @@ if (typeof document !== 'undefined') {
         stepMax: MAX_INPUT_AGE
       },
       {
+        id: 'ageMonthsInput',
+        field: 'ageMonths',
+        parse: raw => parseBoundedIntStrict(raw, { min: 0, max: MAX_INPUT_AGE_MONTHS }),
+        formatDisplay: val => String(val),
+        formatFocus: val => String(val),
+        stepDownId: 'ageMonthsDown',
+        stepUpId: 'ageMonthsUp',
+        stepDelta: 1,
+        stepMin: 0,
+        stepMax: MAX_INPUT_AGE_MONTHS
+      },
+      {
         id: 'daysWorkedInput',
         field: 'daysWorked24m',
         parse: raw => parseBoundedIntStrict(raw, { min: 0, max: MAX_DAYS_WORKED_24M }),
@@ -9679,16 +10099,24 @@ if (typeof document !== 'undefined') {
         }
       }
 
+      for (const [periodDate, btnId] of PERIOD_BTN_MAP) {
+        const btn = el(btnId);
+        if (btn) btn.setAttribute('aria-pressed', String(activePeriodDate === periodDate));
+      }
+
       const majBtn = el('majoracaoBtn');
       if (majBtn) majBtn.setAttribute('aria-pressed', String(Boolean(state.majoracao10)));
       const invBtn = el('involuntaryBtn');
       if (invBtn) invBtn.setAttribute('aria-pressed', String(Boolean(state.involuntaryIefp)));
+      const penBtn = el('pension15yBtn');
+      if (penBtn) penBtn.setAttribute('aria-pressed', String(Boolean(state.hasPensionQualifying15y)));
 
+      const activeRmmg14 = activePeriodDate.startsWith('2026') ? 1288000 : 1358000;
       const smnBtn = el('setSmnBtn');
       if (smnBtn) {
         const hasUnrelatedDraft = draftKeys.some(k => k !== 'total12mGrossCents');
         const alreadySmn = !invalidScenarioHashReason && !Object.hasOwn(drafts, 'total12mGrossCents') &&
-          state.total12mGrossCents === 1288000;
+          state.total12mGrossCents === activeRmmg14;
         smnBtn.disabled = hasUnrelatedDraft || alreadySmn;
       }
 
@@ -9739,7 +10167,7 @@ if (typeof document !== 'undefined') {
         return retractAllOutputs(t.invalidHashHint);
       }
 
-      const res = evaluateRuntimeWithDrafts(state, drafts);
+      const res = evaluateRuntimeWithDrafts(state, drafts, { evaluationDate: activePeriodDate });
 
       if (!res.ok || (hasDraftError && draftKeys.length > 0)) {
         const badInput = res.errorDomId ? el(res.errorDomId) : null;
@@ -9749,6 +10177,7 @@ if (typeof document !== 'undefined') {
         if (res.status === 'notApplicable') errMsg = t.dateNotApplicableHint;
         else if (res.errorKind === 'irs') errMsg = t.invalidIrsFmt;
         else if (res.errorKind === 'age') errMsg = t.invalidAgeFmt;
+        else if (res.errorKind === 'ageMonths') errMsg = t.invalidAgeMonthsFmt;
         else if (res.errorKind === 'days') errMsg = t.invalidDaysFmt;
         else if (res.errorKind === 'months') errMsg = t.invalidMonthsFmt;
         else if (res.errorKind === 'years20') errMsg = t.invalidYears20Fmt;
@@ -9782,17 +10211,18 @@ if (typeof document !== 'undefined') {
 
       el('traceRuleVal').textContent = res.snapshot.ruleSetId;
 
-      const maxBar = Math.max(1, res.base65MonthlyCents, res.cap75NetCents, CAP_250_IAS_CENTS, res.monthlyBenefitCents);
+      const cap250 = res.cap250IasCents;
+      const maxBar = Math.max(1, res.base65MonthlyCents, res.cap75NetCents, cap250, res.monthlyBenefitCents);
       const pctW = v => `${Math.min(100, Math.max(0, Math.round((v / maxBar) * 1000) / 10))}%`;
 
       el('barBase65Val').textContent = fmtM(res.base65MonthlyCents);
       el('barCap75Val').textContent = fmtM(res.cap75NetCents);
-      el('barCapIasVal').textContent = fmtM(CAP_250_IAS_CENTS);
+      el('barCapIasVal').textContent = fmtM(cap250);
       bFinVal.textContent = fmtM(res.monthlyBenefitCents);
 
       b65Fill.style.width = pctW(res.base65MonthlyCents);
       b75Fill.style.width = pctW(res.cap75NetCents);
-      bIasFill.style.width = pctW(CAP_250_IAS_CENTS);
+      bIasFill.style.width = pctW(cap250);
       bFinFill.style.width = pctW(res.monthlyBenefitCents);
 
       b65Fill.classList.remove('is-winner');
@@ -9831,17 +10261,27 @@ if (typeof document !== 'undefined') {
 
       if (!res.eligible) {
         pill.dataset.status = 'warn';
-        pill.textContent = t.statusIneligible;
         banner.dataset.tone = 'warn';
-        banner.textContent = !res.daysEligible
-          ? t.insightIneligibleDaysFmt.replaceAll('{days}', String(res.daysWorked24m))
-          : t.insightIneligibleVoluntary;
+        if (res.oldAgePensionExcluded) {
+          const retY = Math.floor(res.retirementAgeMonths / 12);
+          const retM = res.retirementAgeMonths % 12;
+          const retAgeStr = L === 'pt' ? `${retY}a ${retM}m` : `${retY}y ${retM}m`;
+          pill.textContent = t.statusOldAgeExcluded;
+          banner.textContent = t.insightOldAgeExcludedFmt.replaceAll('{retAge}', retAgeStr);
+        } else if (!res.daysEligible) {
+          pill.textContent = t.statusIneligible;
+          const tpl = res.dl166Active ? t.insightIneligibleDaysPsuFmt : t.insightIneligibleDaysFmt;
+          banner.textContent = tpl.replaceAll('{days}', String(res.daysWorked24m));
+        } else {
+          pill.textContent = t.statusIneligible;
+          banner.textContent = t.insightIneligibleVoluntary;
+        }
       } else {
         pill.dataset.status = 'ok';
         let capNote = t.insightStandardNote;
         if (res.atCap250Ias) {
           pill.textContent = t.statusCap250Fmt;
-          capNote = t.insightCap250Note;
+          capNote = t.insightCap250Note.replaceAll('{cap250}', fmtM(res.cap250IasCents));
         } else if (res.atCap75Net) {
           pill.textContent = t.statusCap75Fmt;
           capNote = t.insightCap75Note.replaceAll('{cap75}', fmtM(res.cap75NetCents));
@@ -9849,6 +10289,8 @@ if (typeof document !== 'undefined') {
           pill.textContent = res.qualifiesFloor115 ? t.statusFloor115Fmt : t.statusFloor100Fmt;
           capNote = res.qualifiesFloor115
             ? t.insightFloor115Note
+              .replaceAll('{floor115}', fmtM(res.floor115IasCents))
+              .replaceAll('{rmmg}', fmtM(res.rmmgCents))
             : t.insightFloor100Note.replaceAll('{floor}', fmtM(res.effectiveFloorCents));
         } else {
           pill.textContent = t.statusEligibleFmt.replaceAll('{days}', String(res.totalDurationDays));
@@ -9926,8 +10368,9 @@ if (typeof document !== 'undefined') {
         [{ kind: 'text', value: 'Eligible (≥360 days/24m & involuntary/IEFP)' }, { kind: 'text', value: res.eligible ? 'true' : 'false' }, { kind: 'text', value: `${res.daysWorked24m} days` }],
         [{ kind: 'text', value: 'Base 65% Reference Remuneration' }, { kind: 'validated-number', minor: BigInt(res.base65MonthlyCents), digits: 2 }, { kind: 'text', value: 'EUR/month' }],
         [{ kind: 'text', value: '75% Net Reference Cap' }, { kind: 'validated-number', minor: BigInt(res.cap75NetCents), digits: 2 }, { kind: 'text', value: 'EUR/month' }],
-        [{ kind: 'text', value: '2.5 IAS Statutory Cap (2026)' }, { kind: 'validated-number', minor: BigInt(CAP_250_IAS_CENTS), digits: 2 }, { kind: 'text', value: 'EUR/month (IAS €537.13)' }],
-        [{ kind: 'text', value: 'Effective Statutory Floor' }, { kind: 'validated-number', minor: BigInt(res.effectiveFloorCents), digits: 2 }, { kind: 'text', value: res.qualifiesFloor115 ? '1.15 IAS (€617.70, R >= €920)' : '1.0 IAS (€537.13)' }],
+        [{ kind: 'text', value: '2.5 IAS Statutory Cap' }, { kind: 'validated-number', minor: BigInt(res.cap250IasCents), digits: 2 }, { kind: 'text', value: `EUR/month (IAS €${formatCentsForInput(res.iasCents)}, rule ${res.snapshot.ruleSetId})` }],
+        [{ kind: 'text', value: 'Effective Statutory Floor' }, { kind: 'validated-number', minor: BigInt(res.effectiveFloorCents), digits: 2 }, { kind: 'text', value: res.qualifiesFloor115 ? `1.15 IAS (€${formatCentsForInput(res.floor115IasCents)}, R >= €${formatCentsForInput(res.rmmgCents)})` : `1.0 IAS (€${formatCentsForInput(res.iasCents)})` }],
+        [{ kind: 'text', value: 'Old-Age Pension Exclusion (Art. 18(3))' }, { kind: 'text', value: res.oldAgePensionExcluded ? 'excluded' : 'not-excluded' }, { kind: 'text', value: `Age ${res.ageYears}y ${res.ageMonths}m vs ${Math.floor(res.retirementAgeMonths / 12)}y ${res.retirementAgeMonths % 12}m` }],
         [{ kind: 'text', value: '+10% Majoração Applied' }, { kind: 'text', value: res.majoracao10 ? 'true' : 'false' }, { kind: 'text', value: `Gain +${formatCentsForInput(res.majoracaoGainMonthlyCents)} EUR/month` }],
         [{ kind: 'text', value: 'Monthly Benefit (Days 1–180 & Days 181+)' }, { kind: 'validated-number', minor: BigInt(res.monthlyBenefitCents), digits: 2 }, { kind: 'text', value: 'EUR/month (IRS & SS exempt, 0% cut)' }],
         [{ kind: 'text', value: 'Daily Benefit (÷30)' }, { kind: 'validated-number', minor: BigInt(res.dailyBenefitCents), digits: 2 }, { kind: 'text', value: 'EUR/day' }],
@@ -9965,13 +10408,22 @@ if (typeof document !== 'undefined') {
     invalidScenarioHashReason = null;
     workbench.render();
   };
-  for (const inputId of ['gross12mInput', 'irsRateInput', 'ageInput', 'daysWorkedInput', 'contribMonthsInput', 'contribYearsInput']) {
+  for (const inputId of ['gross12mInput', 'irsRateInput', 'ageInput', 'ageMonthsInput', 'daysWorkedInput', 'contribMonthsInput', 'contribYearsInput']) {
     const inp = el(inputId);
     if (inp) inp.addEventListener('input', clearInvalidHashOnInteraction);
   }
-  for (const btnId of ['gross12mDown', 'gross12mUp', 'irsRateDown', 'irsRateUp', 'ageDown', 'ageUp', 'daysWorkedDown', 'daysWorkedUp', 'contribMonthsDown', 'contribMonthsUp', 'contribYearsDown', 'contribYearsUp', 'resetBtn']) {
+  for (const btnId of ['gross12mDown', 'gross12mUp', 'irsRateDown', 'irsRateUp', 'ageDown', 'ageUp', 'ageMonthsDown', 'ageMonthsUp', 'daysWorkedDown', 'daysWorkedUp', 'contribMonthsDown', 'contribMonthsUp', 'contribYearsDown', 'contribYearsUp', 'resetBtn']) {
     const b = el(btnId);
     if (b) b.addEventListener('click', clearInvalidHashOnInteraction, true);
+  }
+
+  for (const [periodDate, btnId] of PERIOD_BTN_MAP) {
+    const btn = el(btnId);
+    if (!btn) continue;
+    btn.onclick = () => {
+      activePeriodDate = periodDate;
+      workbench.render();
+    };
   }
 
   for (const [presetKey, btnId] of PRESET_BTN_MAP) {
@@ -10011,6 +10463,18 @@ if (typeof document !== 'undefined') {
     };
   }
 
+  const penBtn = el('pension15yBtn');
+  if (penBtn) {
+    penBtn.onclick = () => {
+      invalidScenarioHashReason = null;
+      const cur = workbench.getState();
+      workbench.applyMutation({
+        patch: { hasPensionQualifying15y: !cur.hasPensionQualifying15y },
+        mergeKey: 'toggle-pension15y'
+      });
+    };
+  }
+
   const smnBtn = el('setSmnBtn');
   if (smnBtn) {
     smnBtn.onclick = () => {
@@ -10021,8 +10485,9 @@ if (typeof document !== 'undefined') {
       if (document.activeElement && document.activeElement.id === 'gross12mInput') {
         document.activeElement.blur();
       }
+      const smn14Cents = activePeriodDate.startsWith('2026') ? 1288000 : 1358000;
       workbench.applyMutation({
-        patch: { total12mGrossCents: 1288000 },
+        patch: { total12mGrossCents: smn14Cents },
         clearFieldDrafts: ['total12mGrossCents'],
         mergeKey: 'set-smn-14m'
       });

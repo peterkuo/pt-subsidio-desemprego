@@ -12,35 +12,49 @@
   "LAW_META": {
     "region": "PT",
     "jurisdiction": "PT-National",
-    "taxYear": 2026,
+    "taxYear": 2027,
     "effectiveFrom": "2026-01-01",
-    "effectiveTo": "2026-12-31",
-    "reviewDue": "2027-01-01",
-    "authority": "Segurança Social (ISS, I.P.) — Decreto-Lei n.º 220/2006 (redação atual), Portaria n.º 480-A/2025/1 (IAS 2026) & Decreto-Lei n.º 139/2025 (RMMG 2026)",
+    "effectiveTo": "2027-12-31",
+    "reviewDue": "2028-01-01",
+    "authority": "Segurança Social (ISS, I.P.) — Decreto-Lei n.º 220/2006 (redação atual, incl. DL n.º 166/2026), Portaria n.º 620-E/2026/1 (IAS 2027), DL n.º 236-B/2026 (RMMG 2027), Portaria n.º 476/2025/1 (idade reforma 2027); histórico 2026 (Portaria n.º 480-A/2025/1, DL n.º 139/2025, Portaria n.º 358/2024/1)",
     "officialUrl": "https://www.seg-social.pt/subsidio-de-desemprego",
-    "checkedAt": "2026-12-30",
+    "checkedAt": "2027-01-01",
     "timeZone": "Europe/Lisbon",
     "sources": [
-      "Portaria n.º 480-A/2025/1, de 30 de dezembro (Diário da República): fixa o Indexante dos Apoios Sociais (IAS) para 2026 em 537,13 €, com efeitos a 1 de janeiro de 2026 (limite mínimo geral 1,0 IAS = 537,13 €/mês; limite mínimo majorado 1,15 IAS = 617,70 €/mês; limite máximo 2,5 IAS = 1.342,83 €/mês).",
-      "Decreto-Lei n.º 139/2025, de 29 de dezembro: fixa a Retribuição Mínima Mensal Garantida (RMMG / Salário Mínimo Nacional) em Portugal Continental para 2026 em 920,00 €/mês (pago 14 vezes/ano; Açores 966,00 €, Madeira 980,00 €).",
-      "Decreto-Lei n.º 220/2006, de 3 de novembro (regime jurídico de proteção no desemprego): Art. 22.º (prazo de garantia de >= 360 dias de trabalho por conta de outrem com registo de remunerações nos 24 meses anteriores), Art. 28.º e Art. 28.º-A (DL 119/2021: 65% da remuneração de referência R/360 nos primeiros 12 dos últimos 14 meses; majoração de +10% mediante requerimento e prova para casal ambos desempregados com filhos/equiparados a cargo — estando o outro cônjuge a receber subsídio ou inscrito no IEFP sem prestação — ou família monoparental com dependentes; redução de 10% após 180 dias revogada pela Lei n.º 114/2017 desde 01/01/2018), Art. 29.º (teto de 2,5 IAS e 75% da remuneração líquida de referência; Art. 29.º n.º 4 dedução de 11% TSU + retenção IRS; piso de 1,0 IAS ou 1,15 IAS quando remuneração >= RMMG prevalece sobre o limite de 75% líquido, limitado a 100% da remuneração líquida), Art. 37.º (tabela de duração em dias por idade x meses de descontos + acréscimo de +30/+45/+60 dias por cada 5 anos nos últimos 20 anos; Art. 37.º n.º 3–5 regras de contagem/reaproveitamento e reinício após concessão anterior).",
+      "Portaria n.º 620-E/2026/1, de 31 de dezembro (Diário da República): fixa o Indexante dos Apoios Sociais (IAS) para 2027 em 555,39 €, com efeitos a 1 de janeiro de 2027 (1,0 IAS = 555,39 €/mês; 1,15 IAS = 638,70 €/mês; 2,5 IAS = 1.388,48 €/mês). Histórico 2026: Portaria n.º 480-A/2025/1 (IAS 537,13 €; 1,15 IAS = 617,70 €; 2,5 IAS = 1.342,83 €).",
+      "Decreto-Lei n.º 236-B/2026, de 31 de dezembro: fixa a Retribuição Mínima Mensal Garantida (RMMG / Salário Mínimo Nacional) em Portugal Continental para 2027 em 970,00 €/mês (pago 14 vezes/ano = 13.580,00 €). Histórico 2026: Decreto-Lei n.º 139/2025 (RMMG 920,00 €/mês).",
+      "Portaria n.º 476/2025/1, de 29 de dezembro de 2025 (idade normal de acesso à pensão de velhice em 2027: 66 anos e 11 meses) e Portaria n.º 358/2024/1 (2026: 66 anos e 9 meses), articuladas com o Art. 18.º n.º 3 do DL n.º 220/2006 e os Arts. 12.º e 19.º do DL n.º 187/2007 (exclusão do subsídio de desemprego quando atingida a idade legal de reforma com 15 anos de prazo de garantia).",
+      "Decreto-Lei n.º 166/2026, de 13 de agosto (Arts. 49.º e 63.º, efeitos a 31 de dezembro de 2026): institui a Prestação Social Única (PSU), extingue o subsídio social de desemprego não contributivo e atualiza a redação dos Arts. 28.º-A e 37.º do DL n.º 220/2006, mantendo inalterado o regime contributivo e a tabela ordinária de duração.",
+      "Decreto-Lei n.º 220/2006, de 3 de novembro (regime jurídico de proteção no desemprego): Art. 22.º (>= 360 dias nos últimos 24 meses), Arts. 28.º e 28.º-A (DL 119/2021: 65% da remuneração de referência R/360; majoração de +10% mediante requerimento e prova dentro dos limites do Art. 29.º; redução de 10% após 180 dias revogada pela Lei n.º 114/2017 desde 01/01/2018), Art. 29.º (tetos 2,5 IAS e 75% R_líquida; pisos 1,0/1,15 IAS prevalecem sobre 75% líquido até 100% R_líquida), Art. 37.º (tabela de duração por idade x meses + acréscimo de +30/+45/+60 dias por cada 5 anos nos últimos 20 anos).",
       "Segurança Social (seg-social.pt) & Autoridade Tributária: o Subsídio de Desemprego está totalmente isento de IRS e de contribuições para a Segurança Social (TSU), pelo que o valor mensal apurado corresponde ao montante líquido recebido."
     ],
     "exclusions": [
-      "Simulação informativa local do Subsídio de Desemprego (Portugal Continental, 2026) — não substitui o apuramento oficial da Segurança Social Direta nem a verificação de registo de remunerações.",
-      "Não abrange Subsídio Social de Desemprego (inicial ou subsequente), Subsídio de Desemprego Parcial, trabalhadores independentes (Subsídio por Cessação de Atividade), normas transitórias pré-abril 2012, nem acréscimos regionais da RMMG dos Açores/Madeira."
+      "Simulação informativa local do Subsídio de Desemprego contributivo (Portugal Continental, 2026–2027) — não substitui o apuramento oficial da Segurança Social Direta nem a verificação de registo de remunerações.",
+      "Não abrange Prestação Social Única (PSU) / antigo Subsídio Social de Desemprego, Subsídio de Desemprego Parcial, trabalhadores independentes (Subsídio por Cessação de Atividade), normas transitórias pré-abril 2012, nem acréscimos regionais da RMMG dos Açores/Madeira."
     ],
     "assumptions": [
-      "Toda a aritmética EUR decorre 100% em cêntimos inteiros exatos (BigInt, arredondamento HALF_UP, zero vírgula flutuante). A remuneração de referência mensal é R_total_12m / 12 (diária = R_total_12m / 360) e o montante diário da prestação é mensal / 30.",
-      "A remuneração líquida de referência (Art. 29.º n.º 4) deduz a TSU legal de 11% e a taxa efetiva de retenção na fonte de IRS indicada pelo utilizador (0%–50%). Conforme o Art. 29.º do DL 220/2006 e o Guia Prático da Segurança Social 2026 (p. 37), aplica-se max(min(base, min(2,5 IAS, 75% R_líquida)), min(piso_IAS, 100% R_líquida)): o piso legal (1,0 ou 1,15 IAS) prevalece sobre o teto de 75% líquido e nunca excede 100% da R_líquida."
+      "Toda a aritmética EUR decorre 100% em cêntimos inteiros exatos (BigInt, arredondamento HALF_UP, zero vírgula flutuante). A remuneração de referência mensal é R_total_12m / 12 (equivalente algébrico a R/360 × 30, conforme exemplos da p. 37 do Guia Prático SS) e o montante diário da prestação é mensal / 30.",
+      "A remuneração líquida de referência (Art. 29.º n.º 4) deduz a TSU legal de 11% e a taxa efetiva de retenção na fonte de IRS indicada pelo utilizador (0%–50%). A majoração familiar de +10% (Art. 28.º-A) aplica-se antes dos tetos legais do Art. 29.º (min(2,5 IAS, 75% R_líquida)), e o piso legal (1,0 ou 1,15 IAS) prevalece sobre o limite de 75% líquido sem nunca exceder 100% da R_líquida."
     ]
   },
   "ruleSets": [
     {
       "id": "pt-subsidio-desemprego-2026",
       "from": "2026-01-01",
-      "toExclusive": "2027-01-01",
+      "toExclusive": "2026-12-31",
       "paramsRef": "pt2026"
+    },
+    {
+      "id": "pt-subsidio-desemprego-2026-dl166",
+      "from": "2026-12-31",
+      "toExclusive": "2027-01-01",
+      "paramsRef": "pt2026Dl166"
+    },
+    {
+      "id": "pt-subsidio-desemprego-2027",
+      "from": "2027-01-01",
+      "toExclusive": "2028-01-01",
+      "paramsRef": "pt2027"
     }
   ],
   "format": {
@@ -77,6 +91,15 @@
       "min": "16",
       "max": "75",
       "default": "35",
+      "privacy": "private",
+      "required": true
+    },
+    {
+      "id": "ageMonths",
+      "type": "integer",
+      "min": "0",
+      "max": "11",
+      "default": "0",
       "privacy": "private",
       "required": true
     },
@@ -120,21 +143,30 @@
       "default": true,
       "privacy": "private",
       "required": true
+    },
+    {
+      "id": "hasPensionQualifying15y",
+      "type": "boolean",
+      "default": false,
+      "privacy": "private",
+      "required": true
     }
   ],
   "presets": [
     {
-      "id": "sal-medio-2026",
+      "id": "sal-medio-2027",
       "kind": "synthetic",
       "values": {
         "total12mGrossEur": "18200.00",
         "irsRatePct": "12",
         "ageYears": "35",
+        "ageMonths": "0",
         "daysWorked24m": "720",
         "contribMonthsSinceLast": "36",
         "contribYearsLast20": "10",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
       }
     },
     {
@@ -144,25 +176,29 @@
         "total12mGrossEur": "35000.00",
         "irsRatePct": "20",
         "ageYears": "42",
+        "ageMonths": "0",
         "daysWorked24m": "720",
         "contribMonthsSinceLast": "48",
         "contribYearsLast20": "15",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
       }
     },
     {
-      "id": "smn-920-14m",
+      "id": "smn-970-14m",
       "kind": "official",
       "values": {
-        "total12mGrossEur": "12880.00",
+        "total12mGrossEur": "13580.00",
         "irsRatePct": "0",
         "ageYears": "27",
+        "ageMonths": "0",
         "daysWorked24m": "450",
         "contribMonthsSinceLast": "18",
         "contribYearsLast20": "5",
         "majoracao10": false,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
       }
     },
     {
@@ -172,11 +208,13 @@
         "total12mGrossEur": "16800.00",
         "irsRatePct": "0",
         "ageYears": "52",
+        "ageMonths": "0",
         "daysWorked24m": "720",
         "contribMonthsSinceLast": "60",
         "contribYearsLast20": "20",
         "majoracao10": true,
-        "involuntaryIefp": true
+        "involuntaryIefp": true,
+        "hasPensionQualifying15y": false
       }
     }
   ],
@@ -186,6 +224,7 @@
       "maxIrsRatePct": "50",
       "minInputAge": "16",
       "maxInputAge": "75",
+      "maxInputAgeMonths": "11",
       "maxDaysWorked24m": "730",
       "maxContribMonths": "600",
       "maxContribYearsLast20": "20",
@@ -198,7 +237,56 @@
       "tsuRatePct": "11",
       "baseRatePct": "65",
       "netCapPct": "75",
-      "majoracaoMultiplierPct": "110"
+      "majoracaoMultiplierPct": "110",
+      "retirementAgeMonths": "801",
+      "pensionQualifyingYears": "15",
+      "dl166Active": "0"
+    },
+    "pt2026Dl166": {
+      "maxTotal12mGrossCents": "100000000",
+      "maxIrsRatePct": "50",
+      "minInputAge": "16",
+      "maxInputAge": "75",
+      "maxInputAgeMonths": "11",
+      "maxDaysWorked24m": "730",
+      "maxContribMonths": "600",
+      "maxContribYearsLast20": "20",
+      "minQualifyingDays24m": "360",
+      "iasCents": "53713",
+      "rmmgCents": "92000",
+      "floor100IasCents": "53713",
+      "floor115IasCents": "61770",
+      "cap250IasCents": "134283",
+      "tsuRatePct": "11",
+      "baseRatePct": "65",
+      "netCapPct": "75",
+      "majoracaoMultiplierPct": "110",
+      "retirementAgeMonths": "801",
+      "pensionQualifyingYears": "15",
+      "dl166Active": "1"
+    },
+    "pt2027": {
+      "maxTotal12mGrossCents": "100000000",
+      "maxIrsRatePct": "50",
+      "minInputAge": "16",
+      "maxInputAge": "75",
+      "maxInputAgeMonths": "11",
+      "maxDaysWorked24m": "730",
+      "maxContribMonths": "600",
+      "maxContribYearsLast20": "20",
+      "minQualifyingDays24m": "360",
+      "iasCents": "55539",
+      "rmmgCents": "97000",
+      "floor100IasCents": "55539",
+      "floor115IasCents": "63870",
+      "cap250IasCents": "138848",
+      "tsuRatePct": "11",
+      "baseRatePct": "65",
+      "netCapPct": "75",
+      "majoracaoMultiplierPct": "110",
+      "retirementAgeMonths": "803",
+      "pensionQualifyingYears": "15",
+      "dl166Active": "1"
     }
   },
   "nodes": [
@@ -237,6 +325,18 @@
       "errorField": "ageYears"
     },
     {
+      "id": "checkedAgeMonths",
+      "op": "round.clamp",
+      "args": [
+        "$in.ageMonths"
+      ],
+      "hardMin": {
+        "int": "0"
+      },
+      "hardMax": "$p.maxInputAgeMonths",
+      "errorField": "ageMonths"
+    },
+    {
       "id": "checkedDaysWorked24m",
       "op": "round.clamp",
       "args": [
@@ -273,6 +373,63 @@
       "errorField": "contribYearsLast20"
     },
     {
+      "id": "ageYearsInMonths",
+      "op": "math.mul",
+      "args": [
+        "$n.checkedAgeYears",
+        {
+          "int": "12"
+        }
+      ]
+    },
+    {
+      "id": "totalAgeMonths",
+      "op": "math.add",
+      "args": [
+        "$n.ageYearsInMonths",
+        "$n.checkedAgeMonths"
+      ]
+    },
+    {
+      "id": "reachedRetirementAge",
+      "op": "logic.gte",
+      "args": [
+        "$n.totalAgeMonths",
+        "$p.retirementAgeMonths"
+      ]
+    },
+    {
+      "id": "has15yInLast20",
+      "op": "logic.gte",
+      "args": [
+        "$n.checkedContribYearsLast20",
+        "$p.pensionQualifyingYears"
+      ]
+    },
+    {
+      "id": "meetsPensionQualifying15y",
+      "op": "logic.or",
+      "args": [
+        "$n.has15yInLast20",
+        "$in.hasPensionQualifying15y"
+      ]
+    },
+    {
+      "id": "oldAgePensionExcluded",
+      "op": "logic.and",
+      "args": [
+        "$n.reachedRetirementAge",
+        "$n.meetsPensionQualifying15y"
+      ]
+    },
+    {
+      "id": "notOldAgeExcluded",
+      "op": "logic.not",
+      "args": [
+        "$n.oldAgePensionExcluded"
+      ]
+    },
+    {
       "id": "daysEligible",
       "op": "logic.gte",
       "args": [
@@ -281,11 +438,79 @@
       ]
     },
     {
-      "id": "eligible",
+      "id": "eligibleBase",
       "op": "logic.and",
       "args": [
         "$n.daysEligible",
         "$in.involuntaryIefp"
+      ]
+    },
+    {
+      "id": "eligible",
+      "op": "logic.and",
+      "args": [
+        "$n.eligibleBase",
+        "$n.notOldAgeExcluded"
+      ]
+    },
+    {
+      "id": "iasCentsOut",
+      "op": "math.add",
+      "args": [
+        "$p.iasCents",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "rmmgCentsOut",
+      "op": "math.add",
+      "args": [
+        "$p.rmmgCents",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "cap250IasCentsOut",
+      "op": "math.add",
+      "args": [
+        "$p.cap250IasCents",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "floor115IasCentsOut",
+      "op": "math.add",
+      "args": [
+        "$p.floor115IasCents",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "retirementAgeMonthsOut",
+      "op": "math.add",
+      "args": [
+        "$p.retirementAgeMonths",
+        {
+          "int": "0"
+        }
+      ]
+    },
+    {
+      "id": "dl166Active",
+      "op": "logic.gt",
+      "args": [
+        "$p.dl166Active",
+        {
+          "int": "0"
+        }
       ]
     },
     {
@@ -1050,6 +1275,56 @@
       "type": "integer"
     },
     {
+      "id": "checkedAgeMonths",
+      "ref": "$n.checkedAgeMonths",
+      "type": "integer"
+    },
+    {
+      "id": "reachedRetirementAge",
+      "ref": "$n.reachedRetirementAge",
+      "type": "boolean"
+    },
+    {
+      "id": "meetsPensionQualifying15y",
+      "ref": "$n.meetsPensionQualifying15y",
+      "type": "boolean"
+    },
+    {
+      "id": "oldAgePensionExcluded",
+      "ref": "$n.oldAgePensionExcluded",
+      "type": "boolean"
+    },
+    {
+      "id": "iasCents",
+      "ref": "$n.iasCentsOut",
+      "type": "money"
+    },
+    {
+      "id": "rmmgCents",
+      "ref": "$n.rmmgCentsOut",
+      "type": "money"
+    },
+    {
+      "id": "cap250IasCents",
+      "ref": "$n.cap250IasCentsOut",
+      "type": "money"
+    },
+    {
+      "id": "floor115IasCents",
+      "ref": "$n.floor115IasCentsOut",
+      "type": "money"
+    },
+    {
+      "id": "retirementAgeMonths",
+      "ref": "$n.retirementAgeMonthsOut",
+      "type": "integer"
+    },
+    {
+      "id": "dl166Active",
+      "ref": "$n.dl166Active",
+      "type": "boolean"
+    },
+    {
       "id": "checkedDaysWorked24m",
       "ref": "$n.checkedDaysWorked24m",
       "type": "integer"
@@ -1275,7 +1550,15 @@
       "PT-SD-23-AGE-55-GE24M-540D-MAX-BONUS240",
       "PT-SD-24-MAJORACAO-AT-25-IAS-CAP-ZERO-GAIN",
       "PT-SD-25-GUIDE-P37-4200-100PCT-NET-FLOOR",
-      "PT-SD-26-GUIDE-P37-11060-115IAS-FLOOR"
+      "PT-SD-26-GUIDE-P37-11060-115IAS-FLOOR",
+      "PT-SD-27-2027-CAP-25-IAS-36000",
+      "PT-SD-28-2027-FLOOR-115-IAS-AT-RMMG-970",
+      "PT-SD-29-2027-SMN-970X14-13580",
+      "PT-SD-30-2026-OLD-AGE-67Y-20Y-EXCLUDED",
+      "PT-SD-31-2026-OLD-AGE-66Y8M-ELIGIBLE",
+      "PT-SD-32-2027-OLD-AGE-66Y10M-ELIGIBLE",
+      "PT-SD-33-2027-OLD-AGE-66Y11M-EXCLUDED",
+      "PT-SD-34-2026-12-31-DL166-TRANSITION"
     ]
   },
   "acceptance": {

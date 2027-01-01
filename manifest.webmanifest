@@ -1,7 +1,7 @@
 {
-  "name": "Subsídio de Desemprego PT 2026",
+  "name": "Subsídio de Desemprego PT 2027",
   "short_name": "Desemprego PT",
-  "description": "Simulador de Subsídio de Desemprego da Segurança Social em Portugal (2026): IAS 537,13 €, 65% remuneração de referência, limites 1/1,15/2,5 IAS e 75% líquido, majoração +10% e tabela de duração.",
+  "description": "Simulador de Subsídio de Desemprego da Segurança Social em Portugal (2027 e histórico 2026): IAS 555,39 €, RMMG 970 €, 65% remuneração de referência, limites 1/1,15/2,5 IAS e 75% líquido, majoração +10%, exclusão reforma (66a11m) e tabela de duração.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

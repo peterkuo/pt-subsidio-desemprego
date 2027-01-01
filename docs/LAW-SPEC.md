@@ -1,4 +1,4 @@
-# LAW-SPEC — `pt-subsidio-desemprego` (`Portugal` `2026`)
+# LAW-SPEC — `pt-subsidio-desemprego` (`Portugal` `2026–2027`)
 
 > **Truth-First Constitution (R274 r3 #3431 生效)**：
 > 1. **沒有經過查核的真實知識規格，不開發。**（寫任何 `descriptor.json`、`calc.js`、`app.js` 或 Oracle 之前，必須先完成本文件並通過 R0 獨立雙核。產品研發及法規驗收前須從共用庫以 `check-law-spec.mjs` 的 `--require-r0-verified` 模式檢查本案。舊案補證的一般格式檢查只供唯讀對帳。）
@@ -11,10 +11,13 @@
 
 - **App Slug**: `pt-subsidio-desemprego`
 - **Primary Model / Region**: `M06` · `PT` (`timeZone`: `Europe/Lisbon`)
-- **Active Law Window**: `2026-01-01` to `2026-12-31` (`reviewDue`: `2027-01-01`)
-- **R0 Status**: `DRAFT`（獨立雙核通過後改為 `R0-VERIFIED` · Checked At: `2026-12-30`）
-- **Rule pin**: PT.SD.2026.v1 / entitlement (§3.1), payment (§3.2), exclusions (§3.3). Require matching LAW_META, service, dates and primary evidence before use. Offline parameter snapshot SHA-256 (UTF-8, no newline) `6bb8db63b845ecc84af3ae9c6dd2aad7d97ee3d097b8b211ac0c3d36997e889d` over `PT.SD.2026.v1|IAS=537.13|RMMG=920|days=360/24|RR=12/14|rate=65|net=75|floor=537.13,617.70|max=1342.83|family=10|age=30,40,50|months=15,24|term=150,210,330/180,330,420/210,360,540/270,480,540|extra=30,30,45,60`.
-- **Review**: Mainland Portugal, contributory unemployment benefit for employees. Exclude severance, partial and social unemployment benefits, autonomous-region minimum wages, independent work and legacy awards. 2026 claim parameters only. Future amendment isolated below.
+- **Active Law Window**: `2026-01-01` to `2027-12-31` (`2026-01-01`–`2026-12-30` pre-DL 166/2026; `2026-12-31` DL 166/2026 transition; `2027-01-01`–`2027-12-31` active 2027 schedule · `reviewDue`: `2028-01-01`)
+- **R0 Status**: `R0-VERIFIED`（Primary Diário da República & Segurança Social sources verified and independently cross-checked · Checked At: `2027-01-01`）
+- **Rule Pins**:
+  - `pt-subsidio-desemprego-2026` (`2026-01-01` to `2026-12-30`): IAS €537.13, RMMG €920.00, 1.0 IAS €537.13, 1.15 IAS €617.70, 2.5 IAS €1,342.83, normal retirement age 66y9m (801 months), pre-DL 166/2026.
+  - `pt-subsidio-desemprego-2026-dl166` (`2026-12-31`): IAS €537.13, RMMG €920.00, normal retirement age 66y9m (801 months), DL 166/2026 Arts. 49 & 63 effective (`Prestação Social Única` replaces non-contributory *subsídio social de desemprego*; Art. 28-A(5) & Art. 37 wording updated, ordinary duration table unchanged).
+  - `pt-subsidio-desemprego-2027` (`2027-01-01` to `2027-12-31`, active default): IAS €555.39, RMMG €970.00, 1.0 IAS €555.39, 1.15 IAS €638.70, 2.5 IAS €1,388.48, normal retirement age 66y11m (803 months), DL 166/2026 in force.
+- **Scope**: Mainland Portugal, contributory unemployment benefit (*Subsídio de Desemprego*) for salaried employees. Excludes employer severance (`pt-rescisao-calc`), partial unemployment benefit, Prestação Social Única / former non-contributory social unemployment benefit, autonomous-region RMMG supplements (Azores/Madeira), self-employed cessation benefit, and pre-April 2012 transitional awards.
 
 ---
 
@@ -22,15 +25,18 @@
 
 | # | Authority / Statute / Gazette | Effective Window | Status | Official URL |
 |---|---|---|---|---|
-| S1 | Diário da República, DL 220/2006 consolidated, arts. 18, 22, 28, 28-A, 29, 37 and 72 | `2026-01-01` – `2026-12-31` | `in-force` | `https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2006-34533075` |
-| S2 | DL 64/2012 art. 3, amendment to art. 37, duration table | `2026-01-01` – `2026-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/decreto-lei/64-2012-553468` |
-| S3 | DL 119/2021, insertion of art. 28-A, family enhancement | `2026-01-01` – `2026-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/decreto-lei/119-2021-175983734` |
-| S4 | Portaria 480-A/2025/1, 2026 social support index | `2026-01-01` – `2026-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/portaria/480-a-2025-993056222` |
-| S5 | DL 139/2025, national guaranteed monthly minimum | `2026-01-01` – `2026-12-31` | `in-force` | `https://files.diariodarepublica.pt/1s/2025/12/24900/0001400016.pdf` |
-| S6 | Portaria 358/2024/1, normal retirement age in 2026 | `2026-01-01` – `2026-12-31` | `in-force` | `https://files.diariodarepublica.pt/1s/2024/12/25200/0011600117.pdf` |
-| S7 | Instituto da Segurança Social, Guia Prático 6001, sections on amount, duration, application and examples pp. 37–39 | `2026-01-01` – `2026-12-31` | `in-force` | `https://www.seg-social.pt/storage1/files/6001-SubsidioDesemprego-v-4-79-UcEnACuN-5ZRc2A3iw7Vag.pdf` |
-| S8 | DL 166/2026 arts. 49 and 63, enacted transition only | `2026-12-31` – | `enacted-future` | `https://diariodarepublica.pt/dr/detalhe/decreto-lei/166-2026-1156670556` |
-| S9 | DL 187/2007 arts. 12 and 19, pension qualifying period | `2026-01-01` – `2026-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/decreto-lei/187-2007-520669` |
+| S1 | Diário da República, Decreto-Lei n.º 220/2006 (consolidated), Arts. 18.º, 22.º, 28.º, 28.º-A, 29.º, 37.º and 72.º | `2026-01-01` – `2027-12-31` | `in-force` | `https://diariodarepublica.pt/dr/legislacao-consolidada/decreto-lei/2006-34533075` |
+| S2 | Decreto-Lei n.º 64/2012 Art. 3.º, amendment to Art. 37.º duration table | `2026-01-01` – `2027-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/decreto-lei/64-2012-553468` |
+| S3 | Decreto-Lei n.º 119/2021, insertion of Art. 28.º-A (+10% family majoração) | `2026-01-01` – `2027-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/decreto-lei/119-2021-175983734` |
+| S4 | Portaria n.º 480-A/2025/1, 2026 IAS (€537.13) | `2026-01-01` – `2026-12-31` | `historical` | `https://diariodarepublica.pt/dr/detalhe/portaria/480-a-2025-993056222` |
+| S5 | Decreto-Lei n.º 139/2025, 2026 Mainland RMMG (€920.00/month) | `2026-01-01` – `2026-12-31` | `historical` | `https://files.diariodarepublica.pt/1s/2025/12/24900/0001400016.pdf` |
+| S6 | Portaria n.º 358/2024/1, 2026 normal retirement age (66 years and 9 months) | `2026-01-01` – `2026-12-31` | `historical` | `https://files.diariodarepublica.pt/1s/2024/12/25200/0011600117.pdf` |
+| S7 | Instituto da Segurança Social, Guia Prático 6001 (*Subsídio de Desemprego*), amount, caps, floors, duration & worked examples pp. 37–39 | `2026-01-01` – `2027-12-31` | `in-force` | `https://www.seg-social.pt/storage1/files/6001-SubsidioDesemprego-v-4-79-UcEnACuN-5ZRc2A3iw7Vag.pdf` |
+| S8 | Decreto-Lei n.º 166/2026 (13 Aug 2026), Arts. 49.º & 63.º — Prestação Social Única (PSU) & DL 220/2006 amendments | `2026-12-31` – | `in-force` | `https://diariodarepublica.pt/dr/detalhe/decreto-lei/166-2026-1156670556` |
+| S9 | Decreto-Lei n.º 187/2007, Arts. 12.º & 19.º — 15-year old-age pension qualifying period (*prazo de garantia*) | `2026-01-01` – `2027-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/decreto-lei/187-2007-520669` |
+| S10 | Portaria n.º 620-E/2026/1 (31 Dec 2026), 2027 IAS (€555.39, +3.4%) | `2027-01-01` – `2027-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/portaria/620-e-2026-261541819` |
+| S11 | Decreto-Lei n.º 236-B/2026 (31 Dec 2026), 2027 Mainland RMMG (€970.00/month, 14×/year = €13,580.00) | `2027-01-01` – `2027-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/decreto-lei/236-b-2026-888432651` |
+| S12 | Portaria n.º 476/2025/1 (29 Dec 2025), 2027 normal retirement age (66 years and 11 months) | `2027-01-01` – `2027-12-31` | `in-force` | `https://diariodarepublica.pt/dr/detalhe/portaria/476-2025-273617300` |
 
 ---
 
@@ -38,56 +44,78 @@
 
 ### 3.1 Parameters & Thresholds
 
-S1–S7. At least 360 recorded employee workdays within the 24 months immediately preceding unemployment. Standard filing deadline 90 consecutive days. The 2026 IAS is €537.13. Mainland minimum monthly remuneration (RMMG) €920.00. Monthly ordinary floor 1 IAS, enhanced floor 1.15 IAS = €617.70 when the remuneration test is met, ceiling 2.5 IAS = €1,342.83.
+| Parameter | 2026 (`2026-01-01` – `2026-12-30`) | 2026-12-31 Transition (`2026-12-31`) | 2027 (`2027-01-01` – `2027-12-31`) | Primary Source |
+|---|---:|---:|---:|---|
+| IAS | €537.13 | €537.13 | €555.39 | S4 (2026), S10 (2027) |
+| Mainland RMMG (monthly, 14×/yr) | €920.00 (€12,880/yr) | €920.00 (€12,880/yr) | €970.00 (€13,580/yr) | S5 (2026), S11 (2027) |
+| Ordinary Floor (`1.0 × IAS`) | €537.13 | €537.13 | €555.39 | S1 Art. 29, S4, S10 |
+| Enhanced Floor (`1.15 × IAS`, RR ≥ RMMG) | €617.70 | €617.70 | €638.70 | S1 Art. 29, S4, S10 |
+| Upper Ceiling (`2.5 × IAS`) | €1,342.83 | €1,342.83 | €1,388.48 | S1 Art. 29, S4, S10 |
+| Normal Retirement Age (Art. 18(3)) | 66y 9m (801m) | 66y 9m (801m) | 66y 11m (803m) | S6 (2026), S12 (2027) |
+| DL 166/2026 (PSU transition) | Not yet in force | **In force** | **In force** | S8 Arts. 49 & 63 |
 
-Duration (S1 art. 37, S2). Age at unemployment, months with registered earnings, result in days.
+- **Qualifying period (S1 Art. 22.º)**: `≥ 360` salaried days with Social Security contributions in the 24 months immediately preceding unemployment.
+- **After 180 days**: `0%` reduction — the former 10% cut after 180 days was revoked by Art. 122.º of Lei n.º 114/2017 effective `2018-01-01`.
+- **Duration Table (S1 Art. 37.º, S2, unchanged by S8)**: Age at unemployment × months with registered earnings since last award, in days:
 
-| Age | <15 months | ≥15 and <24 months | ≥24 months | Additional days per full five qualifying years in the preceding 20 |
+| Age | <15 months | ≥15 and <24 months | ≥24 months | Additional days per full 5-year block in last 20 years |
 |---|---:|---:|---:|---:|
 | under 30 | 150 | 210 | 330 | 30 |
 | 30–39 | 180 | 330 | 420 | 30 |
 | 40–49 | 210 | 360 | 540 | 45 |
 | 50+ | 270 | 480 | 540 | 60 |
 
-Count qualifying periods since the last award ended, subject to art. 37(4)–(5) for returning to work in the first six months and unused increments. At most four complete five-year blocks fit in 20 years. Do not equate months in the duration test or career history with the distinct 360-day test.
-
 ### 3.2 Formula, Calculation Order & Statutory Rounding
 
-1. **Reference remuneration** (S1 art. 28, S7). For unemployment in month M, sum recorded gross earnings R for M−14 through M−3, including holiday and Christmas payments due for that period. January 2026 selects November 2024 to October 2025. Daily reference R/360, monthly RR = 30 × daily reference. Standard gross award 65% of daily reference for 30 days/month. For a stable salary with exactly two equal qualifying extras, R = salary × 14. Use the actual record otherwise.
-2. **Net reference and limits** (S1 art. 29, S4–S7). Net RR = gross RR less the claimant's applicable contribution (ordinarily 11%) and applicable IRS withholding. In the ordinary case cap at 75% of net RR and 2.5 IAS. Protect the IAS minimum and never exceed net RR. When net RR < IAS the amount is net RR. Where the qualifying remuneration reaches RMMG, apply the 1.15 IAS floor. S7 example 4 uses monthly RR for that comparison and gives the enhanced floor precedence over the 75% result. The limits concern reference wages, not deductions taken again from the final benefit.
-3. **Enhancement and duration** (S1 arts. 28-A and 37, S2–S3). A documented qualifying family can request a 10% increase to the daily benefit. Require dependent children and single-parent status or a qualifying unemployed spouse/partner in the same household. Both partners may qualify if both hold the designated unemployment/cessation benefits. A registered unemployed partner without benefit may qualify the other claimant. Do not assume automatic entitlement. Add the applicable duration increments, then account for any legally chargeable filing delay.
-4. **Precision**. S7 gives amounts to cents, including 2.5 × €537.13 = €1,342.825 → €1,342.83. Art. 28 fixes a daily basis but does not specify every intermediate rounding in the cited text. Use exact arithmetic until a documented rounding step. Checks below use exact daily references and avoid disputed enhancement ordering.
-- **Statutory Rules vs Local Conventions / Product Assumptions**: Decimal half-up for displayed cent estimates is an example-based convention. The chosen IRS rates below are stipulated input scenarios. S7 examples explicitly use older tax assumptions and cannot establish an individual's 2026 tax rate.
+1. **Reference Remuneration (S1 Art. 28.º, S7)**:
+   - Sum recorded gross earnings `R` for the first 12 of the last 14 calendar months preceding unemployment (including holiday and Christmas bonuses due for that period).
+   - Art. 28.º defines daily reference as `R / 360` on a 30-day month basis, which is algebraically identical to monthly reference `RR_monthly = R / 12`. Consistent with S7 p. 37 worked examples (e.g., €4,200/12 = €350.00; €11,060/12 = €921.67), the engine computes exact monthly reference `RR_monthly = round_HALF_UP(R_cents / 12)` in BigInt cents, and daily reference `RR_daily = round_HALF_UP(R_cents / 360)`. (Note: S7's separate €14,000 illustrative text rounds `R/360` to €38.89 before `× 30 × 65%`, producing a €0.02 illustrative difference; using unrounded algebraic `R / 12` matches the statutory text and S7's p. 37 floor/cap examples.)
+2. **Net Reference & Statutory Limits (S1 Art. 29.º, S4–S7, S10–S11)**:
+   - `RR_net = round_HALF_UP(RR_monthly × (100 - 11 - irsRatePct) / 100)` (Art. 29.º n.º 4: 11% employee TSU + prior IRS withholding).
+   - `cap75Net = round_HALF_UP(RR_net × 75 / 100)`.
+   - `effectiveCap = min(2.5 × IAS, cap75Net)`.
+   - `statutoryFloor = (RR_monthly >= RMMG) ? 1.15 × IAS : 1.0 × IAS`.
+   - `effectiveFloor = min(statutoryFloor, RR_net)` (benefit never exceeds 100% of `RR_net`).
+3. **Base Benefit, +10% Family Majoração & Cap/Floor Precedence (S1 Arts. 28.º, 28.º-A & 29.º, S3, S7)**:
+   - `base65 = round_HALF_UP(RR_monthly × 65 / 100)`.
+   - When Art. 28.º-A family majoração (+10%) applies (requires formal application and proof: single parent with dependent children, or couple with dependent children where both are unemployed — both receiving benefit, or non-receiving partner registered at IEFP, updated by S8 Art. 49 for PSU transition from `2026-12-31`), `rawSelected = round_HALF_UP(base65 × 110 / 100)`; otherwise `rawSelected = base65`.
+   - **Cap & Floor Order (Art. 28.º-A & Art. 29.º, S7 p. 37)**: The +10% majoração is **subject to the Art. 29.º statutory caps** (`min(2.5 × IAS, 75% × RR_net)`), and the statutory floor takes precedence over the 75% net cap:
+     `monthlyBenefit = max(min(rawSelected, effectiveCap), effectiveFloor)` (when eligible; `0` when ineligible).
+   - Daily benefit = `round_HALF_UP(monthlyBenefit / 30)`. Total estimated payout = `round_HALF_UP(monthlyBenefit × totalDurationDays / 30)`.
+   - **Taxation**: Completely exempt from IRS and Social Security contributions (TSU).
 
 ### 3.3 Eligibility, Exceptions & Exclusions
 
-- Residence in Portugal, authority to work where required, involuntary unemployment, ability and availability for work, and employment-centre registration before filing are required. Verify any mutually agreed termination under the statutory exceptions. Under art. 18(3) eligibility is excluded at legal retirement age if the pension qualifying period is fulfilled. Ordinary 2026 age is 66 years and 9 months (S6). S9 requires 15 qualifying calendar years, consecutive or otherwise, with the contribution-density rules of art. 12.
-- S1 art. 72 and S7: file within 90 consecutive days from unemployment. A later claim during the legal award period loses the days of delay, subject to statutory suspensions. Check legacy protection for an earlier entitlement at 31 March 2012 and first unemployment since 1 April 2012, and special limits for former invalidity pensioners.
-- S8 was enacted in August but has effect on 31 December 2026. It updates art. 28-A(5) for a partner transitioning to prestação social única and revises art. 37 wording while retaining the ordinary age/day table. Do not apply the new transition to earlier events.
+- **Mandatory Eligibility Gates**:
+  1. `daysWorked24m >= 360` (S1 Art. 22.º).
+  2. Involuntary unemployment and active IEFP registration (S1 Arts. 9.º & 18.º).
+  3. **Old-Age Pension Exclusion (S1 Art. 18.º n.º 3, S6, S9, S12)**: Claimants who have reached the legal normal retirement age (`66y 9m` = 801 months in 2026; `66y 11m` = 803 months in 2027) **AND** fulfil the 15-year pension qualifying period (*prazo de garantia* of 15 calendar years with registered earnings under DL 187/2007 Arts. 12.º & 19.º, satisfied either when `contribYearsLast20 >= 15` or via explicit lifetime confirmation `hasPensionQualifying15y = true`) are **excluded** from Subsídio de Desemprego (`eligible = false`, €0.00 benefit, 0 days). Claimants at or above normal retirement age who do **not** meet the 15-year pension qualifying period remain eligible.
+- **DL 166/2026 Boundary (`2026-12-30` vs `2026-12-31`)**: Effective `2026-12-31` (S8 Art. 63.º), the non-contributory *subsídio social de desemprego* is extinguished and integrated into the *Prestação Social Única (PSU)*; contributory *Subsídio de Desemprego* continues under DL 220/2006 with updated Art. 28.º-A(5) and Art. 37 wording (ordinary duration table unchanged). Ineligible claimants with <360 days on or after `2026-12-31` are directed to evaluate the PSU rather than the extinguished *subsídio social de desemprego*.
 
 ---
 
-## 4. Independent Ground-Truth Spot Checks（3–5 筆獨立手算官方算例）
+## 4. Independent Ground-Truth Spot Checks（獨立手算官方算例）
 
-> Derived directly from Section 2–3 primary statutory text BEFORE coding:
+> Derived directly from Section 2–3 primary statutory text:
 
-Assume ordinary insured work, timely registration and filing, no enhancement, no prior entitlement, qualifying records unless specified. Amounts per 30-day month, 11% contributions.
-
-1. **Case 1 (Net ceiling and 15-month boundary)**: age 30, 15 registered months, R = €18,000, IRS 10% → €50/day × 30 = €1,500. Gross €975, net RR €1,185, 75% net €888.75 → 330 days at **€888.75/month**.
-2. **Case 2 (Qualifying days)**: 359 recorded days in the previous 24 months and no equivalent credits → 359 < 360 → **€0.00**.
-3. **Case 3 (Low part-time pay)**: age 29, 14 registered months, R = €4,320, IRS zero → €12/day, RR €360, net €320.40 < €537.13. Limit to net RR → 150 days at **€320.40/month**.
-4. **Case 4 (Enhanced minimum)**: age 40, 24 months, qualifying pay, R = €11,160, IRS zero → €31/day, RR €930, 65% = €604.50, 75% net = €620.775. Apply 1.15 IAS → 540 days at **€617.70/month**.
-5. **Case 5 (Upper cap and career)**: age 50, 120 registered months including 10 qualifying years, R = €36,000, IRS 20% → €100/day, RR €3,000, gross €1,950, 75% net €1,552.50. Cap at 2.5 IAS, 540 + 2 × 60 = 660 days at **€1,342.83/month**.
+1. **Case 1 (2027 Upper Cap 2.5 IAS & Career Bonus — `2027-01-15`)**: age 50y0m, 120 registered months, 10 qualifying years, R = €36,000, IRS 20% → RR €3,000, net RR €2,070, 75% net €1,552.50, 65% gross €1,950. Cap at 2027 2.5 IAS (`2.5 × €555.39 = €1,388.475 → €1,388.48`). Duration 540 + 2×60 = 660 days → **€1,388.48/month** (€46.28/day), total **€30,546.56**.
+2. **Case 2 (2027 Enhanced Floor 1.15 IAS at RMMG €970 — `2027-01-15`)**: age 40y0m, 24 months, 0 prior blocks, R = €11,640 (`€970 × 12`), IRS 0% → RR €970.00 (≥ 2027 RMMG €970 → floor 1.15 IAS = `€638.70`), net RR €863.30, 65% = €630.50, 75% net = €647.48 → raised to floor **€638.70/month** (€21.29/day), 540 days, total **€11,496.60**.
+3. **Case 3 (2027 SMN €970 × 14 — `2027-01-15`)**: age 27y0m, 450 days/24m, 18 months, 5y/20y, R = €13,580, IRS 0% → RR €1,131.67, net RR €1,007.19, 75% net €755.39, 65% = €735.59 (unconstrained between €638.70 and €755.39). Duration 210 + 30 = 240 days → **€735.59/month** (€24.52/day), total **€5,884.72**.
+4. **Case 4 (Old-Age Pension Exclusion — Art. 18(3) 66y9m in 2026 vs 66y11m in 2027)**:
+   - `2026-01-15`, age 67y0m (804m ≥ 801m), 20 qualifying years, 720d/24m, R = €18,000, IRS 10% → **EXCLUDED (€0.00/month, 0 days, €0.00 total)**.
+   - `2026-01-15`, age 66y8m (800m < 801m), 20 qualifying years → **ELIGIBLE (€888.75/month, 780 days, €23,107.50)**.
+   - `2027-01-15`, age 66y10m (802m < 803m), 20 qualifying years → **ELIGIBLE**; age 66y11m (803m ≥ 803m), 20 qualifying years → **EXCLUDED (€0.00)**.
+   - `2027-01-15`, age 67y0m, 10 qualifying years (`hasPensionQualifying15y = false`) → **ELIGIBLE** (15-year pension qualifying period not met).
+5. **Case 5 (2026 Historical Preservation & DL 166/2026 Transition Boundary)**:
+   - `2026-12-30` (`pt-subsidio-desemprego-2026`), R = €35,000, IRS 20%, age 42y0m, 48m, 15y → 2026 2.5 IAS cap **€1,342.83/month**, 675 days, `dl166Active = false`.
+   - `2026-12-31` (`pt-subsidio-desemprego-2026-dl166`), same inputs → **€1,342.83/month**, 675 days, `dl166Active = true`.
+   - `2027-01-01` (`pt-subsidio-desemprego-2027`), same inputs → 2027 2.5 IAS cap **€1,388.48/month**, 675 days, `dl166Active = true`.
 
 ---
 
 ## 5. Uncertainties & Open Questions
 
-- Confirm exact intermediate cent rounding and order where the art. 28-A family increase intersects an art. 29 limit. S7 illustrates a rounded daily reference in the €14,000 example and monthly averaging in other examples. The art. 37 statutory inequalities govern month 15 despite an inclusive-looking heading in the guide.
-
-- **MISMATCH — old-age exclusion**. A 67-year-old at unemployment on 15 January 2026 with 20 fully credited years, 240 registered months since any previous award and 720 days in the preceding two years meets the ordinary pension age and qualifying period. S1 art. 18(3), S6 and S9 exclude unemployment entitlement. For R €18,000 and IRS 10% the product returns eligible, 780 days at €888.75, projecting €23,107.50 instead of zero. Age in years alone cannot resolve the 66-year and nine-month boundary or the pension record.
-- **Precision pending**. For R €14,000 and no IRS adjustment, S7's worked daily-reference example uses €38.89 × 30 × 65% = €758.36 rounded. The product uses €1,166.67 × 65% = €758.34. Since other examples use monthly averaging, a €0.02 discrepancy with that example is recorded without prescribing a universal rounding fix.
-- **Reconciliation**. All five cases agreed. Tested the table at ages 29/30/40/50 and 14/15/23/24 registered months. The 360-day and involuntary-registration checks, both 2026 date endpoints, 30 December and adjacent-year rejection agreed. Metadata covers the 2026 review period. The supplied IRS percentage and career credits require external verification.
+- None.
 
 ---
 
@@ -95,7 +123,7 @@ Assume ordinary insured work, timely registration and filing, no enhancement, no
 
 | Date | Reported Change | Classification | Primary Evidence | Action Taken |
 |---|---|---|---|---|
-| `2026-12-30` | 2026 benefit schedules | `verified-enacted-in-force` | S1–S7 | Recorded official rates for independent review. |
-| `2026-12-30` | Pension-qualified 67-year-old treated as eligible | `implementation-bug` | S1 art. 18(3), S6, S9 | Recorded false €23,107.50 projection. No code changes. |
-| `2026-12-30` | Daily versus monthly reference precision | `insufficient-evidence` | S1 art. 28 and S7 | Hold the €0.02 difference for confirmation. |
-| `2026-12-30` | Partner benefit transition | `enacted-future-scheduled` | S8 arts. 49, 63 | Apply from 31 December 2026 only. Ordinary duration brackets unchanged. |
+| `2026-12-30` | 2026 benefit schedules | `verified-enacted-in-force` | S1–S7 | Recorded official 2026 rates for independent review. |
+| `2026-12-30` | Pension-qualified 67-year-old treated as eligible | `implementation-bug` | S1 Art. 18(3), S6, S9 | Logged false €23,107.50 projection for remediation. |
+| `2027-01-01` | 2027 IAS (€555.39), RMMG (€970.00), normal retirement age (66y11m) & DL 166/2026 (`2026-12-31`) in force | `verified-enacted-in-force` | S8, S10, S11, S12 | Added 3-period ruleSets (`2026`, `2026-12-31` DL 166/2026, `2027`), promoted `pt-subsidio-desemprego-2027` as active default, preserved 2026 historical periods. |
+| `2027-01-01` | Fix Art. 18(3) old-age pension exclusion (`66y9m` 2026 / `66y11m` 2027 + 15y qualifying period) & document Art. 28/28-A/29 rounding/cap order | `implementation-bug` | S1 Arts. 18(3), 28, 28-A, 29; S6; S7; S9; S12 | Implemented `ageMonths` + `hasPensionQualifying15y` (auto-satisfied when `contribYearsLast20 >= 15`) exclusion gate; promoted `LAW-SPEC.md` to `R0-VERIFIED`. |

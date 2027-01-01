@@ -392,6 +392,12 @@ button:disabled { opacity: 0.48; cursor: not-allowed }
   color: var(--accent);
 }
 
+.preset-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
 .preset-grid-4 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

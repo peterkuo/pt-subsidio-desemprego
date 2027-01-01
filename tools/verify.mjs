@@ -40,8 +40,8 @@ test('R219 test scope is versioned, linked and confirmed', t => {
 test('HTML structure, PT data-region, static traceRuleVal, update control & offline HTML', () => {
   const page = read('index.html');
   assert.match(page, /<html\b[^>]*\blang="pt"[^>]*\bdata-region="PT"/);
-  assert.match(page, /id="traceRuleVal">pt-subsidio-desemprego-2026<\/code>/);
-  assert.doesNotMatch(page, /id="traceRuleVal">[^<]*2026-\d{2}-\d{2}/);
+  assert.match(page, /id="traceRuleVal">pt-subsidio-desemprego-2027<\/code>/);
+  assert.doesNotMatch(page, /id="traceRuleVal">[^<]*202\d-\d{2}-\d{2}/);
   assert.match(page, /id="update"[^>]*hidden[^>]*>[^<]*<\/button>\s*<p data-text="browserUpdates"/);
   assert.match(read('style.css'), /#update\[hidden\]\s*\{\s*display:\s*none/);
   assert.match(page, /id="offline"[\s\S]*?<\/a>\s*<p data-text="downloadHelp"/);
@@ -72,24 +72,29 @@ test('(A) class PT-National region UI: bilingual [pt, en] locales, complete keys
   assert.equal(detectLanguage(['en-US']), 'en');
 });
 
-test('Independent hand-calculated Oracles (exact 26 cases in tools/oracles/index.json)', () => {
+test('Independent hand-calculated Oracles (exact 34 cases in tools/oracles/index.json)', () => {
   const oracleDoc = JSON.parse(read('tools/oracles/index.json'));
   const descriptor = JSON.parse(read('tools/calculator-kit/descriptor.json'));
-  assert.equal(oracleDoc.cases.length, 26, 'Expected exactly 26 independent hand-calculated Oracles');
-  assert.equal(descriptor.oracles.required.length, 26);
+  assert.equal(oracleDoc.cases.length, 34, 'Expected exactly 34 independent hand-calculated Oracles');
+  assert.equal(descriptor.oracles.required.length, 34);
   for (const c of oracleDoc.cases) {
     assert.equal(c.origin, 'independent-hand-calculation', `${c.id} origin`);
     const res = computePtSubsidioDesemprego({
       total12mGrossEur: c.input.total12mGrossEur,
       irsRatePct: Number(c.input.irsRatePct),
       ageYears: Number(c.input.ageYears),
+      ageMonths: Number(c.input.ageMonths ?? 0),
       daysWorked24m: Number(c.input.daysWorked24m),
       contribMonthsSinceLast: Number(c.input.contribMonthsSinceLast),
       contribYearsLast20: Number(c.input.contribYearsLast20),
       majoracao10: Boolean(c.input.majoracao10),
-      involuntaryIefp: Boolean(c.input.involuntaryIefp)
-    });
+      involuntaryIefp: Boolean(c.input.involuntaryIefp),
+      hasPensionQualifying15y: Boolean(c.input.hasPensionQualifying15y ?? false)
+    }, c.evaluationDate ? { evaluationDate: c.evaluationDate } : {});
     assert.equal(res.ok, true, `${c.id} should succeed: ${res.reason}`);
+    if (c.ruleVersion) {
+      assert.equal(res.snapshot.ruleSetId, c.ruleVersion, `${c.id}.ruleSetId`);
+    }
     for (const [k, expectedVal] of Object.entries(c.expected)) {
       const actual = res[k];
       const normExpected = typeof expectedVal === 'boolean' ? expectedVal : Number(expectedVal);
@@ -98,13 +103,34 @@ test('Independent hand-calculated Oracles (exact 26 cases in tools/oracles/index
   }
 });
 
-test('Hardened M06 API guardrails: *Eur vs *Cents, unknown keys/aliases, evaluationDate, zero silent clamping', () => {
-  assert.equal(DEFAULT_EVALUATION_DATE, '2026-12-30');
+test('Hardened M06 API guardrails: *Eur vs *Cents, unknown keys/aliases, evaluationDate, zero silent clamping, 2027/DL166/Art18(3)', () => {
+  assert.equal(DEFAULT_EVALUATION_DATE, '2027-01-01');
   assert.equal(LAW_META.region, 'PT');
   assert.equal(LAW_META.jurisdiction, 'PT-National');
   assert.equal(LAW_META.timeZone, 'Europe/Lisbon');
-  assert.equal(isLawReviewDue(new Date('2026-12-31T12:00:00Z')), false);
-  assert.equal(isLawReviewDue(new Date('2027-01-01T12:00:00Z')), true);
+  assert.equal(isLawReviewDue(new Date('2027-12-31T12:00:00Z')), false);
+  assert.equal(isLawReviewDue(new Date('2028-01-01T12:00:00Z')), true);
+
+  // 3-period statutory boundaries: 2026-12-30 (pre-DL166) vs 2026-12-31 (DL166) vs 2027-01-01 (2027 IAS €555.39)
+  const r2026 = computePtSubsidioDesemprego({ total12mGrossEur: '35000.00', irsRatePct: 20, evaluationDate: '2026-12-30' });
+  assert.equal(r2026.snapshot.ruleSetId, 'pt-subsidio-desemprego-2026');
+  assert.equal(r2026.monthlyBenefitCents, 134283);
+  assert.equal(r2026.dl166Active, false);
+
+  const rDl166 = computePtSubsidioDesemprego({ total12mGrossEur: '35000.00', irsRatePct: 20, evaluationDate: '2026-12-31' });
+  assert.equal(rDl166.snapshot.ruleSetId, 'pt-subsidio-desemprego-2026-dl166');
+  assert.equal(rDl166.monthlyBenefitCents, 134283);
+  assert.equal(rDl166.dl166Active, true);
+
+  const r2027 = computePtSubsidioDesemprego({ total12mGrossEur: '35000.00', irsRatePct: 20, evaluationDate: '2027-01-01' });
+  assert.equal(r2027.snapshot.ruleSetId, 'pt-subsidio-desemprego-2027');
+  assert.equal(r2027.monthlyBenefitCents, 138848);
+  assert.equal(r2027.dl166Active, true);
+
+  // Art. 18(3) old-age pension exclusion: 67y with 20y excluded in both 2026 & 2027; 67y with 10y (no 15y) eligible
+  assert.equal(computePtSubsidioDesemprego({ ageYears: 67, contribYearsLast20: 20, evaluationDate: '2026-01-15' }).eligible, false);
+  assert.equal(computePtSubsidioDesemprego({ ageYears: 67, contribYearsLast20: 10, hasPensionQualifying15y: false, evaluationDate: '2027-01-15' }).eligible, true);
+  assert.equal(computePtSubsidioDesemprego({ ageYears: 67, contribYearsLast20: 10, hasPensionQualifying15y: true, evaluationDate: '2027-01-15' }).eligible, false);
 
   // Strict *Eur vs *Cents separation
   assert.equal(computePtSubsidioDesemprego({ total12mGrossCents: 1820000 }).monthlyBenefitCents, 87588);
@@ -119,20 +145,21 @@ test('Hardened M06 API guardrails: *Eur vs *Cents, unknown keys/aliases, evaluat
   assert.equal(computePtSubsidioDesemprego({ total12mGrossMinor: 1820000 }).ok, false);
   assert.equal(computePtSubsidioDesemprego({ unknownField: 123 }).ok, false);
 
-  // Official Segurança Social 2026 Guide (p. 37) 4 floor-precedence examples (0% IRS)
-  assert.equal(computePtSubsidioDesemprego({ total12mGrossEur: '4200.00', irsRatePct: 0 }).monthlyBenefitCents, 31150);
-  assert.equal(computePtSubsidioDesemprego({ total12mGrossEur: '9600.00', irsRatePct: 0 }).monthlyBenefitCents, 53713);
-  assert.equal(computePtSubsidioDesemprego({ total12mGrossEur: '11040.00', irsRatePct: 0 }).monthlyBenefitCents, 61770);
-  assert.equal(computePtSubsidioDesemprego({ total12mGrossEur: '11060.00', irsRatePct: 0 }).monthlyBenefitCents, 61770);
+  // Official Segurança Social 2026 Guide (p. 37) 4 floor-precedence examples (0% IRS, 2026 historical)
+  assert.equal(computePtSubsidioDesemprego({ total12mGrossEur: '4200.00', irsRatePct: 0, evaluationDate: '2026-12-30' }).monthlyBenefitCents, 31150);
+  assert.equal(computePtSubsidioDesemprego({ total12mGrossEur: '9600.00', irsRatePct: 0, evaluationDate: '2026-12-30' }).monthlyBenefitCents, 53713);
+  assert.equal(computePtSubsidioDesemprego({ total12mGrossEur: '11040.00', irsRatePct: 0, evaluationDate: '2026-12-30' }).monthlyBenefitCents, 61770);
+  assert.equal(computePtSubsidioDesemprego({ total12mGrossEur: '11060.00', irsRatePct: 0, evaluationDate: '2026-12-30' }).monthlyBenefitCents, 61770);
 
   // Strict evaluationDate in BOTH input & options — including explicit { evaluationDate: undefined } across all 3 paths!
   assert.equal(computePtSubsidioDesemprego({ evaluationDate: '2026-06-15' }).ok, true);
+  assert.equal(computePtSubsidioDesemprego({ evaluationDate: '2027-06-15' }).ok, true);
   assert.equal(computePtSubsidioDesemprego({ evaluationDate: ' 2026-06-15' }).ok, false);
   assert.equal(computePtSubsidioDesemprego({ evaluationDate: '2026-02-30' }).ok, false);
   assert.equal(computePtSubsidioDesemprego({ evaluationDate: undefined }).ok, false);
   assert.equal(computePtSubsidioDesemprego({}, { evaluationDate: undefined }).ok, false);
   assert.equal(evaluateRuntimeWithDrafts(DEFAULT_STATE, {}, { evaluationDate: undefined }).ok, false);
-  assert.equal(computePtSubsidioDesemprego({}, { evaluationDate: '2027-01-01' }).status, 'notApplicable');
+  assert.equal(computePtSubsidioDesemprego({}, { evaluationDate: '2028-01-01' }).status, 'notApplicable');
   assert.equal(computePtSubsidioDesemprego({}, { evaluationDate: 'bad-date' }).ok, false);
 
   // Reject explicit undefined on any own input key
@@ -212,6 +239,6 @@ test('Directory names, offline HTML build & R266 DERIVED_OUTPUT_IDS check', () =
   const appSrc = read('app.js');
   assert.match(appSrc, /DERIVED_OUTPUT_IDS[\s\S]*?'traceRuleVal'/);
   const built = offlineHTML();
-  assert.match(built, /pt-subsidio-desemprego-2026/);
+  assert.match(built, /pt-subsidio-desemprego-2027/);
   assert.doesNotMatch(built, /data-text="(?:updates|browserUpdates|downloadHelp)"/);
 });
